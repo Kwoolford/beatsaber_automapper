@@ -74,3 +74,6 @@ agent_mapper/sessions/
 # cataloged into outputs/reviewed/ by scripts/review.py. Both are gitignored —
 # the VERDICTS are what gets tracked, in docs/eval_references/preference_verdicts.json.
 /for_review/
+
+# Local backups made before edits
+*.bak-*

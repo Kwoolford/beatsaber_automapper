@@ -53,6 +53,11 @@ as many tools as it needs, for as long as it takes.
 
 <!-- ════════════════════════ END IMMUTABLE CHARTER ════════════════════════ -->
 
+## ▶️ 2026-12-21 — NEW DIRECTION: the interactive map toolkit. START WITH [`docs/HANDOFF_2026-12-21_toolkit.md`](docs/HANDOFF_2026-12-21_toolkit.md), then [`docs/TOOLKIT_PLAN.md`](docs/TOOLKIT_PLAN.md)
+The agent builds maps with tools (ears, eyes, hands, stage, page); no test cases or gates (Kyle: "I do not want to handicap
+creativity"); no ML retrain; Kyle sees version milestones only. Log: [`docs/TOOLKIT_LOG.md`](docs/TOOLKIT_LOG.md). Current: **v0.1 Ears
+(DeFormer song score)**. The SO TIRED ROCK item below is paused, not dropped.
+
 ## 🎯 ACTIVE WORK ITEM — hand-build "SO TIRED ROCK" (NUEKI), by the charter loop
 
 **Audio**: `data/eval_songset/SO TIRED ROCK - NUEKI.mp3` (also in `data/test_songs/`).
@@ -82,7 +87,8 @@ tempo."*
 
 ### 🎮 FOR KYLE — to do when you have time (left 2026-09-18)
 
-1. **Play it — v3 first:** `outputs/for_kyle_2026-10-04/SO_TIRED_ROCK_Expert_v3.zip` (sub-name "v3").
+1. **Play it — v4 first (2026-12-15):** `outputs/for_kyle_2026-12-15/SO_TIRED_ROCK_Expert_v4.zip` = v3's notes with the jump distance fixed.
+   Before it: v3, `outputs/for_kyle_2026-10-04/SO_TIRED_ROCK_Expert_v3.zip` (sub-name "v3").
    v2 = v1 with the 60 chorus **inward up-diagonals** (red UR / blue UL, ~0 % in human maps) cut straight
    up; v3 = v2 with 24 doubles de-mirrored (96 % of v2's doubles were exact mirror images — "both hands
    do the same thing"). Both found by the new blindspot sweep (`outlier_sweep.py`). v1 is still at
@@ -96,7 +102,28 @@ tempo."*
    - **Anything that felt wrong, with a rough time** (the log maps bars ↔ times).
 4. Your words go into LOG.md verbatim. They are the DoD, and the only real evidence about quality.
 
-### ▶️ NEXT SESSION STARTS HERE (2026-10-05)
+### ▶️ NEXT SESSION STARTS HERE (2026-12-15)
+
+**Kyle, 2026-12-15:** *"I believe the Map Skill paired with a great visibility suite is a better approach and I'd prefer to get
+that working first."* He is on the $20 plan now: short sessions, text in small bar ranges, one sheet image at a time.
+
+✅**Visibility, first three fixes:**
+1. `scripts/playview.py`: the map from the player's eyes (sheet PNG / MP4 with audio).
+2. `score.py` / `verdict.py` read `SO_TIRED_ROCK_Expert_v3.zip` as song "SO", so every song column was BLANK and the page still
+   said SHIP? YES. They now match title + artist, and SHIP? names the checks that could not run (8 of 10 on this map).
+3. **Jump distance**: the exporter always wrote offset 0, so So Tired Rock showed notes 31.2 m out (976 ms). 476 human Expert maps:
+   median 21.0 m, p95 25.0, p99 31.9. `export.jump_start_offset` now targets 21 m at any tempo. **v4** = v3's notes with only this
+   changed. ⚠️Not proven to be a defect Kyle feels; if he plays with a jump-distance mod, it overrides the map.
+
+⬜**V1 — calibrate the eye before trusting it:** read playview sheets of maps on Kyle's escape list
+(the calibration escape list, kept outside this repo) mixed with human maps, WITHOUT the verdict, and write what looks
+wrong. **DoD**: finds most of the visible defects and stays quiet on the human maps. If it fails, fix the view, not the map.
+⬜**V2 — show the carrier**: per section, which lane (kick / snare / bass / vocal / lead) the notes land on, drawn under the
+track. Kyle's most repeated complaint is the instrument choice ("theres a booming bass… so obviously ignored"). playview has
+no bass lane yet.
+Then W6 → W7 below.
+
+### Carried from 2026-10-05
 
 ✅**Blindspot sweep shipped** (PROGRESS 2026-10-04b, 2026-10-05c): `scripts/outlier_sweep.py map|local`
 (unnamed defects vs human maps of the same density), on the verdict page as 🟡 UNNAMED. So Tired Rock
@@ -416,6 +443,9 @@ end (0.85-1.24 across every quintile), and the sag is visible only on the August
 map-wide deficit of 0.65-0.77 that is EMPTY/D1's job. `PROGRESS.md 2026-09-10d` has the table.
 
 ## 🧊 ML PIPELINE — BACKLOGGED, and its C1-C5 diagnoses → [`docs/ml_backlog.md`](docs/ml_backlog.md)
+**2026-12-21 Kyle reopened the question:** audit + field research + toolkit plan in
+[`docs/audit_2026-12-21_ml_pipeline_and_toolkit.md`](docs/audit_2026-12-21_ml_pipeline_and_toolkit.md). Proposed order: DeFormer
+song-score PoC (gate) → song score v2 → conversational toolkit → new evaluation → retrain. **Nothing queued until Kyle picks.**
 Deprioritised by Kyle 2026-08-20; **do not queue from `/todo`**. Kept there with their evidence and
 landmines (C3 — *you cannot thin your way to human density* — reproduced with no ML in the path).
 
