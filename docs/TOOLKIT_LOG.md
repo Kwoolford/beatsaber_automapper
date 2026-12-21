@@ -55,3 +55,13 @@ Not installed: each session installs as its own song folder.
 **Gaps logged.** (1) A mapset export that puts several sessions' difficulties in one song folder. (2) A `lights from SESSION`
 op, instead of a scratch converter. (3) A hand-written jump or tremolo pattern needs no loop if the toolkit had a `repeat` op
 (a bar's ops repeated over a range with cells kept).
+
+## 2026-12-21 · SO TIRED ROCK Hard, by hand
+
+**Method.** A new session written from the song, not thinned from Expert. The agent typed every note op by hand in four segments (bars 2-24, 25-41, 42-56, 57-89), checking facts and flow after each one. Hard follows the kick-snare backbeat in quarters, with guitar accents as 8th pickups, mostly on the bottom row, and has no 16ths. The tremolo at 65-71 is played as 8ths traded between the hands. 81-84 has a double on every beat. **Shortcut, named:** the lights are the song's show carried over from the Expert, with the same converter and op file as Expert+, and were not rewritten for Hard. One show per song is normal practice, but Hard has no lighting of its own.
+
+**Numbers vs human Hard (11 maps, 105-145 BPM).** NPS 2.87 (human 2.0-3.7). Notes per bar: p10 4, median 6, p90 8 (human median 6, p90 8). Diagonals 0.36 (0.18-0.48). Bottom row 0.58 (0.46-0.74). Doubles 0.08. 489 notes, 8 arcs, 4 floor-rail walls, 1072 light events. Facts 0, flow flags 0.
+
+**Reviewed.** Score view of all 91 bars: no parity, reset or off-grid marks. 3D: all 91 bars viewed on 15 sheets (1-6 … 85-91). No defects found on the sheets.
+
+**Not done.** Not installed yet, because install needs the mapset export (one song folder holding all difficulties). Not playtested in the headset.
