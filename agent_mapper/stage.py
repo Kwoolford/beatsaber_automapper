@@ -214,8 +214,11 @@ def stats(dat: dict) -> str:
     inv = {v: k for k, v in GROUP_NAMES.items()}
     c = Counter(inv.get(e["et"], str(e["et"])) for e in ev)
     flashes = sum(1 for e in ev if e["et"] in (BACK, RING, LEFT, RIGHT, CENTER) and e["i"] in (2, 6))
+    same = Counter((round(e["b"], 3), e["et"]) for e in ev)
+    clash = sum(1 for n in same.values() if n > 1)          # the game shows only one of them
     return (f"{len(ev)} light events (" + ", ".join(f"{k} {v}" for k, v in c.most_common()) + f"), {flashes} flashes, "
-            f"{len(dat.get('colorBoostBeatmapEvents', []))} boost switches")
+            f"{len(dat.get('colorBoostBeatmapEvents', []))} boost switches"
+            + (f", {clash} times where one group has two events at once" if clash else ""))
 
 
 if __name__ == "__main__":

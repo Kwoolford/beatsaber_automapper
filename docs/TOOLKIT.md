@@ -27,11 +27,13 @@ python agent_mapper/session.py <id> plan --set "…"     # your vision and secti
 python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segment by segment
 python agent_mapper/session.py <id> view 33-36         # the map on the song's cells
 python agent_mapper/session.py <id> stats | history | undo | preview 33
+python agent_mapper/session.py <id> sheet 33-38         # PNG: the player's view, one still per beat (review in 3D)
 python agent_mapper/session.py <id> stage --palette synthwave --lights club --env BigMirrorEnvironment
 python agent_mapper/page.py reply <request> "…" --status ready --session <id>
 ```
 Ops (`session.py --help` for all): `note A H x,y CUT`, `del`, `cut`, `cell`, `move`, `bomb`, `wall`, `arc`,
-`chain`, `copy a-b c [mirror]`, `clear`, `mirror`, `light`, `boost`, `lights clear`. A = `bar.beat.sub`.
+`chain`, `copy a-b c [mirror]`, `clear`, `mirror`, `light`, `unlight`, `boost`, `lights clear`, `lights copy`.
+A = `bar.beat.sub`. A light `flash` or `on` holds until that group's next event; use `fade` for a light that dies.
 Tools inform, never veto: facts (parity break, fast same-hand gap, note in a wall, cell clash) are reported
 beside each step, and acting on them is the mapper's call.
 

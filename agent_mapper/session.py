@@ -22,6 +22,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert stats                      # notes, NPS by section, facts
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
+    session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
     session.py 1fa93-Expert export [--install]
 
@@ -39,6 +40,8 @@ Ops (one per line in a file; `#` comments):
     light A GROUP VALUE [f]    a light event (GROUP back ring left right center spin zoom lspeed rspeed;
                                VALUE off | onL onR flashL flashR fadeL fadeR | a number for speeds)
     boost A on|off             boost colours           lights clear a-b   remove light events in bars a..b
+    unlight A [GROUP]          remove the light events at A (or only that group's)
+    lights copy a-b c          copy bars a..b's light events onto bars c.. (replacing what is there)
 """
 
 from __future__ import annotations
@@ -367,6 +370,26 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 n += len(dat.get(k, [])) - len(keep)
                 dat[k] = keep
             return f"cleared {n} light events in bars {a0}-{a1}", [lo, hi - 1e-3]
+        if op == "unlight":                                     # remove the light events at one time
+            import stage as ST
+            b = s.beat(args[0])
+            grp = ST.GROUP_NAMES[args[1].lower()] if len(args) > 1 else None
+            ev = dat.get("basicBeatmapEvents", [])
+            keep = [e for e in ev if not (abs(e["b"] - b) < 1e-3 and (grp is None or e["et"] == grp))]
+            dat["basicBeatmapEvents"] = keep
+            return f"removed {len(ev) - len(keep)} light event(s) at {args[0]}", [b]
+        if op == "lights" and args and args[0] == "copy":      # a lit phrase onto its musical repeat
+            a0, a1 = s.bar_range(args[1])
+            lo, hi = s.bar_beats(a0, a1)
+            db = (int(args[2]) - a0) * 4
+            n = 0
+            for k in ("basicBeatmapEvents", "colorBoostBeatmapEvents"):
+                src = [o for o in dat.get(k, []) if _in_range(o, lo, hi)]
+                dat[k] = [o for o in dat.get(k, []) if not _in_range(o, lo + db, hi + db)]
+                dat[k] += [_shift(o, db) for o in src]
+                dat[k].sort(key=lambda e: e["b"])
+                n += len(src)
+            return f"copied {n} light events from bars {a0}-{a1} to {int(args[2])}-", [lo + db, hi + db - 1e-3]
         if op in ("clear", "copy", "mirror"):
             a0, a1 = s.bar_range(args[0])
             lo, hi = s.bar_beats(a0, a1)
@@ -424,7 +447,7 @@ def do(s: Session, lines: list[str], why: str) -> str:
             done.append(msg)
             touched += bs
         except OpError as e:
-            errors.append(str(e))
+            errors.append(f"{ln.strip()}: {e}")
     m.write()
     after = _facts(m)
     new_f = {k: sorted(after[k] - before[k]) for k in after}
@@ -699,6 +722,12 @@ def preview(s: Session, bar: int = 1) -> str:
     return PV.write(s, bar)
 
 
+def sheet(s: Session, bars: str, tw: int = 400) -> str:
+    import preview as PV
+    a, b = s.bar_range(bars)
+    return PV.sheet(s, a, b, tw)
+
+
 # ───────────────────────────────────────────────────────────── CLI
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -765,6 +794,11 @@ def main(argv: list[str] | None = None) -> int:
     elif cmd == "preview":
         ap.add_argument("bar", type=int, nargs="?", default=1)
         print(preview(s, ap.parse_args(rest).bar))
+    elif cmd == "sheet":
+        ap.add_argument("bars")
+        ap.add_argument("--width", type=int, default=400, help="pixels per still")
+        a = ap.parse_args(rest)
+        print(sheet(s, a.bars, a.width))
     elif cmd == "export":
         ap.add_argument("--install", action="store_true")
         print(export(s, ap.parse_args(rest).install))

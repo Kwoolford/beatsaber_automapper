@@ -49,6 +49,27 @@ def payload(s) -> dict:
     }
 
 
+def sheet(s, a: int, b: int, tw: int = 400) -> str:
+    """A PNG of the player's view, zoomed on the grid, one still per beat of bars a..b (a bar per row), via headless Chrome."""
+    import shutil
+    import subprocess
+    write(s, a)
+    chrome = next((c for c in ("google-chrome", "chromium", "chromium-browser") if shutil.which(c)), None)
+    if not chrome:
+        return "no Chrome/Chromium found: open preview.html?sheet=a-b in a browser instead"
+    out = s.dir / "sheets" / f"bars_{a:03d}-{b:03d}.png"
+    out.parent.mkdir(exist_ok=True)
+    th = round(tw * 0.62)
+    url = (s.dir / "preview.html").resolve().as_uri() + f"?sheet={a}-{b}&tw={tw}"
+    r = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--autoplay-policy=no-user-gesture-required", f"--window-size={tw * 4},{th * (b - a + 1)}",
+                        f"--screenshot={out}", "--virtual-time-budget=4000", url],
+                       capture_output=True, text=True, timeout=120)
+    if not out.exists():
+        return f"sheet failed: {(r.stderr or r.stdout)[-400:]}"
+    return f"{out}  (bars {a}-{b}: one still per beat, taken when that beat's notes are 1.5 m away)"
+
+
 def write(s, bar: int = 1) -> str:
     p = payload(s)
     html = PAGE.replace("__DATA__", json.dumps(p)).replace("__BAR__", str(int(bar)))
@@ -74,7 +95,8 @@ PAGE = r"""<!DOCTYPE html>
 <canvas id="c"></canvas>
 <audio id="a" src="song.ogg" preload="auto"></audio>
 <script>
-const D=__DATA__, cv=document.getElementById('c'), g=cv.getContext('2d'), au=document.getElementById('a');
+const D=__DATA__, au=document.getElementById('a');
+let cv=document.getElementById('c'), g=cv.getContext('2d'), ZOOM=1, CY=0.55;   // camera zoom and horizon (sheet mode zooms in)
 const LANE=0.6, LAYER=[0.35,0.95,1.55], EYE=1.55, BACK=1.3, VIEW=D.jd/2+2;
 const COL=[D.pal.left,D.pal.right], ANG={0:180,1:0,2:90,3:270,4:135,5:225,6:45,7:315};
 document.getElementById('info').textContent=`${D.id} · ${D.bpm.toFixed(2)} BPM · NJS ${D.njs} · JD ${D.jd.toFixed(1)} m · ${D.notes.length} notes · ${D.lights.length} lights · ${D.env}`;
@@ -111,14 +133,14 @@ addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pb.click(
  if(e.code==='ArrowLeft')seekBar(Math.max(1,Math.floor(barOf(au.currentTime))-1));});
 // world: x right, y up, z ahead of the player (m). Notes travel at constant speed: z = (t-now)*speed.
 const speed=()=> (D.jd/2)/(D.hjd*D.spb);
-function P(x,y,z){const W=cv.width,H=cv.height,f=H*0.5;const zz=z+BACK;if(zz<0.05)return null;
- return [W/2+x*f/zz, H*0.55-(y-EYE)*f/zz, f/zz];}
+function P(x,y,z){const W=cv.width,H=cv.height,f=H*0.5*ZOOM;const zz=z+BACK;if(zz<0.05)return null;
+ return [W/2+x*f/zz, H*CY-(y-EYE)*f/zz, f/zz];}
 function X(i){return (i-1.5)*LANE;}
 function quad(pts,fill,stroke){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
  if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.strokeStyle=stroke;g.stroke();}}
-function floor(){g.strokeStyle='#263042';g.lineWidth=1*devicePixelRatio;
+function floor(now){g.strokeStyle='#263042';g.lineWidth=1*devicePixelRatio;
  for(let i=0;i<=4;i++){const a=P((i-2)*LANE,0,0),b=P((i-2)*LANE,0,VIEW);if(a&&b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
- const sp=speed(),now=au.currentTime;
+ const sp=speed();
  for(let b=Math.ceil(now/D.spb-D.off);;b++){const t=(D.off+b)*D.spb,z=(t-now)*sp;if(z>VIEW)break;if(z<0)continue;
   const a=P(-2*LANE,0,z),c=P(2*LANE,0,z);if(!a||!c)continue;g.strokeStyle=(b%4===0)?'#3b4a66':'#1d2535';
   g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke();}}
@@ -147,14 +169,26 @@ function arc(a,now,sp){const [t,x,y,d,tt,tx,ty,tc,c,mu]=a;if((tt-now)*sp<0||(t-n
 function chain(o,now,sp){const [t,x,y,tt,tx,ty,n,c]=o;for(let i=1;i<n;i++){const u=i/(n-1),tm=t+(tt-t)*u,z=(tm-now)*sp;if(z<-0.3||z>VIEW)continue;
  const p=P(X(x)+(X(tx)-X(x))*u,LAYER[y]+(LAYER[ty]-LAYER[y])*u,z);if(!p)continue;const s=0.14*p[2]/2;
  g.fillStyle=COL[c];g.fillRect(p[0]-s*1.6,p[1]-s*0.5,s*3.2,s);}}
-function frame(){const now=au.currentTime,sp=speed();g.clearRect(0,0,cv.width,cv.height);stage(now);floor();
+function draw(now){const sp=speed();g.clearRect(0,0,cv.width,cv.height);stage(now);floor(now);
  const lo=now-0.4,hi=now+VIEW/sp;
  D.walls.forEach(o=>wall(o,now,sp));D.arcs.forEach(a=>arc(a,now,sp));
  const vis=D.notes.filter(n=>n[0]>lo&&n[0]<hi).sort((a,b)=>b[0]-a[0]);
- D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));
+ D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));}
+function frame(){const now=au.currentTime;draw(now);
  const b=barOf(now),bi=Math.floor(b),bt=Math.floor((b-bi)*4)+1;
  document.getElementById('pos').textContent=`bar ${bi}.${bt} · ${Math.floor(now/60)}:${(now%60).toFixed(1).padStart(4,'0')}`;
  requestAnimationFrame(frame);}
-frame();
+// sheet mode (?sheet=a-b): one still per beat of bars a..b, a bar per row, zoomed on the grid and taken when
+// that beat's notes are 1.5 m from the player (the next beat or so shows behind them); the label is the beat. For reviewing a whole passage in 3D at once (session.py <id> sheet a-b).
+if(q.has('sheet')){const [a,b]=q.get('sheet').split('-').map(Number),TW=+(q.get('tw')||400),TH=Math.round(TW*0.62);
+ removeEventListener('resize',resize);document.getElementById('bar').style.display='none';const main=cv,mg=g;main.width=TW*4;main.height=TH*(b-a+1);
+ main.style.width=main.width+'px';main.style.height=main.height+'px';mg.fillStyle='#0b0d12';mg.fillRect(0,0,main.width,main.height);
+ const off=document.createElement('canvas');off.width=TW;off.height=TH;
+ for(let bar=a;bar<=b;bar++)for(let bt=0;bt<4;bt++){const t=(D.off+(bar-1)*4+bt)*D.spb-1.5/speed();
+  cv=off;g=off.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,TW,TH);ZOOM=2.4;CY=0.3;draw(t);ZOOM=1;CY=0.55;cv=main;g=mg;
+  const x=bt*TW,y=(bar-a)*TH;mg.drawImage(off,x,y);mg.strokeStyle='#333b4c';mg.strokeRect(x+0.5,y+0.5,TW-1,TH-1);
+  mg.fillStyle='#e6ebf5';mg.font='bold 22px system-ui';mg.fillText(`${bar}.${bt+1}`,x+10,y+28);}
+ document.title='sheet-ready';}
+else frame();
 </script></body></html>
 """
