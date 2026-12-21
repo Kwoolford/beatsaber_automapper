@@ -373,3 +373,15 @@ class TestPackageLevel:
             output_path=out,
         )
         assert out.exists()
+
+
+@pytest.mark.parametrize("bpm", [70, 100, 123, 138, 150, 174, 200, 240])
+def test_jump_distance_is_human_at_any_tempo(bpm):
+    from beatsaber_automapper.generation.export import build_info_dat
+    info = build_info_dat("s", "a", bpm, ["Expert"])
+    d = info["_difficultyBeatmapSets"][0]["_difficultyBeatmaps"][0]
+    njs, beat, half = d["_noteJumpMovementSpeed"], 60.0 / bpm, 4.0
+    while njs * beat * half > 17.999:
+        half /= 2
+    half = max(half + d["_noteJumpStartBeatOffset"], 0.25)  # the game's own rule
+    assert 18.0 <= 2 * njs * beat * half <= 25.0

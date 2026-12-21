@@ -200,6 +200,10 @@ def resolve_song(spec: str | None, map_path: pathlib.Path) -> tuple[str, pathlib
     else:
         sid = map_path.stem.split("__")[-1].split("_")[0]
         how = f"GUESSED from the map filename '{map_path.name}' — pass --song to be sure"
+        if not (OUT / "event_cache" / f"{sid}.6s.json").exists():
+            named = _sid_from_info(map_path)
+            if named:
+                sid, how = named, "matched by the map's own title + artist"
     for d in (REPO / "data" / "eval_songset", REPO / "data" / "test_songs", REPO / "data" / "heldout",
               REPO / "data" / "heldout2"):
         for ext in (".ogg", ".egg", ".mp3", ".wav"):
@@ -213,6 +217,28 @@ def resolve_song(spec: str | None, map_path: pathlib.Path) -> tuple[str, pathlib
     if got is not None:
         return sid, got, how + " (audio taken from the map zip)"
     return sid, None, how + " (no audio found — E from events, no onset recompute)"
+
+
+def _sid_from_info(map_path: pathlib.Path) -> str | None:
+    """The one perceived song whose cache name holds this map's title AND artist, else None.
+
+    `SO_TIRED_ROCK_Expert_v3.zip` was read as song "SO": every song column came back blank and
+    the verdict still said SHIP? YES (2026-12-15). An ambiguous match is no match.
+    """
+    def norm(x: str) -> str:
+        return "".join(c for c in x.lower() if c.isalnum())
+    try:
+        with zipfile.ZipFile(map_path) as zf:
+            n = next(n for n in zf.namelist() if n.split("/")[-1].lower() == "info.dat")
+            meta = json.loads(zf.read(n).decode("utf-8-sig"))
+    except (OSError, StopIteration, ValueError, zipfile.BadZipFile):
+        return None
+    title, artist = norm(meta.get("_songName", "")), norm(meta.get("_songAuthorName", ""))
+    if not title or not artist:
+        return None
+    hits = [f.name.removesuffix(".6s.json") for f in (OUT / "event_cache").glob("*.6s.json")]
+    hits = [h for h in hits if title in norm(h) and artist in norm(h)]
+    return hits[0] if len(hits) == 1 else None
 
 
 def _audio_from_zip(map_path: pathlib.Path, sid: str) -> pathlib.Path | None:

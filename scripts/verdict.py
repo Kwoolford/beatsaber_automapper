@@ -95,7 +95,7 @@ def load_arrays(src: pathlib.Path, song: str | None, vs: str):
         z = np.load(src, allow_pickle=True)
         return {k: z[k] for k in z.files}, None, None
     from agent_mapper import score as S
-    sid = song or next(iter(re.findall(r"[0-9a-f]{4,6}", src.stem)), None)
+    sid = song or next(iter(re.findall(r"[0-9a-f]{4,6}", src.stem)), None) or S._sid_from_info(src)
     m, song_obj, how, vsm, lat, sc, mc, hc = S.build(pathlib.Path(src), sid, 4, vs, False)
     arrs = S.to_arrays(m, sc, mc, lat, hc, vsm.difficulty if vsm is not None else "")
     header = S.header_lines(m, song_obj, sc, mc, lat, how, vsm)
@@ -530,6 +530,9 @@ def render(v: dict) -> str:
     else:
         note = (f" {v['yellows']} yellow — read them before shipping." if v["yellows"] else
                 " nothing located.")
+        deaf = [ln["code"] for ln in v["lines"] if ln["state"] == "⚪"]
+        if deaf:
+            note += f" 🟡 {len(deaf)} of {len(v['lines'])} checks COULD NOT RUN ({', '.join(deaf)})."
         L.append(f"SHIP? YES —{note} A clean page means no LOCATED defect; the tutor line and a "
                  f"listen are what is left.")
     return "\n".join(L)

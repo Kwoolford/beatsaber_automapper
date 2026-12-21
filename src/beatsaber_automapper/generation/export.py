@@ -137,6 +137,19 @@ def tokens_to_beatmap(
     return tokenizer.decode_beatmap(beat_tokens)
 
 
+def jump_start_offset(njs: float, bpm: float, target_m: float = 21.0) -> float:
+    """Beat offset that puts the jump distance at `target_m` metres.
+
+    The game starts from a 4-beat half jump and halves it until it is under 18 m, so a plain 0
+    gives anything from 18 to 36 m depending on the tempo. 21 m is the median of 476 human Expert
+    maps (5th-95th percentile 18-25 m); So Tired Rock at 123 bpm was getting 31 m (2026-12-15).
+    """
+    beat, half = 60.0 / bpm, 4.0
+    while njs * beat * half > 17.999:
+        half /= 2
+    return round(target_m / (2 * njs * beat) - half, 3)
+
+
 def build_info_dat(
     song_name: str,
     song_author: str,
@@ -176,7 +189,7 @@ def build_info_dat(
                 "_difficultyRank": rank,
                 "_beatmapFilename": f"{diff}Standard.dat",
                 "_noteJumpMovementSpeed": njs,
-                "_noteJumpStartBeatOffset": 0,
+                "_noteJumpStartBeatOffset": jump_start_offset(njs, bpm),
                 "_customData": {},
             }
         )
