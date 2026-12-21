@@ -3,6 +3,8 @@
 An AI agent maps a Beat Saber song by hand, and a person steers it from a web page. The plan is in
 `TOOLKIT_PLAN.md`; what each version can and can't do is in `TOOLKIT_LOG.md`.
 
+**Current work (2026-12-21): toolkit overhaul. Resume at `HANDOFF_2026-12-21b_overhaul.md`.** Kyle rated the SO TIRED Expert+ intro 1.5/10; no new map goes to him until the overhaul is done and confidence is 9.5/10.
+
 ## For the person
 ```
 python agent_mapper/page.py serve          # open http://127.0.0.1:8099

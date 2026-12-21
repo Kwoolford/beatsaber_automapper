@@ -1,0 +1,43 @@
+# HANDOFF 2026-12-21 (b): toolkit overhaul. Resume here.
+
+**Where things stand (all times EST, 2026-12-21 evening).** SO TIRED ROCK has five hand-typed difficulties, installed as one BSManager folder via `session.py mapset`. Kyle reviewed the Expert+ intro and **rated it 1.5/10**. He will not look at another map until the toolkit is overhauled **and** the agent can honestly claim **9.5/10 confidence** in a map's quality. The existing SO TIRED maps are the **before** set: keep them, do not polish them.
+
+## What Kyle found (Expert+, bars 1-8), in his words where possible
+- "At surface level following the beat, but is not transitioning between instruments, or even acknowledging … the epic guitar shred from 13-15. There's no notes here." Bar 8: the guitar is at -1 dB (the loudest in the song) and the run is labelled `sfx`. The drums drop, so energy read 3/9, and the agent treated it as a breath. The same mistake is in every difficulty.
+- The intro diagonals "aren't opposite of a swing so it's not smooth." They were added to hit the human diagonal share, not for the music.
+- The intro "1, 2, 3, 4 on repeat guitar building up" was not played. "The best mappers in the world would have a single arm play this rising crescendo with the dominant lead hand and play supplemental notes with the alternative."
+- "It's like the notes have no intent behind them." "Every note needs attention to detail if we want to be the best."
+- **Still frames DO show smoothness.** "Arms do not move in many directions." The agent was wrong to say otherwise: the swing path from one note to the next is readable from consecutive frames (position + cut direction).
+- "I do not find any of the feedback I am giving you is eye opening … you could have easily found this if you critiqued your work good enough."
+
+## The work, in order
+### 1. Blind test: learn what smooth and musical means, from the best maps
+`data/topmaps/` has 40 top-rated maps, **all with audio** (list: `ls data/topmaps`). For each study song:
+1. **Seal first.** Without opening the human map's notes, map a section (or the whole song, Expert/Expert+) by hand. Write down **every reason and assumption** per note or phrase: which sound it plays, why this hand, why this cell and cut, and where the arm comes from and goes. Commit it before looking (the hash proves it was blind).
+2. **Then compare** with the human map, phrase by phrase: how they handled each instrument (lead guitar, vocals, drums, drops, shreds, builds, breaths), which hand leads, how they angle, how the arm travels, where they break pattern, and what they leave unmapped.
+3. **Write rules** from the differences in `docs/MAPPING_RULES.md`. Each rule needs a human example (song, bar) and a counter-example. Keep rules about **smoothness** (arm path, wrist roll, reversals, travel distance) separate from rules about **musicality** (instrument → hand, lead line → height, showcase moments).
+4. Repeat across genres and tempos until the rules stop changing. Suggested first set, nearest to SO TIRED: The Phoenix (138), Fallen Kingdom 1f8d6 (138), Legends Never Die (140), Shut Up and Dance (128, Normal→Expert+, useful for the lower difficulties), Bad Things (184), We Won't Be Alone (175). Then the review songset (1f767, 1f913, 1f333) for variety.
+   Caveat: the agent has seen corpus-wide statistics before, but not these maps' bar-by-bar placement. Do not open a study map's notes before its blind map is committed.
+
+### 2. Overhaul the toolkit (driven by what the blind test teaches; at least these)
+- **Every note names its sound.** An op field such as `for e.gtr A5` / `kick` / `vocal "you"`. The view shows it, and a note with no reason is flagged.
+- **Unmapped-prominent view.** Per bar, the loudest onsets, melody peaks and runs that carry no note. A drum drop under a loud instrument must never read as low energy. A dense `sfx` run is checked against the guitar (the instrument separation misfiles guitar).
+- **Lead line vs lead hand.** A per-section lead instrument; its pitch contour is drawn beside the lead hand's note heights.
+- **Smoothness from geometry.** Per hand: the wrist-roll angle between consecutive cuts (180° = clean reversal, 135° = a mild angle, 90° or less = a twist), the travel distance, and the arm's entry and exit direction. Also a still-frame strip that draws each arm's path. The thresholds come from the human maps in step 1, not from guesses.
+- **Retire stat-chasing.** Diagonal share, NPS and row mix become descriptions shown after the fact, never targets.
+
+### 3. A separate critique agent (Kyle asked for this)
+At every overhaul checkpoint, start a **separate** critique agent (via the Agent tool; a fresh agent with no access to the mapper's reasons). It rates the map from the song score, the map listing, the 3D sheets and `docs/MAPPING_RULES.md`. The output is a score out of 10 per section and per criterion (intent per note, instrument interplay, lead hand, smoothness, showcase moments, variety, readability, lights), with the worst bars named.
+- **Calibrate it first:** it must rate the SO TIRED Expert+ intro around Kyle's 1.5/10, and the human study maps high. If it doesn't, fix the rubric before trusting it.
+- The mapper may not argue scores down. It either fixes the bars or records why not.
+
+### 4. Only then: remap SO TIRED ROCK
+Start with Expert+ (bar 8 shred first, then the intro build with a lead hand), then the other difficulties. Show Kyle a map only when the critique agent **and** the agent's own bar-by-bar read both reach 9.5/10, with the evidence in `docs/TOOLKIT_LOG.md`.
+
+## Ground rules (still in force)
+Map by hand (no generator writes notes). Lower difficulties are written from the song. Name every shortcut. "Reviewed" means bars read against the instruments; say exactly which check was run (a grep for error symbols is not a review). Commit and push the work (public repo, the usual precautions). No test cases or gates. Kyle sees milestones only.
+
+## Files
+- Before-set sessions: `outputs/sessions/SO_TIRED_ROCK_-_NUEKI-{Easy,Normal,Hard,Expert,ExpertPlus}`; mapset `outputs/sessions/SO_TIRED_ROCK_-_NUEKI-Mapset.zip`.
+- Log with the correction: `docs/TOOLKIT_LOG.md` (last entry). Toolkit commands: `docs/TOOLKIT.md`.
+- Scratch tools copied to `outputs/tools/` (git-ignored, local only): `scan.py map.zip` (flow scan), `ls.py map.zip a-b` (per-bar note listing), `profile2.py Diff zips…` (shape vs humans), `lightops.py` (a map's lights as ops). Fold the useful parts into `agent_mapper/` during the overhaul.
