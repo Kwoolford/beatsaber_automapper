@@ -11,6 +11,14 @@
 - "I do not find any of the feedback I am giving you is eye opening … you could have easily found this if you critiqued your work good enough."
 
 ## The work, in order
+### 0. First: try existing swing and playthrough simulators (Kyle's hunch, 2026-12-21)
+Seeing where the hands are between notes should not start from scratch. Evaluate these first (licence, whether code and weights are public, whether they run locally on our map zips), and check the local capability catalog before installing anything new:
+- **Robo-Saber**: simulated VR players that play a map, learned from real play recordings (BOXRR-23). Paper https://arxiv.org/html/2602.18319v1, preprint https://users.aalto.fi/~kimn1/robo-saber/paper/robo-saber-preprint.pdf. If usable: render its hand and arm paths for the human study maps and ours, side by side.
+- **BeatLeader analyzer**: the library behind BeatLeader's pass and tech ratings; per-swing simulation data (angles, path). https://context7.com/beatleader/beatleader-analyzer. Likely the best smoothness measure: calibrated on real ranked maps.
+- **bs-parity** (https://github.com/GalaxyMaster2/bs-parity): parity with arm rotation. **bsmap parity module** (https://jsr.io/@kvl/bsmap/doc/extensions/parity/).
+
+Whatever works feeds the smoothness view in step 2 and the critique agent in step 3. Nothing has been installed or tested yet.
+
 ### 1. Blind test: learn what smooth and musical means, from the best maps
 `data/topmaps/` has 40 top-rated maps, **all with audio** (list: `ls data/topmaps`). For each study song:
 1. **Seal first.** Without opening the human map's notes, map a section (or the whole song, Expert/Expert+) by hand. Write down **every reason and assumption** per note or phrase: which sound it plays, why this hand, why this cell and cut, and where the arm comes from and goes. Commit it before looking (the hash proves it was blind).
