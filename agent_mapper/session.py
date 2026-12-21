@@ -149,6 +149,20 @@ class Session:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+def song_names(stem: str) -> tuple[str, str]:
+    """(title, artist) from the corpus's own Info.dat for this song id, else (the file name, "")."""
+    z = REPO / "data" / "raw" / f"{stem}.zip"
+    if z.exists():
+        try:
+            with zipfile.ZipFile(z) as zf:
+                n = next(x for x in zf.namelist() if x.lower().endswith("info.dat"))
+                i = json.loads(zf.read(n).decode("utf-8-sig"))
+            return i.get("_songName") or stem, i.get("_songAuthorName") or ""
+        except Exception:  # noqa: BLE001
+            pass
+    return stem, ""
+
+
 def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = False) -> Session:
     from beatsaber_automapper.generation.export import build_info_dat
     audio = SS.resolve_audio(song)
@@ -161,7 +175,8 @@ def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = 
         shutil.rmtree(d)
     (d / "snap").mkdir(parents=True)
     g = sc["grid"]
-    info = build_info_dat(song_name=audio.stem, song_author="", bpm=g["bpm"], difficulties=[diff],
+    title, artist = song_names(audio.stem)
+    info = build_info_dat(song_name=title, song_author=artist, bpm=g["bpm"], difficulties=[diff],
                           chroma=False)
     info["_levelAuthorName"] = "agent (beatsaber_automapper toolkit)"
     dat = {"version": "3.3.0", "bpmEvents": [], "rotationEvents": [], "colorNotes": [], "bombNotes": [],
@@ -658,6 +673,13 @@ def plan(s: Session, set_text: str | None = None, add: str | None = None) -> str
 
 
 def export(s: Session, install: bool = False) -> str:
+    m = s.map()
+    info = json.loads(m.blobs[m.info_name].decode("utf-8-sig"))
+    stem = pathlib.Path(s.meta["audio"]).stem
+    if info.get("_songName") == stem:                     # sessions made before titles were looked up
+        info["_songName"], info["_songAuthorName"] = song_names(stem)
+        m.blobs[m.info_name] = json.dumps(info, indent=2).encode()
+        m.write()
     out = s.dir / f"{s.id}.zip"
     shutil.copy(s.zip, out)
     msg = [f"exported {out.relative_to(REPO)}"]

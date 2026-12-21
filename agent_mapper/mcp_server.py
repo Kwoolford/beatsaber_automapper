@@ -75,6 +75,12 @@ TOOLS = {
                        add=STR("append this line", optional=True)),
     "session_preview": _s("Write a 3D preview page (song + map, from a bar) and return its path for a browser.",
                           session=STR("session id"), bar=INT("start bar", optional=True)),
+    "page_inbox": _s("What users asked for on the page (page.py serve): new map requests and feedback on bar "
+                     "ranges that the agent has not answered yet."),
+    "page_reply": _s("Answer a page request: say what you did or will do; set its status and link the session.",
+                     request=STR("request id from page_inbox"), text=STR("the reply the user reads"),
+                     status=STR("planning|building|ready|done", optional=True),
+                     session=STR("the map session for this request", optional=True)),
     "session_export": _s("Copy the map zip out (and optionally install it into the game's custom levels).",
                          session=STR("session id"), install=BOOL("install into the game", optional=True)),
 }
@@ -94,6 +100,13 @@ def call(name: str, a: dict) -> str:
     if name == "session_new":
         s = SE.new(a["song"], a.get("difficulty", "Expert"), a.get("name"), bool(a.get("force", False)))
         return f"session {s.id}: {s.meta['bpm']:.2f} BPM, {s.score['grid']['n_bars']} bars, NJS {s.meta['njs']}"
+    if name == "page_inbox":
+        import page as PG
+        return PG.inbox()
+    if name == "page_reply":
+        import page as PG
+        PG.reply(a["request"], a["text"], a.get("status"), a.get("session"))
+        return f"replied to {a['request']}"
     if name == "session_list":
         return "\n".join(p.parent.name for p in sorted(SE.SESSIONS.glob("*/meta.json"))) or "(none)"
     s = SE.Session(a["session"])

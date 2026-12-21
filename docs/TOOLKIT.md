@@ -1,0 +1,42 @@
+# The map toolkit: start here
+
+An AI agent maps a Beat Saber song by hand, and a person steers it from a web page. The plan is in
+`TOOLKIT_PLAN.md`; what each version can and can't do is in `TOOLKIT_LOG.md`.
+
+## For the person
+```
+python agent_mapper/page.py serve          # open http://127.0.0.1:8099
+```
+1. Drop a song on the page, or pick one. The first time a song is read, it takes a few minutes: it is
+   separated into 12 instruments and transcribed.
+2. Read "How hard could it be?" and pick a difficulty, about how many notes per second, colours, lights and
+   environment. Add anything else in your own words ("only map the drums", "follow the vocals").
+3. **Ask the agent.** An agent session has to be running and reading its inbox (below).
+4. When the agent's reply says it's ready, read its plan, open the preview from any bar, and mark the
+   bars that feel wrong ("27-30: too samey"). The agent edits and replies. Repeat.
+5. **Export zip** or **Install into the game** (into the game's CustomLevels via `scripts/deploy_maps.py`).
+
+## For the agent (any harness)
+CLI, or the same tools over MCP: `claude mcp add beatsaber-toolkit -- .venv/bin/python agent_mapper/mcp_server.py`.
+```
+python agent_mapper/page.py inbox                      # what the user asked for or said
+python agent_mapper/songscore.py <song>                # hear: one row per bar (sections, energy, instruments)
+python agent_mapper/songscore.py <song> --bars 33-36   #       every instrument on 1/16 cells
+python agent_mapper/session.py new <song> --diff Expert
+python agent_mapper/session.py <id> plan --set "…"     # your vision and section plan, first
+python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segment by segment
+python agent_mapper/session.py <id> view 33-36         # the map on the song's cells
+python agent_mapper/session.py <id> stats | history | undo | preview 33
+python agent_mapper/session.py <id> stage --palette synthwave --lights club --env BigMirrorEnvironment
+python agent_mapper/page.py reply <request> "…" --status ready --session <id>
+```
+Ops (`session.py --help` for all): `note A H x,y CUT`, `del`, `cut`, `cell`, `move`, `bomb`, `wall`, `arc`,
+`chain`, `copy a-b c [mirror]`, `clear`, `mirror`, `light`, `boost`, `lights clear`. A = `bar.beat.sub`.
+Tools inform, never veto: facts (parity break, fast same-hand gap, note in a wall, cell clash) are reported
+beside each step, and acting on them is the mapper's call.
+
+## Needs
+- DeFormer (12-stem separation) in its own checkout beside this repo (`../DeFormer`, or set
+  `DEFORMER_HOME`) with its own venv and `checkpoints/deformer_m.pt`: see `agent_mapper/deformer_run.py`.
+  Licence CC-BY-NC 4.0: free use only.
+- A CUDA GPU for separation: it fits a 32 GB card with the slot-at-a-time decode (peak memory not measured) and takes about 1.2× the song's length on an RTX 5090. The CPU works, slowly.
