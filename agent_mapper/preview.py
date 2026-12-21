@@ -1,0 +1,137 @@
+#!/usr/bin/env python
+"""A 3D preview of a map session in the browser, from any bar, with the song (docs/TOOLKIT_PLAN.md v0.2).
+
+`session.py <id> preview 33` writes `<session>/preview.html` beside the session's `song.ogg` and prints
+its path; open it in any browser (file:// works, no server). The page draws the track from the player's
+seat: notes fly in at the difficulty's jump speed and distance, coloured by hand with their cut arrows,
+plus bombs, walls, arcs and chains. Controls: play/pause (space), start bar, speed, ←/→ = one bar.
+
+It is a picture for checking readability and motion, not the game: no sabers, no lighting, and the
+note approach is a straight line at constant speed (the game's jump curve is close but not identical).
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+
+
+def jump(njs: float, bpm: float, offset: float) -> tuple[float, float]:
+    """(half-jump duration in beats, jump distance in metres), as the game computes them."""
+    spb = 60.0 / bpm
+    half = 4.0
+    while njs * spb * half > 17.999:
+        half /= 2
+    half = max(half + offset, 0.25)
+    return half, njs * spb * half * 2
+
+
+def payload(s) -> dict:
+    m = s.map()
+    spb = s.spb
+    hjd, jd = jump(float(s.meta["njs"]), float(s.meta["bpm"]), float(s.meta.get("offset", 0.0)))
+    d = m.dat
+    return {
+        "id": s.id, "bpm": s.meta["bpm"], "spb": spb, "off": s.off, "njs": s.meta["njs"], "hjd": hjd, "jd": jd,
+        "notes": [[n["b"] * spb, n["x"], n["y"], n["c"], n["d"]] for n in sorted(d["colorNotes"], key=lambda n: n["b"])],
+        "bombs": [[o["b"] * spb, o["x"], o["y"]] for o in d["bombNotes"]],
+        "walls": [[o["b"] * spb, o["d"] * spb, o["x"], o.get("y", 0), o.get("w", 1), o.get("h", 5)] for o in d["obstacles"]],
+        "arcs": [[a["b"] * spb, a["x"], a["y"], a["d"], a["tb"] * spb, a["tx"], a["ty"], a["tc"], a["c"], a.get("mu", 1)]
+                 for a in d["sliders"]],
+        "chains": [[c["b"] * spb, c["x"], c["y"], c["tb"] * spb, c["tx"], c["ty"], c["sc"], c["c"]] for c in d["burstSliders"]],
+    }
+
+
+def write(s, bar: int = 1) -> str:
+    p = payload(s)
+    html = PAGE.replace("__DATA__", json.dumps(p)).replace("__BAR__", str(int(bar)))
+    out = s.dir / "preview.html"
+    out.write_text(html)
+    return (f"{out}\n(open in a browser; jump distance {p['jd']:.1f} m, half-jump {p['hjd']:g} beats, "
+            f"NJS {p['njs']}; starts at bar {bar})")
+
+
+PAGE = r"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Map preview</title>
+<style>
+ body{margin:0;background:#0b0d12;color:#cfd6e4;font:14px system-ui,sans-serif;overflow:hidden}
+ #bar{position:fixed;left:0;right:0;top:0;padding:8px 12px;background:#12151cdd;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+ button,input,select{background:#1c212c;color:#e6ebf5;border:1px solid #333b4c;border-radius:6px;padding:4px 10px;font:inherit}
+ #pos{font-variant-numeric:tabular-nums;min-width:170px}
+ canvas{display:block}
+</style></head><body>
+<div id="bar"><button id="play">▶ play</button>
+ <label>from bar <input id="from" type="number" min="1" value="__BAR__" style="width:5em"></label>
+ <label>speed <select id="rate"><option>0.5</option><option>0.75</option><option selected>1</option></select></label>
+ <span id="pos"></span><span id="info" style="opacity:.7"></span></div>
+<canvas id="c"></canvas>
+<audio id="a" src="song.ogg" preload="auto"></audio>
+<script>
+const D=__DATA__, cv=document.getElementById('c'), g=cv.getContext('2d'), au=document.getElementById('a');
+const LANE=0.6, LAYER=[0.35,0.95,1.55], EYE=1.55, BACK=1.3, VIEW=D.jd/2+2;
+const COL=['#ff3b3b','#3b8bff'], ANG={0:180,1:0,2:90,3:270,4:135,5:225,6:45,7:315};
+document.getElementById('info').textContent=`${D.id} · ${D.bpm.toFixed(2)} BPM · NJS ${D.njs} · JD ${D.jd.toFixed(1)} m · ${D.notes.length} notes`;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}
+addEventListener('resize',resize);resize();
+const tBar=b=>(D.off+(b-1)*4)*D.spb, barOf=t=>(t/D.spb-D.off)/4+1;
+function seekBar(b){au.currentTime=Math.max(0,tBar(b)-D.hjd*D.spb);}   // the bar's first notes just spawning
+au.addEventListener('loadedmetadata',()=>seekBar(+document.getElementById('from').value));
+const q=new URLSearchParams(location.search);if(q.has('bar'))document.getElementById('from').value=q.get('bar');
+if(q.has('ahead'))au.addEventListener('loadedmetadata',()=>{au.currentTime+=+q.get('ahead');});   // for screenshots
+document.getElementById('from').onchange=e=>seekBar(+e.target.value);
+document.getElementById('rate').onchange=e=>au.playbackRate=+e.target.value;
+const pb=document.getElementById('play');
+pb.onclick=()=>{au.paused?au.play():au.pause();};
+au.onplay=()=>pb.textContent='❚❚ pause'; au.onpause=()=>pb.textContent='▶ play';
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pb.click();}
+ if(e.code==='ArrowRight')seekBar(Math.floor(barOf(au.currentTime))+1);
+ if(e.code==='ArrowLeft')seekBar(Math.max(1,Math.floor(barOf(au.currentTime))-1));});
+// world: x right, y up, z ahead of the player (m). Notes travel at constant speed: z = (t-now)*speed.
+const speed=()=> (D.jd/2)/(D.hjd*D.spb);
+function P(x,y,z){const W=cv.width,H=cv.height,f=H*0.5;const zz=z+BACK;if(zz<0.05)return null;
+ return [W/2+x*f/zz, H*0.55-(y-EYE)*f/zz, f/zz];}
+function X(i){return (i-1.5)*LANE;}
+function quad(pts,fill,stroke){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+ if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.strokeStyle=stroke;g.stroke();}}
+function floor(){g.strokeStyle='#263042';g.lineWidth=1*devicePixelRatio;
+ for(let i=0;i<=4;i++){const a=P((i-2)*LANE,0,0),b=P((i-2)*LANE,0,VIEW);if(a&&b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
+ const sp=speed(),now=au.currentTime;
+ for(let b=Math.ceil(now/D.spb-D.off);;b++){const t=(D.off+b)*D.spb,z=(t-now)*sp;if(z>VIEW)break;if(z<0)continue;
+  const a=P(-2*LANE,0,z),c=P(2*LANE,0,z);if(!a||!c)continue;g.strokeStyle=(b%4===0)?'#3b4a66':'#1d2535';
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke();}}
+function note(n,now,sp){const [t,x,y,c,d]=n;const z=(t-now)*sp;if(z<-0.3||z>VIEW)return;
+ const p=P(X(x),LAYER[y],z);if(!p)return;const s=0.42*p[2]/2;
+ g.save();g.translate(p[0],p[1]);g.globalAlpha=z<0?0.25:1;
+ g.fillStyle=COL[c];g.strokeStyle='#0008';g.lineWidth=2;g.beginPath();g.roundRect(-s,-s,2*s,2*s,s*0.25);g.fill();g.stroke();
+ g.fillStyle='#fff';
+ if(d===8){g.beginPath();g.arc(0,0,s*0.28,0,7);g.fill();}
+ else{g.rotate(ANG[d]*Math.PI/180);g.beginPath();g.moveTo(-s*0.65,s*0.45);g.lineTo(s*0.65,s*0.45);g.lineTo(0,s*0.85);g.closePath();g.fill();}
+ g.restore();}
+function bomb(o,now,sp){const z=(o[0]-now)*sp;if(z<-0.3||z>VIEW)return;const p=P(X(o[1]),LAYER[o[2]],z);if(!p)return;
+ g.fillStyle='#3a3d44';g.strokeStyle='#9aa3b5';g.beginPath();g.arc(p[0],p[1],0.2*p[2]/2,0,7);g.fill();g.stroke();}
+function wall(o,now,sp){const [t,d,x,y,w,h]=o;let z0=(t-now)*sp,z1=(t+d-now)*sp;if(z1<0||z0>VIEW)return;z0=Math.max(z0,0);z1=Math.min(z1,VIEW);
+ const x0=X(x)-LANE/2,x1=X(x+w-1)+LANE/2,y0=y===0?0:LAYER[Math.min(y,2)]-0.3,y1=Math.min(y0+h*0.4,2.2);
+ const f=[P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0)],b=[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)];
+ if(f.some(q=>!q)||b.some(q=>!q))return;g.lineWidth=2;
+ quad(b,'#ff2d2d18','#ff5a5a66');quad([f[0],f[3],b[3],b[0]],'#ff2d2d22',null);quad([f[1],f[2],b[2],b[1]],'#ff2d2d22',null);
+ quad([f[3],f[2],b[2],b[3]],'#ff2d2d22',null);quad(f,'#ff2d2d30','#ff7070cc');}
+function curve(pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();let on=false;
+ for(const q of pts){const p=P(...q);if(!p){on=false;continue;}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true;}g.stroke();}
+function arc(a,now,sp){const [t,x,y,d,tt,tx,ty,tc,c,mu]=a;if((tt-now)*sp<0||(t-now)*sp>VIEW)return;
+ const pts=[];for(let i=0;i<=24;i++){const u=i/24,z=((t+(tt-t)*u)-now)*sp;if(z<0||z>VIEW)continue;
+  const ux=X(x)+(X(tx)-X(x))*u, uy=LAYER[y]+(LAYER[ty]-LAYER[y])*u+Math.sin(u*Math.PI)*0.35*mu;pts.push([ux,uy,z]);}
+ curve(pts,COL[c]+'aa',4*devicePixelRatio);}
+function chain(o,now,sp){const [t,x,y,tt,tx,ty,n,c]=o;for(let i=1;i<n;i++){const u=i/(n-1),tm=t+(tt-t)*u,z=(tm-now)*sp;if(z<-0.3||z>VIEW)continue;
+ const p=P(X(x)+(X(tx)-X(x))*u,LAYER[y]+(LAYER[ty]-LAYER[y])*u,z);if(!p)continue;const s=0.14*p[2]/2;
+ g.fillStyle=COL[c];g.fillRect(p[0]-s*1.6,p[1]-s*0.5,s*3.2,s);}}
+function frame(){const now=au.currentTime,sp=speed();g.clearRect(0,0,cv.width,cv.height);floor();
+ const lo=now-0.4,hi=now+VIEW/sp;
+ D.walls.forEach(o=>wall(o,now,sp));D.arcs.forEach(a=>arc(a,now,sp));
+ const vis=D.notes.filter(n=>n[0]>lo&&n[0]<hi).sort((a,b)=>b[0]-a[0]);
+ D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));
+ const b=barOf(now),bi=Math.floor(b),bt=Math.floor((b-bi)*4)+1;
+ document.getElementById('pos').textContent=`bar ${bi}.${bt} · ${Math.floor(now/60)}:${(now%60).toFixed(1).padStart(4,'0')}`;
+ requestAnimationFrame(frame);}
+frame();
+</script></body></html>
+"""

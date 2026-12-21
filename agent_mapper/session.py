@@ -1,0 +1,665 @@
+#!/usr/bin/env python
+"""THE MAP SESSION — build a Beat Saber map by hand, in the song's own bars (docs/TOOLKIT_PLAN.md v0.2).
+
+One session = one song + one difficulty: `outputs/sessions/<song>-<Difficulty>/` holding the working map
+(`map.zip`, playable as is), `plan.md` (the agent's own plan), `history.jsonl` (every step: ops, why,
+facts it introduced or cleared) and `snap/` (undo).
+
+**Addresses are the song score's** (`songscore.py`): `bar.beat.sub` = bar from 1, beat 1-4, sub 0-3 in
+16ths (`33.2.1`); other divisions with `/n`: `33.2.1/3` is the second triplet of beat 2, `33.2.3/8` a
+32nd. The map's beat 0 is t = 0 s, so the song's downbeat phase is folded in: bar 33 here is bar 33 in
+`songscore.py --bars 33`. Cells `x,y` (x 0-3 left→right, y 0-2 bottom→top). Cuts `↑↓←→↖↗↙↘•` or
+`U D L R UL UR DL DR X`. Hands `L` `R`.
+
+**Tools inform, never veto (plan principle 1).** Every op is applied. What it changes in the facts
+(a parity break, a same-hand gap under 150 ms, a note inside a wall, two notes in one cell) is reported
+beside it; acting on that is the mapper's choice.
+
+    session.py new 1fa93 --diff Expert                 # empty map on the song's grid
+    session.py 1fa93-Expert do "note 33.1.0 R 2,0 ↓" "note 33.1.2 L 1,0 ↓" --why "kick + hat"
+    session.py 1fa93-Expert do --file seg3.txt --why "chorus 1, hands follow the keys line"
+    session.py 1fa93-Expert view 33-36                 # the song's rows with the map on the same cells
+    session.py 1fa93-Expert stats                      # notes, NPS by section, facts
+    session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
+    session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
+    session.py 1fa93-Expert export [--install]
+
+Ops (one per line in a file; `#` comments):
+    note A H x,y CUT           a note                    del A [H]        remove a hand's note (or both)
+    cut A H CUT                change its cut            cell A H x,y     move it to another cell
+    move A H A2 [x,y] [CUT]    move it in time
+    bomb A x,y                 a bomb                    unbomb A [x,y]
+    wall A0 A1 x [w] [full|crouch|y,h]     an obstacle from A0 to A1 (default full height, width 1)
+    unwall A                   remove walls starting at A
+    arc A H A2 [mid]           an arc between this hand's notes at A and A2 (mid = control 0-1, default 1)
+    chain A H x,y A2 [slices]  a chain from this hand's note at A to tail cell x,y at A2 (slices default 4)
+    copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
+    clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import math
+import pathlib
+import shlex
+import shutil
+import sys
+import zipfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO / "src"))
+
+import mapedit as ME  # noqa: E402
+import songscore as SS  # noqa: E402
+
+SESSIONS = REPO / "outputs" / "sessions"
+KINDS = ("colorNotes", "bombNotes", "obstacles", "sliders", "burstSliders")
+FACT_LABEL = {"parity": "parity break", "gap": "same-hand gap < 150 ms", "wall": "note inside a wall",
+              "cell": "two notes in one cell"}
+
+
+class OpError(Exception):
+    pass
+
+
+def now_est() -> str:
+    from zoneinfo import ZoneInfo
+    return _dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M:%S %Z")
+
+
+# ───────────────────────────────────────────────────────────── the session
+class Session:
+    def __init__(self, sid: str):
+        self.id = sid
+        self.dir = SESSIONS / sid
+        if not (self.dir / "meta.json").exists():
+            raise OpError(f"no session {sid!r} (make one: session.py new <song> --diff Expert)")
+        self.meta = json.loads((self.dir / "meta.json").read_text())
+        self.zip = self.dir / "map.zip"
+        self.spb = 60.0 / self.meta["bpm"]
+        self.off = self.meta["phase"] / self.spb          # map beat of bar 1 beat 1
+        self._sc = None
+
+    @property
+    def score(self) -> dict:
+        if self._sc is None:
+            self._sc = SS.load(self.meta["song"])
+        return self._sc
+
+    def map(self) -> ME.Map:
+        return ME.Map(self.zip)
+
+    # addresses ↔ map beats
+    def beat(self, addr: str) -> float:
+        a, _, div = addr.partition("/")
+        parts = a.split(".")
+        try:
+            bar = int(parts[0])
+            bt = int(parts[1]) if len(parts) > 1 else 1
+            sub = float(parts[2]) if len(parts) > 2 else 0.0
+            d = int(div) if div else 4
+        except ValueError:
+            raise OpError(f"address must be bar.beat.sub (e.g. 33.2.1 or 33.2.1/3), got {addr!r}")
+        if not (1 <= bt <= 4) or sub < 0 or sub >= d:
+            raise OpError(f"address {addr!r}: beat 1-4, sub 0-{d - 1}")
+        b = self.off + (bar - 1) * 4 + (bt - 1) + sub / d
+        if b < 0:
+            raise OpError(f"{addr} is before the song starts")
+        return round(b, 4)
+
+    def addr(self, b: float) -> str:
+        rel = b - self.off
+        q = round(rel * 48) / 48                 # beats arrive rounded (3 dp); snap to the finest grid
+        if abs(rel - q) < 3e-3:
+            rel = q
+        bar = int(math.floor(rel / 4 + 1e-6))
+        within = rel - bar * 4
+        bt = int(math.floor(within + 1e-6))
+        frac = within - bt
+        for d in (4, 3, 8, 6, 12, 16):
+            k = frac * d
+            if abs(k - round(k)) < 2e-3:
+                k = int(round(k)) % d
+                return f"{bar + 1}.{bt + 1}.{k}" + ("" if d == 4 else f"/{d}")
+        return f"{bar + 1}.{bt + 1}+{frac:.3f}"
+
+    def bar_range(self, spec: str) -> tuple[int, int]:
+        a, _, b = spec.partition("-")
+        return int(a), int(b or a)
+
+    def bar_beats(self, b0: int, b1: int) -> tuple[float, float]:
+        return self.off + (b0 - 1) * 4, self.off + b1 * 4
+
+    # history
+    def _hist(self) -> list[dict]:
+        f = self.dir / "history.jsonl"
+        return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+
+    def _append(self, rec: dict) -> None:
+        with (self.dir / "history.jsonl").open("a") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = False) -> Session:
+    from beatsaber_automapper.generation.export import build_info_dat
+    audio = SS.resolve_audio(song)
+    sc = SS.build(audio)
+    sid = name or f"{audio.stem.replace(' ', '_')}-{diff}"
+    d = SESSIONS / sid
+    if d.exists() and not force:
+        raise OpError(f"session {sid} exists (open it, or new --force to start over)")
+    if d.exists():
+        shutil.rmtree(d)
+    (d / "snap").mkdir(parents=True)
+    g = sc["grid"]
+    info = build_info_dat(song_name=audio.stem, song_author="", bpm=g["bpm"], difficulties=[diff],
+                          chroma=False)
+    info["_levelAuthorName"] = "agent (beatsaber_automapper toolkit)"
+    dat = {"version": "3.3.0", "bpmEvents": [], "rotationEvents": [], "colorNotes": [], "bombNotes": [],
+           "obstacles": [], "sliders": [], "burstSliders": [], "waypoints": [], "basicBeatmapEvents": [],
+           "colorBoostBeatmapEvents": [], "lightColorEventBoxGroups": [], "lightRotationEventBoxGroups": [],
+           "lightTranslationEventBoxGroups": [], "basicEventTypesWithKeywords": {}, "useNormalEventsAsCompatibleEvents": True}
+    ogg = d / "song.ogg"
+    if audio.suffix.lower() in (".ogg", ".egg"):
+        shutil.copy(audio, ogg)
+    else:
+        from beatsaber_automapper.data.audio import convert_to_ogg
+        convert_to_ogg(audio, ogg)
+    with zipfile.ZipFile(d / "map.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("Info.dat", json.dumps(info, indent=2))
+        zf.writestr(f"{diff}Standard.dat", json.dumps(dat))
+        zf.write(ogg, "song.ogg")
+    meta = {"song": song, "audio": sc["audio"], "difficulty": diff, "bpm": g["bpm"], "phase": g["phase"],
+            "njs": info["_difficultyBeatmapSets"][0]["_difficultyBeatmaps"][0]["_noteJumpMovementSpeed"],
+            "offset": info["_difficultyBeatmapSets"][0]["_difficultyBeatmaps"][0]["_noteJumpStartBeatOffset"],
+            "created": now_est()}
+    (d / "meta.json").write_text(json.dumps(meta, indent=1))
+    (d / "plan.md").write_text(f"# Plan: {audio.stem}, {diff}\n\n(the mapper writes its vision here)\n")
+    s = Session(sid)
+    s._append({"n": 0, "t": now_est(), "ops": [f"new {song} --diff {diff}"], "why": "session created"})
+    return s
+
+
+# ───────────────────────────────────────────────────────────── ops
+def _find(m: ME.Map, b: float, c: int) -> dict:
+    n = m.find(b, c)
+    if n is None:
+        raise OpError(f"no {'LR'[c]} note there")
+    return n
+
+
+def _in_range(o: dict, b0: float, b1: float) -> bool:
+    return b0 - 1e-4 <= o["b"] < b1 - 1e-4
+
+
+def _shift(o: dict, db: float) -> dict:
+    o = dict(o)
+    o["b"] = round(o["b"] + db, 4)
+    if "tb" in o:
+        o["tb"] = round(o["tb"] + db, 4)
+    return o
+
+
+def _mirror(o: dict, kind: str) -> dict:
+    o = dict(o)
+    if "c" in o:
+        o["c"] = 1 - o["c"]
+    w = int(o.get("w", 1)) if kind == "obstacles" else 1
+    o["x"] = 4 - w - int(o["x"])
+    if "tx" in o:
+        o["tx"] = 3 - int(o["tx"])
+    if "d" in o and kind != "obstacles":
+        o["d"] = ME.H_MIRROR[int(o["d"])]
+    if kind == "sliders":
+        o["tc"] = ME.H_MIRROR[int(o["tc"])]      # an arc's tc is its tail CUT, not a colour
+    return o
+
+
+def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
+    """Apply one op line to the loaded map. Returns (what happened, beats touched)."""
+    a = shlex.split(line)
+    if not a:
+        return "", []
+    op, args = a[0].lower(), a[1:]
+    dat = m.dat
+    try:
+        if op in ("note", "place"):
+            b, c, (x, y), d = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2]), ME.parse_cut(args[3])
+            old = m.find(b, c)
+            if old is not None:
+                dat["colorNotes"].remove(old)
+            dat["colorNotes"].append({"b": b, "x": x, "y": y, "c": c, "d": d, "a": 0})
+            return f"{'LR'[c]} {x},{y}{ME.ARROW[d]} at {args[0]}" + (" (replaced)" if old else ""), [b]
+        if op == "del":
+            b = s.beat(args[0])
+            cs = [ME.parse_hand(args[1])] if len(args) > 1 else [0, 1]
+            gone = [n for n in m.at(b) if n["c"] in cs]
+            if not gone:
+                raise OpError("no note there")
+            for n in gone:
+                dat["colorNotes"].remove(n)
+            return f"deleted {len(gone)} at {args[0]}", [b]
+        if op == "cut":
+            b, c = s.beat(args[0]), ME.parse_hand(args[1])
+            n = _find(m, b, c)
+            n["d"] = ME.parse_cut(args[2])
+            return f"{'LR'[c]} at {args[0]} now {ME.ARROW[n['d']]}", [b]
+        if op == "cell":
+            b, c = s.beat(args[0]), ME.parse_hand(args[1])
+            n = _find(m, b, c)
+            n["x"], n["y"] = ME.parse_cell(args[2])
+            return f"{'LR'[c]} at {args[0]} now {n['x']},{n['y']}", [b]
+        if op == "move":
+            b, c, b2 = s.beat(args[0]), ME.parse_hand(args[1]), s.beat(args[2])
+            n = _find(m, b, c)
+            n["b"] = b2
+            for t in args[3:]:
+                if "," in t:
+                    n["x"], n["y"] = ME.parse_cell(t)
+                else:
+                    n["d"] = ME.parse_cut(t)
+            return f"moved {'LR'[c]} {args[0]} → {args[2]}", [b, b2]
+        if op == "bomb":
+            b, (x, y) = s.beat(args[0]), ME.parse_cell(args[1])
+            dat["bombNotes"].append({"b": b, "x": x, "y": y})
+            return f"bomb {x},{y} at {args[0]}", [b]
+        if op == "unbomb":
+            b = s.beat(args[0])
+            cell = ME.parse_cell(args[1]) if len(args) > 1 else None
+            gone = [o for o in dat["bombNotes"] if ME._near(o["b"], b) and (cell is None or (o["x"], o["y"]) == cell)]
+            for o in gone:
+                dat["bombNotes"].remove(o)
+            return f"removed {len(gone)} bomb(s) at {args[0]}", [b]
+        if op == "wall":
+            b0, b1, x = s.beat(args[0]), s.beat(args[1]), int(args[2])
+            w, y, h = 1, 0, 5
+            for t in args[3:]:
+                if t == "full":
+                    y, h = 0, 5
+                elif t == "crouch":
+                    y, h = 2, 3
+                elif "," in t:
+                    y, h = (int(v) for v in t.split(","))
+                else:
+                    w = int(t)
+            if b1 <= b0:
+                raise OpError("wall end must be after its start")
+            dat["obstacles"].append({"b": b0, "d": round(b1 - b0, 4), "x": x, "y": y, "w": w, "h": h})
+            return f"wall x={x} w={w} {'crouch' if y == 2 else 'full' if (y, h) == (0, 5) else f'y={y} h={h}'} {args[0]}→{args[1]}", [b0, b1]
+        if op == "unwall":
+            b = s.beat(args[0])
+            gone = [o for o in dat["obstacles"] if ME._near(o["b"], b)]
+            for o in gone:
+                dat["obstacles"].remove(o)
+            return f"removed {len(gone)} wall(s) at {args[0]}", [b]
+        if op == "arc":
+            b, c, b2 = s.beat(args[0]), ME.parse_hand(args[1]), s.beat(args[2])
+            h, t = _find(m, b, c), _find(m, b2, c)
+            mu = float(args[3]) if len(args) > 3 else 1.0
+            dat["sliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "mu": mu,
+                                   "tb": b2, "tx": t["x"], "ty": t["y"], "tc": t["d"], "tmu": mu, "m": 0})
+            return f"arc {'LR'[c]} {args[0]} → {args[2]}", [b, b2]
+        if op == "chain":
+            b, c, (tx, ty), b2 = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2]), s.beat(args[3])
+            h = _find(m, b, c)
+            sc = int(args[4]) if len(args) > 4 else 4
+            dat["burstSliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "tb": b2,
+                                        "tx": tx, "ty": ty, "sc": sc, "s": 1.0})
+            return f"chain {'LR'[c]} {args[0]} → {tx},{ty} at {args[3]} ({sc} links)", [b, b2]
+        if op in ("clear", "copy", "mirror"):
+            a0, a1 = s.bar_range(args[0])
+            lo, hi = s.bar_beats(a0, a1)
+            if op == "clear":
+                n = 0
+                for k in KINDS:
+                    keep = [o for o in dat[k] if not _in_range(o, lo, hi)]
+                    n += len(dat[k]) - len(keep)
+                    dat[k] = keep
+                return f"cleared bars {a0}-{a1} ({n} objects)", [lo, hi - 1e-3]
+            if op == "mirror":
+                for k in KINDS:
+                    dat[k] = [(_mirror(o, k) if _in_range(o, lo, hi) else o) for o in dat[k]]
+                return f"mirrored bars {a0}-{a1}", [lo, hi - 1e-3]
+            c0 = int(args[1])
+            db = (c0 - a0) * 4
+            mir = len(args) > 2 and args[2] == "mirror"
+            tlo, thi = lo + db, hi + db
+            n = 0
+            for k in KINDS:
+                src = [o for o in dat[k] if _in_range(o, lo, hi)]
+                dat[k] = [o for o in dat[k] if not _in_range(o, tlo, thi)]
+                for o in src:
+                    o2 = _shift(o, db)
+                    dat[k].append(_mirror(o2, k) if mir else o2)
+                    n += 1
+            return f"copied bars {a0}-{a1} → {c0}-{c0 + a1 - a0}{' mirrored' if mir else ''} ({n} objects)", [tlo, thi - 1e-3]
+    except (IndexError, ValueError) as e:
+        raise OpError(f"{line!r}: wrong arguments ({e}); see `session.py --help`")
+    except ME.EditError as e:
+        raise OpError(f"{line!r}: {e}")
+    raise OpError(f"unknown op {op!r}")
+
+
+def _facts(m: ME.Map) -> dict[str, set]:
+    try:
+        return ME._problems(m)
+    except Exception:  # noqa: BLE001
+        return {k: set() for k in FACT_LABEL}
+
+
+def do(s: Session, lines: list[str], why: str) -> str:
+    """Apply op lines as ONE step (one undo). Every line is applied; facts are reported, never refused."""
+    lines = [ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("#")]
+    if not lines:
+        return "nothing to do"
+    m = s.map()
+    before = _facts(m)
+    snap_n = len(list((s.dir / "snap").glob("*.json"))) + 1
+    (s.dir / "snap" / f"{snap_n:05d}.json").write_text(json.dumps(m.dat))
+    done, touched, errors = [], [], []
+    for ln in lines:
+        try:
+            msg, bs = apply_op(s, m, ln)
+            done.append(msg)
+            touched += bs
+        except OpError as e:
+            errors.append(str(e))
+    m.write()
+    after = _facts(m)
+    new_f = {k: sorted(after[k] - before[k]) for k in after}
+    gone_f = {k: sorted(before[k] - after[k]) for k in after}
+    n = len(s._hist())
+    s._append({"n": n, "t": now_est(), "ops": lines, "why": why, "snap": snap_n,
+               "errors": errors,
+               "facts_new": {k: [[s.addr(b), "LR"[c]] for b, c in v] for k, v in new_f.items() if v},
+               "facts_cleared": {k: len(v) for k, v in gone_f.items() if v}})
+    out = [f"step {n}: {len(done)} op(s) applied" + (f", {len(errors)} not understood" if errors else "")]
+    if len(done) <= 12:
+        out += [f"  {d}" for d in done]
+    out += [f"  ✗ {e}" for e in errors]
+    for k, v in new_f.items():
+        if v:
+            out.append(f"  fact: {FACT_LABEL[k]} at " + ", ".join(f"{s.addr(b)} {'LR'[c]}" for b, c in v[:8])
+                       + (" …" if len(v) > 8 else ""))
+    for k, v in gone_f.items():
+        if v:
+            out.append(f"  cleared: {len(v)} × {FACT_LABEL[k]}")
+    if touched:
+        bars = sorted({int(math.floor((b - s.off) / 4)) + 1 for b in touched})
+        out.append(f"  bars touched: {bars[0]}-{bars[-1]}" if len(bars) > 1 else f"  bar touched: {bars[0]}")
+    return "\n".join(out)
+
+
+def undo(s: Session) -> str:
+    h = s._hist()
+    live = [r for r in h if r.get("snap") and not r.get("undone")]
+    undone_ids = {r["undoes"] for r in h if "undoes" in r}
+    live = [r for r in live if r["n"] not in undone_ids]
+    if not live:
+        return "nothing to undo"
+    r = live[-1]
+    m = s.map()
+    m.dat = json.loads((s.dir / "snap" / f"{r['snap']:05d}.json").read_text())
+    m.write()
+    s._append({"n": len(h), "t": now_est(), "ops": ["undo"], "why": f"undo step {r['n']}", "undoes": r["n"]})
+    return f"undid step {r['n']}: {r['why']}"
+
+
+def history(s: Session, last: int = 20) -> str:
+    out = []
+    for r in s._hist()[-last:]:
+        ops = r["ops"]
+        o = ops[0] if len(ops) == 1 else f"{len(ops)} ops ({ops[0]} …)"
+        f = r.get("facts_new") or {}
+        fs = "; ".join(f"{len(v)} {FACT_LABEL[k]}" for k, v in f.items())
+        out.append(f"{r['n']:4d} {r['t'][11:16]}  {o:42.42s}  why: {r['why']}" + (f"  [new: {fs}]" if fs else ""))
+    return "\n".join(out)
+
+
+# ───────────────────────────────────────────────────────────── views
+def _map_rows(s: Session, m: ME.Map, parity: dict):
+    """Rows for songscore.bars_text: L and R hands (cell + cut + parity), bombs, walls, arcs/chains."""
+    spb = s.spb
+    notes = m.notes
+    viol = parity
+
+    def rows(bar, t0, cell, n, w):
+        b0 = t0 / spb
+        cb = cell / spb
+        def idx(b):
+            return int(math.floor((b - b0) / cb + 0.5))
+        out = []
+        for c, nm in ((0, "L map"), (1, "R map")):
+            cells = ["·"] * n
+            for nt in notes:
+                if nt["c"] != c:
+                    continue
+                i = idx(nt["b"])
+                if 0 <= i < n:
+                    off = abs((nt["b"] - b0) / cb - i) > 0.05
+                    p = viol.get((round(nt["b"], 3), c), "")
+                    cells[i] = f"{nt['x']}{nt['y']}{ME.ARROW[nt['d']]}{p}{'~' if off else ''}"
+            for a in m.dat["sliders"]:
+                if a["c"] == c:
+                    for bb, mark in ((a["b"], "("), (a["tb"], ")")):
+                        i = idx(bb)
+                        if 0 <= i < n and cells[i] != "·":
+                            cells[i] += mark
+            for ch in m.dat["burstSliders"]:
+                if ch["c"] == c:
+                    i = idx(ch["b"])
+                    if 0 <= i < n:
+                        cells[i] += "⛓"
+            out.append(f"{nm:11s}" + "".join(x[:w - 1].ljust(w) for x in cells).rstrip())
+        bombs = ["·"] * n
+        anyb = False
+        for o in m.dat["bombNotes"]:
+            i = idx(o["b"])
+            if 0 <= i < n:
+                bombs[i] = f"b{o['x']}{o['y']}"
+                anyb = True
+        if anyb:
+            out.append(f"{'bombs':11s}" + "".join(x[:w - 1].ljust(w) for x in bombs).rstrip())
+        walls = [""] * n
+        for o in m.dat["obstacles"]:
+            for i in range(n):
+                bb = b0 + i * cb
+                if o["b"] - 1e-3 <= bb < o["b"] + o["d"]:
+                    lanes = "".join(str(x) for x in range(int(o["x"]), int(o["x"]) + int(o["w"])))
+                    walls[i] = (walls[i] + ("c" if o.get("y", 0) >= 2 else "") + lanes)[:w - 1]
+        if any(walls):
+            out.append(f"{'walls':11s}" + "".join((x or "·").ljust(w) for x in walls).rstrip())
+        return out
+    return rows
+
+
+def _parity_tags(m: ME.Map) -> dict:
+    """(beat, color) -> 'F'/'B' per swing start, '!' added on a parity break (swing_sim)."""
+    from beatsaber_automapper.evaluation import swing_sim as ss
+
+    class _N:
+        __slots__ = ("beat", "x", "y", "color", "direction")
+
+        def __init__(self, n):
+            self.beat, self.x, self.y, self.color, self.direction = (
+                float(n["b"]), int(n["x"]), int(n["y"]), int(n["c"]), int(n["d"]))
+
+    class _BM:
+        def __init__(self, notes):
+            self.color_notes = sorted((_N(n) for n in notes), key=lambda n: (n.beat, n.color))
+            self.bomb_notes = []
+    tags = {}
+    if not m.notes:
+        return tags
+    card = ss.simulate(_BM(m.notes), bpm=m.bpm)
+    for color, hand in card.per_hand.items():
+        for sw in hand.swings:
+            t = "F" if int(sw.parity) == 0 else "B"
+            if sw.reset_kind == "violation":
+                t += "!"
+            elif sw.is_reset:
+                t += "r"             # same direction again, but with time to re-swing (not a break)
+            tags[(round(sw.beat, 3), color)] = t
+    return tags
+
+
+def view(s: Session, bars: str, sub: int = 4, song_rows: bool = True) -> str:
+    b0, b1 = s.bar_range(bars)
+    m = s.map()
+    rows = _map_rows(s, m, _parity_tags(m))
+    txt = SS.bars_text(s.score, b0, b1, sub=sub, extra_rows=rows, legend=False)
+    if not song_rows:
+        keep = [ln for ln in txt.splitlines() if ln.startswith(("──", "L map", "R map", "bombs", "walls"))
+                or ln.strip().startswith("1 ")]
+        txt = "\n".join(keep)
+    return txt + ("\n\n# map cells: xy + cut, then F/B = forehand/backhand swing (! = parity break, r = a timed reset), "
+                  "( ) arc head/tail, ⛓ chain head, ~ off these cells (try --sub 3/8); walls = lanes covered "
+                  "(c = crouch)")
+
+
+def stats(s: Session) -> str:
+    m = s.map()
+    sc = s.score
+    g = sc["grid"]
+    notes = m.notes
+    tags = _parity_tags(m)
+    breaks = sum(1 for v in tags.values() if v.endswith("!"))
+    facts = _facts(m)
+    out = [f"# {s.id}: {len(notes)} notes (L {sum(n['c'] == 0 for n in notes)} / R {sum(n['c'] == 1 for n in notes)}), "
+           f"{len(m.dat['bombNotes'])} bombs, {len(m.dat['obstacles'])} walls, {len(m.dat['sliders'])} arcs, "
+           f"{len(m.dat['burstSliders'])} chains · {g['bpm']:.2f} BPM · NJS {s.meta['njs']}",
+           "# facts: " + ", ".join(f"{len(v)} {FACT_LABEL[k]}" for k, v in facts.items()) + f" ({breaks} swings tagged !)"]
+    if notes:
+        t = sorted(n["b"] * s.spb for n in notes)
+        out.append(f"# whole song: {len(notes) / max(t[-1] - t[0], 1e-6):.2f} NPS between first and last note "
+                   f"({_mm(t[0])}–{_mm(t[-1])})")
+    out.append(f"{'section':10s} {'bars':>9s} {'notes':>6s} {'NPS':>5s}  energy  empty bars")
+    for sec in sc["sections"]:
+        lo, hi = s.bar_beats(sec["bar0"], sec["bar0"] + sec["bars"] - 1)
+        ns = [n for n in notes if lo <= n["b"] < hi]
+        dur = sec["bars"] * g["bar_s"]
+        empty = [sec["bar0"] + i for i in range(sec["bars"])
+                 if not any(s.bar_beats(sec["bar0"] + i, sec["bar0"] + i)[0] <= n["b"] < s.bar_beats(sec["bar0"] + i, sec["bar0"] + i)[1] for n in ns)]
+        e = sc["energy"][sec["bar0"] - 1: sec["bar0"] - 1 + sec["bars"]]
+        out.append(f"{sec['label'] + ('*' if sec['repeat_of_bar'] else ''):10s} {sec['bar0']:>4d}-{sec['bar0'] + sec['bars'] - 1:<4d} "
+                   f"{len(ns):6d} {len(ns) / dur:5.2f}  {sum(e) / len(e):4.1f}    {_ranges(empty)}")
+    return "\n".join(out)
+
+
+def _mm(t: float) -> str:
+    return f"{int(t // 60)}:{t % 60:04.1f}"
+
+
+def _ranges(xs: list[int]) -> str:
+    if not xs:
+        return "-"
+    out, a, p = [], xs[0], xs[0]
+    for x in xs[1:] + [None]:
+        if x is not None and x == p + 1:
+            p = x
+            continue
+        out.append(f"{a}" if a == p else f"{a}-{p}")
+        if x is not None:
+            a = p = x
+    return ",".join(out)
+
+
+def plan(s: Session, set_text: str | None = None, add: str | None = None) -> str:
+    f = s.dir / "plan.md"
+    if set_text is not None:
+        f.write_text(set_text.rstrip() + "\n")
+    if add is not None:
+        with f.open("a") as fh:
+            fh.write(f"\n- {now_est()}: {add}\n")
+    return f.read_text()
+
+
+def export(s: Session, install: bool = False) -> str:
+    out = s.dir / f"{s.id}.zip"
+    shutil.copy(s.zip, out)
+    msg = [f"exported {out.relative_to(REPO)}"]
+    if install:
+        import subprocess
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "deploy_maps.py"), str(out)],
+                           capture_output=True, text=True)
+        msg.append((r.stdout + r.stderr).strip()[-600:])
+    return "\n".join(msg)
+
+
+def preview(s: Session, bar: int = 1) -> str:
+    import preview as PV
+    return PV.write(s, bar)
+
+
+# ───────────────────────────────────────────────────────────── CLI
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if argv[0] == "new":
+        ap = argparse.ArgumentParser(prog="session.py new")
+        ap.add_argument("song")
+        ap.add_argument("--diff", default="Expert", choices=["Easy", "Normal", "Hard", "Expert", "ExpertPlus"])
+        ap.add_argument("--name")
+        ap.add_argument("--force", action="store_true")
+        a = ap.parse_args(argv[1:])
+        s = new(a.song, a.diff, a.name, a.force)
+        print(f"session {s.id} at {s.dir.relative_to(REPO)} · {s.meta['bpm']:.2f} BPM · "
+              f"{s.score['grid']['n_bars']} bars · write your plan: session.py {s.id} plan --set '...'")
+        return 0
+    if argv[0] == "list":
+        for d in sorted(SESSIONS.glob("*/meta.json")):
+            print(d.parent.name)
+        return 0
+    s = Session(argv[0])
+    cmd, rest = (argv[1] if len(argv) > 1 else "stats"), argv[2:]
+    ap = argparse.ArgumentParser(prog=f"session.py {s.id} {cmd}")
+    if cmd == "do":
+        ap.add_argument("ops", nargs="*")
+        ap.add_argument("--file", type=pathlib.Path)
+        ap.add_argument("--why", default="")
+        a = ap.parse_args(rest)
+        lines = list(a.ops) + (a.file.read_text().splitlines() if a.file else [])
+        print(do(s, lines, a.why))
+    elif cmd == "view":
+        ap.add_argument("bars")
+        ap.add_argument("--sub", type=int, default=4)
+        ap.add_argument("--map-only", action="store_true")
+        a = ap.parse_args(rest)
+        print(view(s, a.bars, a.sub, not a.map_only))
+    elif cmd == "stats":
+        print(stats(s))
+    elif cmd == "undo":
+        print(undo(s))
+    elif cmd == "history":
+        ap.add_argument("--last", type=int, default=20)
+        print(history(s, ap.parse_args(rest).last))
+    elif cmd == "plan":
+        ap.add_argument("--set")
+        ap.add_argument("--add")
+        a = ap.parse_args(rest)
+        print(plan(s, a.set, a.add))
+    elif cmd == "preview":
+        ap.add_argument("bar", type=int, nargs="?", default=1)
+        print(preview(s, ap.parse_args(rest).bar))
+    elif cmd == "export":
+        ap.add_argument("--install", action="store_true")
+        print(export(s, ap.parse_args(rest).install))
+    else:
+        print(f"unknown command {cmd!r}\n{__doc__}")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except OpError as e:
+        print(f"error: {e}")
+        sys.exit(2)

@@ -413,8 +413,12 @@ def _bleed_of(sc: dict, k: str, ns: list, lv: dict, t0: float, t1: float) -> str
     return None
 
 
-def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_DB) -> str:
-    """Bars b0..b1 (1-indexed, inclusive): one row per audible instrument, `sub` cells per beat."""
+def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_DB,
+              extra_rows=None, legend: bool = True) -> str:
+    """Bars b0..b1 (1-indexed, inclusive): one row per audible instrument, `sub` cells per beat.
+
+    `extra_rows(bar, t0, cell, n, w) -> list[str]` adds rows under the song's (the map session draws the
+    map there, on the same cells)."""
     g = sc["grid"]
     bpb = g["beats_per_bar"]
     n = bpb * sub
@@ -472,6 +476,10 @@ def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_
                     lines.append(f"{'  words':11s}{wl}")
         if faint:
             lines.append(f"{'':11s}faint (dB vs mix): " + ", ".join(faint))
+        if extra_rows is not None:
+            lines.extend(extra_rows(bar, t0, cell, n, w))
+    if not legend:
+        return "\n".join(lines)
     lines.append("")
     lines.append("# cells: drums K kick S snare H hat C crash (lower case = soft) · pitched: note at onset, "
                  "─ held, ~X held over from the bar before, +n = n more notes start with it · sfx X/x · the number after the name = level vs the mix (dB)")
