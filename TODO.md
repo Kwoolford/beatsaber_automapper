@@ -55,7 +55,7 @@ as many tools as it needs, for as long as it takes.
 
 ## ▶️ 2026-12-21 — NEW DIRECTION: the interactive map toolkit. START WITH [`docs/HANDOFF_2026-12-21_toolkit.md`](docs/HANDOFF_2026-12-21_toolkit.md), then [`docs/TOOLKIT_PLAN.md`](docs/TOOLKIT_PLAN.md)
 The agent builds maps with tools (ears, eyes, hands, stage, page); no test cases or gates (Kyle: "I do not want to handicap
-creativity"); no ML retrain; Kyle sees version milestones only. Log: [`docs/TOOLKIT_LOG.md`](docs/TOOLKIT_LOG.md). Current: **v0.1-v0.4 built 2026-12-21; v1 (Kyle runs the loop on his own songs) is next. Start: [`docs/TOOLKIT.md`](docs/TOOLKIT.md)**. The SO TIRED ROCK item below is paused, not dropped.
+creativity"); no ML retrain; Kyle sees version milestones only. Log: [`docs/TOOLKIT_LOG.md`](docs/TOOLKIT_LOG.md). Current: **v0.1-v0.4 built 2026-12-21; v1 (Kyle runs the loop on his own songs) is next. Start: [`docs/TOOLKIT.md`](docs/TOOLKIT.md)**. SO TIRED ROCK (below) was mapped with the toolkit on 2026-12-21 to Kyle's new brief (about 5 NPS, peaks and valleys by instrument focus, light show): session `SO_TIRED_ROCK_-_NUEKI-Expert`, installed in BSManager; awaits his play-through (see TOOLKIT_LOG).
 
 ## 🎯 ACTIVE WORK ITEM — hand-build "SO TIRED ROCK" (NUEKI), by the charter loop
 

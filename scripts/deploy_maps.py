@@ -152,10 +152,29 @@ def safe_folder_name(name: str) -> str:
     return cleaned.strip().rstrip(".")[:120]
 
 
-def deploy(zip_path: Path, dest_root: Path, replace: bool, dry_run: bool) -> str | None:
-    song_id, variant, rest, title = parse_stem(zip_path.stem)
-    tag = " ".join(x for x in (variant, rest) if x)
-    folder = safe_folder_name(f"AUTO {title} [{tag}]" if tag else f"AUTO {title}")
+def has_songcore(custom_levels: Path) -> bool:
+    """Custom levels only show in game with SongCore; a vanilla install ignores the folder."""
+    root = custom_levels.parent.parent
+    return any(root.glob("Plugins/SongCore*.dll"))
+
+
+def zip_info(zip_path: Path) -> dict:
+    with zipfile.ZipFile(zip_path) as z:
+        n = next(x for x in z.namelist() if x.split("/")[-1].lower() == "info.dat")
+        return json.loads(z.read(n).decode("utf-8-sig"))
+
+
+def deploy(zip_path: Path, dest_root: Path, replace: bool, dry_run: bool, keep_info: bool = False) -> str | None:
+    if keep_info:          # a toolkit session's map: its Info.dat already names the song, artist and mapper
+        info0 = zip_info(zip_path)
+        diffs = [d["_difficulty"] for s in info0.get("_difficultyBeatmapSets", []) for d in s["_difficultyBeatmaps"]]
+        song_id, variant, title = zip_path.stem, "", info0.get("_songName") or zip_path.stem
+        tag = " ".join(diffs)
+        folder = safe_folder_name(f"{title} - {info0.get('_songAuthorName', '')} [{tag}]".replace(" -  [", " ["))
+    else:
+        song_id, variant, rest, title = parse_stem(zip_path.stem)
+        tag = " ".join(x for x in (variant, rest) if x)
+        folder = safe_folder_name(f"AUTO {title} [{tag}]" if tag else f"AUTO {title}")
     target = dest_root / folder
 
     if target.exists():
@@ -179,6 +198,11 @@ def deploy(zip_path: Path, dest_root: Path, replace: bool, dry_run: bool) -> str
         return f"  FAIL  {zip_path.name}: no Info.dat inside"
 
     info = json.loads(info_path.read_text(encoding="utf-8-sig"))
+    if keep_info:
+        if not info.get("_coverImageFilename") and make_cover(target / "cover.png", (60, 60, 70), title):
+            info["_coverImageFilename"] = "cover.png"
+            info_path.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+        return f"  OK    {folder}"
     _, artist = SONGS.get(song_id, (title, "Unknown Artist"))
     info["_songName"] = title
     info["_songSubName"] = tag
@@ -202,9 +226,11 @@ def main() -> int:
     ap.add_argument("--list-dest", action="store_true", help="show detected install(s) and exit")
     ap.add_argument("--replace", action="store_true", help="overwrite an already-installed map")
     ap.add_argument("--dry-run", action="store_true", help="show what would happen")
+    ap.add_argument("--keep-info", action="store_true",
+                    help="keep the zip's own song name, artist and mapper (toolkit sessions)")
     args = ap.parse_args()
 
-    detected = find_custom_levels()
+    detected = sorted(find_custom_levels(), key=lambda p: not has_songcore(p))   # modded installs first
     if args.list_dest:
         if not detected:
             print("No Beat Saber install found. Looked in:")
@@ -214,7 +240,8 @@ def main() -> int:
         print("Detected CustomLevels targets (newest first):")
         for p in detected:
             n = len(list(p.glob("*"))) if p.exists() else 0
-            print(f"  {p}   [{n} maps installed]" if p.exists() else f"  {p}   [will be created]")
+            sc = "SongCore" if has_songcore(p) else "no SongCore: custom maps won't show"
+            print(f"  {p}   [{n} maps installed; {sc}]" if p.exists() else f"  {p}   [will be created; {sc}]")
         return 0
 
     if not args.zips:
@@ -239,7 +266,7 @@ def main() -> int:
             print(f"  FAIL  {zp}: not found")
             rc = 1
             continue
-        msg = deploy(zp, dest, args.replace, args.dry_run)
+        msg = deploy(zp, dest, args.replace, args.dry_run, args.keep_info)
         print(msg)
         if msg and msg.strip().startswith("FAIL"):
             rc = 1

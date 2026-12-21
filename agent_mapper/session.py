@@ -160,6 +160,9 @@ def song_names(stem: str) -> tuple[str, str]:
             return i.get("_songName") or stem, i.get("_songAuthorName") or ""
         except Exception:  # noqa: BLE001
             pass
+    if " - " in stem:                                     # "Title - Artist" file names
+        a, b = stem.rsplit(" - ", 1)
+        return a.strip(), b.strip()
     return stem, ""
 
 
@@ -676,7 +679,7 @@ def export(s: Session, install: bool = False) -> str:
     m = s.map()
     info = json.loads(m.blobs[m.info_name].decode("utf-8-sig"))
     stem = pathlib.Path(s.meta["audio"]).stem
-    if info.get("_songName") == stem:                     # sessions made before titles were looked up
+    if info.get("_songName") == stem or info.get("_songName") == song_names(stem)[0] and not info.get("_songAuthorName"):
         info["_songName"], info["_songAuthorName"] = song_names(stem)
         m.blobs[m.info_name] = json.dumps(info, indent=2).encode()
         m.write()
@@ -685,7 +688,7 @@ def export(s: Session, install: bool = False) -> str:
     msg = [f"exported {out.relative_to(REPO)}"]
     if install:
         import subprocess
-        r = subprocess.run([sys.executable, str(REPO / "scripts" / "deploy_maps.py"), str(out)],
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "deploy_maps.py"), "--keep-info", "--replace", str(out)],
                            capture_output=True, text=True)
         msg.append((r.stdout + r.stderr).strip()[-600:])
     return "\n".join(msg)

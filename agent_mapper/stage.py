@@ -34,6 +34,7 @@ PALETTES = {
     "classic":   ("#c81414", "#288ed2", "#c81414", "#288ed2", "#ff3030", "#ff1f8f", "#00c8ff"),
     "synthwave": ("#ff2a6d", "#05d9e8", "#d300c5", "#01c5c4", "#f9c80e", "#ff6ec7", "#7df9ff"),
     "ember":     ("#ff5a1f", "#ffd23f", "#ff3d00", "#ffa000", "#8b1e00", "#ff7b00", "#fff07c"),
+    "rock":      ("#ff2a2a", "#1fb6ff", "#ff5a1f", "#8a2be2", "#ff3d00", "#ff1744", "#00e5ff"),
     "ice":       ("#e0f7ff", "#2f6bff", "#9bdcff", "#3a5bff", "#c4e9ff", "#ffffff", "#6c8cff"),
     "toxic":     ("#9dff00", "#ff00b3", "#6aff00", "#e600ff", "#00ffa8", "#d4ff4f", "#ff5ee6"),
     "mono":      ("#f2f2f2", "#7a7a7a", "#ffffff", "#9a9a9a", "#bdbdbd", "#ffffff", "#cfcfcf"),
