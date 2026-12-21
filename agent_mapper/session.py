@@ -20,7 +20,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert do "note 33.1.0 R 2,0 ↓" "note 33.1.2 L 1,0 ↓" --why "kick + hat"
     session.py 1fa93-Expert do --file seg3.txt --why "chorus 1, hands follow the keys line"
     session.py 1fa93-Expert view 33-36                 # the song's rows with the map on the same cells
-    session.py 1fa93-Expert stats                      # notes, NPS by section, facts
+    session.py 1fa93-Expert stats                      # notes, NPS by section, swing shape, facts
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
@@ -619,6 +619,17 @@ def stats(s: Session) -> str:
         t = sorted(n["b"] * s.spb for n in notes)
         out.append(f"# whole song: {len(notes) / max(t[-1] - t[0], 1e-6):.2f} NPS between first and last note "
                    f"({_mm(t[0])}–{_mm(t[-1])})")
+        # the shape of the swings, to hold against human maps (Expert/Expert+ in data/topmaps at 105-145 BPM:
+        # diagonals 0.20-0.53, doubles 0.05-0.51 of note times)
+        diag = sum(1 for n in notes if n["d"] in (4, 5, 6, 7)) / len(notes)
+        dot = sum(1 for n in notes if n["d"] == 8) / len(notes)
+        times: dict = {}
+        for n in notes:
+            times.setdefault(round(n["b"], 3), set()).add(n["c"])
+        dbl = sum(1 for v in times.values() if len(v) == 2) / len(times)
+        rows = [sum(1 for n in notes if n["y"] == y) / len(notes) for y in (0, 1, 2)]
+        out.append(f"# swings: diagonals {diag:.2f} · dots {dot:.2f} · doubles {dbl:.2f} of note times · "
+                   f"rows bottom/mid/top {rows[0]:.2f}/{rows[1]:.2f}/{rows[2]:.2f}")
     out.append(f"{'section':10s} {'bars':>9s} {'notes':>6s} {'NPS':>5s}  energy  empty bars")
     for sec in sc["sections"]:
         lo, hi = s.bar_beats(sec["bar0"], sec["bar0"] + sec["bars"] - 1)

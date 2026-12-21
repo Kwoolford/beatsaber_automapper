@@ -28,3 +28,30 @@ Kyle: the best maps reach very high density with very simple flows, so the 150 m
 ("a simple up down swing or low to high… don't have such a hard limit"). The `gap` fact now fires only for a same-hand
 swing under 150 ms that is **not** a plain reversal (straight back, at most one cell of travel), or for anything under
 90 ms. It is still a fact, never a refusal.
+
+### 2026-12-21: SO TIRED ROCK Expert+, by hand (its own map, not a denser Expert)
+**How it was made.** Session `SO_TIRED_ROCK_-_NUEKI-ExpertPlus`, NJS 18. I read each segment's bars in the score view and wrote
+the notes as op files by hand, 1-8, 9-16, 17-24, 25-32, 33-41, 42-56, 57-72, 73-89, with a `--why` per step. Two shortcuts,
+named here: (1) the 81-84 jump stream's 60 repeated doubles were typed out by a shell loop over times and cells I chose; (2) the
+light show started from the Expert's own hand-written show (one show per song, as human mapsets do), carried across by a
+read-only converter into `light` ops, then 65-71 and 81-84 were rewritten by hand for this map's 16ths.
+**What it is.** Expert rode the 8th pulse; Expert+ rides the guitar's own rhythm. Riff 1 is an 8th stream plus the guitar's 16th
+stabs, with doubles where both hands land on a down. Riff 2 sits higher because the guitar does, and bar 27 is low-high full swings.
+33-34 drums out: one chain per beat for the arpeggio. B is the guitar melody setting height, with an arc on the held F#4.
+65-71: the E5/E4 octave tremolo as traded 16ths, each hand flicking in place (Kyle: density through simple flow). 74: a top-row
+tremolo. 81-84: the drums take over as a jump stream. 89: one wide double. Low rails frame the two breaths (41, 89-90).
+**Numbers.** 794 notes, 4.64 NPS (sections 4.06/4.46/3.96/5.31/4.94, peaks above 8 NPS in 65-72 and 79-84), diagonals 0.29,
+doubles 0.07, rows 0.47/0.36/0.17, 4 arcs, 7 chains, 4 walls, 1160 light events, 0 facts, 0 flow flags.
+Human Expert+ at 105-145 BPM: NPS 3.4-6.3, diagonals 0.20-0.53, doubles 0.05-0.51.
+**Reviewed.** Score view: all 91 bars, 0 parity, reset or off-grid marks. 3D: **every beat of all 91 bars** (15 sheets, plus
+re-renders of 41-42 and 89-91 after the wall fix).
+**Found and fixed in review.** 0% diagonals on the first pass (every cut straight up or down): angled by hand in compatible pairs
+(vocal lines and melody rock on diagonals; riff ups open outward; the 16th and jump streams stay straight). The new speed fact
+caught 4 spots: two corrected straight away (17.1, 70.1), and the angling pass introduced three angle-then-down swings 122 ms apart
+(11.1, 14.1, 22.1), which were straightened again. The full-height framing walls washed the screen yellow and were replaced by floor rails.
+**Not done.** 5 NPS average: the riffs could only get denser by inventing notes the guitar doesn't play, so it stays 4.64 with 8 NPS peaks.
+Not installed: each session installs as its own song folder.
+**Toolkit changes.** `stats` now prints the swing shape (diagonals, dots, doubles, rows). That gap hid the 0% diagonals.
+**Gaps logged.** (1) A mapset export that puts several sessions' difficulties in one song folder. (2) A `lights from SESSION`
+op, instead of a scratch converter. (3) A hand-written jump or tremolo pattern needs no loop if the toolkit had a `repeat` op
+(a bar's ops repeated over a range with cells kept).
