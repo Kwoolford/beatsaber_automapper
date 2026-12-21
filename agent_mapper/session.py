@@ -22,6 +22,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert stats                      # notes, NPS by section, facts
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
+    session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
     session.py 1fa93-Expert export [--install]
 
 Ops (one per line in a file; `#` comments):
@@ -35,6 +36,9 @@ Ops (one per line in a file; `#` comments):
     chain A H x,y A2 [slices]  a chain from this hand's note at A to tail cell x,y at A2 (slices default 4)
     copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
+    light A GROUP VALUE [f]    a light event (GROUP back ring left right center spin zoom lspeed rspeed;
+                               VALUE off | onL onR flashL flashR fadeL fadeR | a number for speeds)
+    boost A on|off             boost colours           lights clear a-b   remove light events in bars a..b
 """
 
 from __future__ import annotations
@@ -311,6 +315,40 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             dat["burstSliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "tb": b2,
                                         "tx": tx, "ty": ty, "sc": sc, "s": 1.0})
             return f"chain {'LR'[c]} {args[0]} → {tx},{ty} at {args[3]} ({sc} links)", [b, b2]
+        if op == "light":
+            import stage as ST
+            b, grp = s.beat(args[0]), args[1].lower()
+            if grp not in ST.GROUP_NAMES:
+                raise OpError(f"light group must be one of {' '.join(ST.GROUP_NAMES)}")
+            v = args[2]
+            if v.lower() == "off":
+                i = 0
+            elif v.lstrip("-").isdigit():
+                i = int(v)
+            else:
+                kind, side = v[:-1].lower(), v[-1].upper()
+                table = {"on": ST.ON, "flash": ST.FLASH, "fade": ST.FADE}
+                if kind not in table or side not in "LR":
+                    raise OpError("light value: off, on/flash/fade + L|R (e.g. flashL), or a number")
+                i = table[kind][side]
+            f = float(args[3]) if len(args) > 3 else 1.0
+            dat.setdefault("basicBeatmapEvents", []).append({"b": b, "et": ST.GROUP_NAMES[grp], "i": i, "f": f})
+            dat["basicBeatmapEvents"].sort(key=lambda e: e["b"])
+            return f"light {grp} {v} at {args[0]}", [b]
+        if op == "boost":
+            b = s.beat(args[0])
+            dat.setdefault("colorBoostBeatmapEvents", []).append({"b": b, "o": args[1].lower() == "on"})
+            dat["colorBoostBeatmapEvents"].sort(key=lambda e: e["b"])
+            return f"boost {args[1]} at {args[0]}", [b]
+        if op == "lights" and args and args[0] == "clear":
+            a0, a1 = s.bar_range(args[1])
+            lo, hi = s.bar_beats(a0, a1)
+            n = 0
+            for k in ("basicBeatmapEvents", "colorBoostBeatmapEvents"):
+                keep = [o for o in dat.get(k, []) if not _in_range(o, lo, hi)]
+                n += len(dat.get(k, [])) - len(keep)
+                dat[k] = keep
+            return f"cleared {n} light events in bars {a0}-{a1}", [lo, hi - 1e-3]
         if op in ("clear", "copy", "mirror"):
             a0, a1 = s.bar_range(args[0])
             lo, hi = s.bar_beats(a0, a1)
@@ -533,6 +571,7 @@ def stats(s: Session) -> str:
     out = [f"# {s.id}: {len(notes)} notes (L {sum(n['c'] == 0 for n in notes)} / R {sum(n['c'] == 1 for n in notes)}), "
            f"{len(m.dat['bombNotes'])} bombs, {len(m.dat['obstacles'])} walls, {len(m.dat['sliders'])} arcs, "
            f"{len(m.dat['burstSliders'])} chains · {g['bpm']:.2f} BPM · NJS {s.meta['njs']}",
+           "# stage: " + _stage_line(s, m),
            "# facts: " + ", ".join(f"{len(v)} {FACT_LABEL[k]}" for k, v in facts.items()) + f" ({breaks} swings tagged !)"]
     if notes:
         t = sorted(n["b"] * s.spb for n in notes)
@@ -551,6 +590,12 @@ def stats(s: Session) -> str:
     return "\n".join(out)
 
 
+def _stage_line(s: Session, m: ME.Map) -> str:
+    import stage as ST
+    pal = s.meta.get("palette", {}).get("name", "default")
+    return f"palette {pal} · env {s.meta.get('env', 'default')} · lights {s.meta.get('lights', 'none')}: " + ST.stats(m.dat)
+
+
 def _mm(t: float) -> str:
     return f"{int(t // 60)}:{t % 60:04.1f}"
 
@@ -567,6 +612,39 @@ def _ranges(xs: list[int]) -> str:
         if x is not None:
             a = p = x
     return ",".join(out)
+
+
+def stage(s: Session, palette: str | None = None, colors: dict | None = None, lights: str | None = None,
+          env: str | None = None, why: str = "") -> str:
+    """Set colours / environment and (re)write the light show from the song score, as one undoable step."""
+    import stage as ST
+    m = s.map()
+    snap_n = len(list((s.dir / "snap").glob("*.json"))) + 1
+    (s.dir / "snap" / f"{snap_n:05d}.json").write_text(json.dumps(m.dat))
+    out = []
+    pal = None
+    if palette or colors:
+        pal = ST.palette(palette or s.meta.get("palette", {}).get("name", "classic").split("+")[0], colors)
+        s.meta["palette"] = pal
+        out.append(f"palette {pal['name']}: left {pal['left']} right {pal['right']} walls {pal['walls']}")
+    if env:
+        s.meta["env"] = env
+        out.append(f"environment {env}")
+    if pal or env:
+        info = json.loads(m.blobs[m.info_name].decode("utf-8-sig"))
+        ST.apply_info(info, s.meta["difficulty"], pal, env)
+        m.blobs[m.info_name] = json.dumps(info, indent=2).encode()
+    if lights:
+        ev, boost = ST.show(s.score, lights, s.spb)
+        m.dat["basicBeatmapEvents"], m.dat["colorBoostBeatmapEvents"] = ev, boost
+        s.meta["lights"] = lights
+        out.append(f"light show '{lights}': " + ST.stats(m.dat))
+    m.write()
+    (s.dir / "meta.json").write_text(json.dumps(s.meta, indent=1))
+    n = len(s._hist())
+    s._append({"n": n, "t": now_est(), "ops": [f"stage palette={palette} colors={colors} lights={lights} env={env}"],
+               "why": why or "stage", "snap": snap_n})
+    return f"step {n}: " + "; ".join(out) if out else "nothing set (see stage --list)"
 
 
 def plan(s: Session, set_text: str | None = None, add: str | None = None) -> str:
@@ -640,6 +718,20 @@ def main(argv: list[str] | None = None) -> int:
     elif cmd == "history":
         ap.add_argument("--last", type=int, default=20)
         print(history(s, ap.parse_args(rest).last))
+    elif cmd == "stage":
+        import stage as ST
+        ap.add_argument("--palette")
+        ap.add_argument("--colors", nargs="*", default=[], help="key=#hex: left right env_left env_right walls boost_left boost_right")
+        ap.add_argument("--lights", choices=ST.PRESETS)
+        ap.add_argument("--env")
+        ap.add_argument("--why", default="")
+        ap.add_argument("--list", action="store_true")
+        a = ap.parse_args(rest)
+        if a.list:
+            print(ST.listing())
+        else:
+            cols = dict(c.split("=", 1) for c in a.colors) if a.colors else None
+            print(stage(s, a.palette, cols, a.lights, a.env, a.why))
     elif cmd == "plan":
         ap.add_argument("--set")
         ap.add_argument("--add")

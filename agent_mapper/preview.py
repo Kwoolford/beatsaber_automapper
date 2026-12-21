@@ -39,6 +39,13 @@ def payload(s) -> dict:
         "arcs": [[a["b"] * spb, a["x"], a["y"], a["d"], a["tb"] * spb, a["tx"], a["ty"], a["tc"], a["c"], a.get("mu", 1)]
                  for a in d["sliders"]],
         "chains": [[c["b"] * spb, c["x"], c["y"], c["tb"] * spb, c["tx"], c["ty"], c["sc"], c["c"]] for c in d["burstSliders"]],
+        "lights": [[e["b"] * spb, e["et"], e["i"], e.get("f", 1.0)] for e in d.get("basicBeatmapEvents", [])
+                   if e["et"] in (0, 1, 2, 3, 4)],
+        "boost": [[e["b"] * spb, bool(e["o"])] for e in d.get("colorBoostBeatmapEvents", [])],
+        "pal": s.meta.get("palette") or {"left": "#ff3b3b", "right": "#3b8bff", "env_left": "#c81414",
+                                         "env_right": "#288ed2", "walls": "#ff3030",
+                                         "boost_left": "#ff1f8f", "boost_right": "#00c8ff"},
+        "env": s.meta.get("env", "DefaultEnvironment"),
     }
 
 
@@ -69,8 +76,24 @@ PAGE = r"""<!DOCTYPE html>
 <script>
 const D=__DATA__, cv=document.getElementById('c'), g=cv.getContext('2d'), au=document.getElementById('a');
 const LANE=0.6, LAYER=[0.35,0.95,1.55], EYE=1.55, BACK=1.3, VIEW=D.jd/2+2;
-const COL=['#ff3b3b','#3b8bff'], ANG={0:180,1:0,2:90,3:270,4:135,5:225,6:45,7:315};
-document.getElementById('info').textContent=`${D.id} · ${D.bpm.toFixed(2)} BPM · NJS ${D.njs} · JD ${D.jd.toFixed(1)} m · ${D.notes.length} notes`;
+const COL=[D.pal.left,D.pal.right], ANG={0:180,1:0,2:90,3:270,4:135,5:225,6:45,7:315};
+document.getElementById('info').textContent=`${D.id} · ${D.bpm.toFixed(2)} BPM · NJS ${D.njs} · JD ${D.jd.toFixed(1)} m · ${D.notes.length} notes · ${D.lights.length} lights · ${D.env}`;
+// lights: the latest event per group decides its colour and brightness (on = steady, flash = bright then
+// settles, fade = dies out over a second); boost swaps in the boost colours. A sketch of the stage, not the game's.
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${Math.max(0,Math.min(1,a)).toFixed(3)})`;}
+function lastBefore(arr,t,pred){let lo=0,hi=arr.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(arr[m][0]<=t){r=m;lo=m+1;}else hi=m-1;}
+ for(let i=r;i>=0;i--)if(pred(arr[i]))return arr[i];return null;}
+function groupLight(grp,now){const e=lastBefore(D.lights,now,x=>x[1]===grp);if(!e||e[2]===0)return null;
+ const v=e[2],dt=now-e[0],side=(v>=5&&v<=8)?0:1,f=e[3];let a;
+ if(v===1||v===5)a=f;else if(v===2||v===6)a=f*(1+Math.max(0,0.6-dt*2));else if(v===3||v===7)a=f*Math.max(0,1-dt);else a=f;
+ const b=lastBefore(D.boost,now,()=>true),boost=b&&b[1];
+ const col=side===0?(boost?D.pal.boost_left:D.pal.env_left):(boost?D.pal.boost_right:D.pal.env_right);return [col,a];}
+function stage(now){const W=cv.width,H=cv.height,hz=H*0.55;
+ let L=groupLight(0,now);if(L){const gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,hexA(L[0],0.55*L[1]));gr.addColorStop(1,hexA(L[0],0));g.fillStyle=gr;g.fillRect(0,0,W,hz);}
+ L=groupLight(1,now);if(L){g.strokeStyle=hexA(L[0],0.8*L[1]);g.lineWidth=6*devicePixelRatio;g.beginPath();g.ellipse(W/2,hz-H*0.12,W*0.22,H*0.16,0,0,7);g.stroke();}
+ for(const [grp,x0] of [[2,0],[3,1]]){L=groupLight(grp,now);if(!L)continue;g.strokeStyle=hexA(L[0],0.75*L[1]);g.lineWidth=5*devicePixelRatio;
+  for(let k=0;k<3;k++){g.beginPath();g.moveTo(x0?W*(0.98-k*0.05):W*(0.02+k*0.05),H);g.lineTo(x0?W*(0.62-k*0.04):W*(0.38+k*0.04),hz*0.1);g.stroke();}}
+ L=groupLight(4,now);if(L){const gr=g.createRadialGradient(W/2,H*0.85,0,W/2,H*0.85,W*0.45);gr.addColorStop(0,hexA(L[0],0.45*L[1]));gr.addColorStop(1,hexA(L[0],0));g.fillStyle=gr;g.fillRect(0,hz,W,H-hz);}}
 function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}
 addEventListener('resize',resize);resize();
 const tBar=b=>(D.off+(b-1)*4)*D.spb, barOf=t=>(t/D.spb-D.off)/4+1;
@@ -113,8 +136,8 @@ function wall(o,now,sp){const [t,d,x,y,w,h]=o;let z0=(t-now)*sp,z1=(t+d-now)*sp;
  const x0=X(x)-LANE/2,x1=X(x+w-1)+LANE/2,y0=y===0?0:LAYER[Math.min(y,2)]-0.3,y1=Math.min(y0+h*0.4,2.2);
  const f=[P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0)],b=[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)];
  if(f.some(q=>!q)||b.some(q=>!q))return;g.lineWidth=2;
- quad(b,'#ff2d2d18','#ff5a5a66');quad([f[0],f[3],b[3],b[0]],'#ff2d2d22',null);quad([f[1],f[2],b[2],b[1]],'#ff2d2d22',null);
- quad([f[3],f[2],b[2],b[3]],'#ff2d2d22',null);quad(f,'#ff2d2d30','#ff7070cc');}
+ const wc=D.pal.walls;quad(b,hexA(wc,0.1),hexA(wc,0.4));quad([f[0],f[3],b[3],b[0]],hexA(wc,0.13),null);quad([f[1],f[2],b[2],b[1]],hexA(wc,0.13),null);
+ quad([f[3],f[2],b[2],b[3]],hexA(wc,0.13),null);quad(f,hexA(wc,0.19),hexA(wc,0.8));}
 function curve(pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();let on=false;
  for(const q of pts){const p=P(...q);if(!p){on=false;continue;}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true;}g.stroke();}
 function arc(a,now,sp){const [t,x,y,d,tt,tx,ty,tc,c,mu]=a;if((tt-now)*sp<0||(t-now)*sp>VIEW)return;
@@ -124,7 +147,7 @@ function arc(a,now,sp){const [t,x,y,d,tt,tx,ty,tc,c,mu]=a;if((tt-now)*sp<0||(t-n
 function chain(o,now,sp){const [t,x,y,tt,tx,ty,n,c]=o;for(let i=1;i<n;i++){const u=i/(n-1),tm=t+(tt-t)*u,z=(tm-now)*sp;if(z<-0.3||z>VIEW)continue;
  const p=P(X(x)+(X(tx)-X(x))*u,LAYER[y]+(LAYER[ty]-LAYER[y])*u,z);if(!p)continue;const s=0.14*p[2]/2;
  g.fillStyle=COL[c];g.fillRect(p[0]-s*1.6,p[1]-s*0.5,s*3.2,s);}}
-function frame(){const now=au.currentTime,sp=speed();g.clearRect(0,0,cv.width,cv.height);floor();
+function frame(){const now=au.currentTime,sp=speed();g.clearRect(0,0,cv.width,cv.height);stage(now);floor();
  const lo=now-0.4,hi=now+VIEW/sp;
  D.walls.forEach(o=>wall(o,now,sp));D.arcs.forEach(a=>arc(a,now,sp));
  const vis=D.notes.filter(n=>n[0]>lo&&n[0]<hi).sort((a,b)=>b[0]-a[0]);
