@@ -65,3 +65,13 @@ op, instead of a scratch converter. (3) A hand-written jump or tremolo pattern n
 **Reviewed.** Score view of all 91 bars: no parity, reset or off-grid marks. 3D: all 91 bars viewed on 15 sheets (1-6 … 85-91). No defects found on the sheets.
 
 **Not done.** Not installed yet, because install needs the mapset export (one song folder holding all difficulties). Not playtested in the headset.
+
+## 2026-12-21 · SO TIRED ROCK Normal and Easy, by hand
+
+**Method.** Each one is its own session, written from the song, not thinned from a harder map. Every note op was typed by hand: Normal in three segments (2-41, 42-56, 57-89) and Easy in two (2-41, 42-89). Normal plays quarter notes on the beat, with the hands trading. Easy gives each hand one swing per bar, on beats 1 and 3. Both have doubles on the big hits, arcs over the held chords (Normal at 19-20, 33-34 and 45-46; Easy also covers 19-20 with a longer arc), the B section on diagonal pairs, and rests where the song breathes. Some parity was planned by hand rather than flagged after: Normal's bar 64 sets up an up-reach double on the 65 crash, Easy's bar 24 gives the left hand a down-up so the chorus can open with a down double, and Easy rests in bar 72 where the drums drop out. **Shortcut, named:** the lights are the song's show carried over from the Expert (the same as Hard).
+
+**Numbers vs humans (105-145 BPM).** Normal: 1.80 NPS (human 1.6-2.3); notes per bar median 4, p90 4 (human 3-4); diagonals 0.30 (0-0.31); doubles 0.07; 311 notes, 5 arcs. Easy: 0.99 NPS (human 1.1-2.1); 2 notes per bar (human ~2); diagonals 0.10; 172 notes, 4 arcs. **Easy sits just under the human NPS floor.** The notes per bar match the humans; the shortfall comes from this song's 123 BPM against faster human Easy maps. I kept it rather than packing in notes the song doesn't call for. NJS is 12 for Normal and 10 for Easy (session defaults). Facts 0 and flow flags 0 on both.
+
+**Reviewed.** Score view of all 91 bars of each: no parity, reset or off-grid marks. 3D: all 91 bars of each viewed (Normal on 8 sheets of 12 bars, Easy on 4 sheets of about 23). No defects found on the sheets.
+
+**Not done.** Not installed yet; that waits on the mapset export. Not playtested.
