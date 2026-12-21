@@ -3,6 +3,11 @@
 You are starting a new session whose whole job is the toolkit in `docs/TOOLKIT_PLAN.md`. Read that plan first (one page), then this.
 Kyle will not review anything until v1. Don't send him maps or questions; decide, write down why, keep going.
 
+🔴 **Read this before mapping (Kyle, 2026-12-21, after the first v1 run broke it):** the first SO TIRED ROCK map was written by a Python
+script and called "ready for your review" without the agent looking at it. That is the exact failure this toolkit exists to end.
+You map by hand with the tools (plan principle 6): no script that generates the map, no "ready" before you have gone through every
+bar yourself in the score view and preview and fixed what you found, and say plainly what you did and didn't check.
+
 ## What Kyle decided on 2026-12-21 (in order)
 1. Audited the old ML approach (`docs/audit_2026-12-21_ml_pipeline_and_toolkit.md`): the model never heard the notes (blurred MERT
    embeddings + 10 numbers per slot), saw one 16-beat window at a time, and was tuned against one human map. **ML retraining is out

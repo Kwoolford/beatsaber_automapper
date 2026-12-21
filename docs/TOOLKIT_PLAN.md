@@ -26,6 +26,11 @@ works in. Background: `docs/audit_2026-12-21_ml_pipeline_and_toolkit.md`.
 4. **Done = used.** A version is done when the agent has built a real map with it on a song it has never seen and written down
    what it could and couldn't do or perceive. Each "couldn't" is the next piece of work.
 5. **Kyle sees version milestones only.** Nothing is sent to him in between, no questions, no maps.
+6. **No generator scripts, and you review your own work (Kyle, 2026-12-21).** A Python script that writes the map is not mapping,
+   whatever tools it calls. Place and edit the notes yourself, section by section, through the session tools, deciding each one
+   from what the song does there. Before calling any map ready, go through every bar yourself in the score view and the preview,
+   fix what you find, and write down what you looked at and changed. "No gates" means no automated pass/fail; it never means
+   skipping your own review. You are the reviewer: Kyle is not.
 
 ## Versions
 
