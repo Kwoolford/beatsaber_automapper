@@ -12,7 +12,8 @@ facts it introduced or cleared) and `snap/` (undo).
 `U D L R UL UR DL DR X`. Hands `L` `R`.
 
 **Tools inform, never veto (plan principle 1).** Every op is applied. What it changes in the facts
-(a parity break, a same-hand gap under 150 ms, a note inside a wall, two notes in one cell) is reported
+(a parity break, a fast same-hand swing (under 150 ms and not a plain
+reversal, or under 90 ms), a note inside a wall, two notes in one cell) is reported
 beside it; acting on that is the mapper's choice.
 
     session.py new 1fa93 --diff Expert                 # empty map on the song's grid
@@ -66,7 +67,7 @@ import songscore as SS  # noqa: E402
 
 SESSIONS = REPO / "outputs" / "sessions"
 KINDS = ("colorNotes", "bombNotes", "obstacles", "sliders", "burstSliders")
-FACT_LABEL = {"parity": "parity break", "gap": "same-hand gap < 150 ms", "wall": "note inside a wall",
+FACT_LABEL = {"parity": "parity break", "gap": "fast same-hand swing (< 150 ms and not a plain reversal, or < 90 ms)", "wall": "note inside a wall",
               "cell": "two notes in one cell"}
 
 

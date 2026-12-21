@@ -57,7 +57,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
 
 BEATS_PER_BAR = 4
-MIN_GAP_MS = 150.0
+MIN_GAP_MS = 150.0   # a fast same-hand swing that is not a plain reversal
+FLOOR_MS = 90.0      # anything faster than this, plain or not
 DIRS = {"U": 0, "D": 1, "L": 2, "R": 3, "UL": 4, "UR": 5, "DL": 6, "DR": 7, "X": 8,
         "↑": 0, "↓": 1, "←": 2, "→": 3, "↖": 4, "↗": 5, "↙": 6, "↘": 7, "•": 8, "O": 8}
 ARROW = {0: "↑", 1: "↓", 2: "←", 3: "→", 4: "↖", 5: "↗", 6: "↙", 7: "↘", 8: "•"}
@@ -191,10 +192,23 @@ def _problems(m: Map) -> dict[str, set]:
                 out["parity"].add((round(sw.beat, 3), color))
     spb = 60.0 / m.bpm
     for color in (0, 1):
-        bs = sorted({round(n["b"], 4) for n in m.notes if n["c"] == color})
-        for a, b in zip(bs, bs[1:]):
-            if (b - a) * spb * 1000.0 < MIN_GAP_MS - 1e-6:
-                out["gap"].add((round(b, 3), color))
+        # one note per beat per hand (a same-hand stack is one swing): the first at that beat
+        first: dict = {}
+        for n in sorted(m.notes, key=lambda n: (n["b"], n["y"], n["x"])):
+            if n["c"] == color:
+                first.setdefault(round(n["b"], 4), n)
+        seq = [first[k] for k in sorted(first)]
+        for pa, pb in zip(seq, seq[1:]):
+            ms = (pb["b"] - pa["b"]) * spb * 1000.0
+            if ms >= MIN_GAP_MS - 1e-6:
+                continue
+            # top maps stream past 150 ms with plain reversals: the swing turns straight back
+            # (down-up, low-high) and the hand moves at most one cell. Only a fast swing that
+            # is NOT that, or anything under the hard floor, is a fact.
+            plain = (int(pb["d"]) in (REVERSE.get(int(pa["d"])), 8) or int(pa["d"]) == 8) \
+                and abs(pb["x"] - pa["x"]) <= 1 and abs(pb["y"] - pa["y"]) <= 1
+            if not plain or ms < FLOOR_MS - 1e-6:
+                out["gap"].add((round(pb["b"], 3), color))
     for o in m.dat["obstacles"]:
         b0, b1 = o["b"], o["b"] + o.get("d", 0)
         xs = range(int(o["x"]), int(o["x"]) + max(int(o.get("w", 1)), 1))
@@ -215,7 +229,7 @@ def _guard(m: Map, before: dict[str, set], force: bool, sub: int) -> None:
     after = _problems(m)
     new = {k: after[k] - before[k] for k in after}
     msgs = []
-    for k, label in (("parity", "NEW parity violation"), ("gap", f"same-hand gap < {MIN_GAP_MS:.0f} ms"),
+    for k, label in (("parity", "NEW parity violation"), ("gap", f"same-hand gap < {MIN_GAP_MS:.0f} ms, not a plain reversal (or < {FLOOR_MS:.0f} ms)"),
                      ("wall", "note inside an active wall"), ("cell", "two notes in one cell")):
         for beat, color in sorted(new[k]):
             msgs.append(f"  {label} at {fmt_addr(beat, sub)} {'LR'[color]}")
