@@ -79,3 +79,14 @@ op, instead of a scratch converter. (3) A hand-written jump or tremolo pattern n
 ## 2026-12-21 · `mapset`: every difficulty in one song folder
 
 The gap logged with Expert+ is now closed. `session.py mapset S1 S2 … [--install]` merges sessions of one song (it refuses different songs or a repeated difficulty) into `outputs/sessions/<song>-Mapset.zip`: one Info.dat listing each difficulty with its own NJS, colours and lights, plus the song once. The sessions themselves are not changed. SO TIRED ROCK is installed this way in BSManager as `SO TIRED ROCK - NUEKI [Easy Normal Hard Expert ExpertPlus]`. Scan: 0 flow flags.
+
+## 2026-12-21 · Correction: what "reviewed" meant for Expert+, Hard, Normal and Easy
+
+The **Reviewed** lines above for Expert+, Hard, Normal and Easy overstate the score-view review. "Score view of all 91 bars: 0 marks" was a **search** of the printed view for error symbols (`!`, `r`, `~`). Nobody read the bars against the instruments. The 3D review was a scan of one still frame per beat for visual problems (blocked notes, wash-outs, reaches). Neither review asked what each note plays or whether a pattern is enjoyable. The flow check (parity, speed, hand sides) shows that a pattern can be played, not that it fits the music.
+
+**Kyle's review of Expert+ (bars 1-8) and what it found:**
+- **Bar 8 (13-15 s) has no notes under the guitar shred.** The score shows the loudest guitar in the song there (-1 dB) and a dense run labelled `sfx`. Because the drums drop out, the bar scored energy 3/9, and I took it for a breath. The same mistake is in every difficulty.
+- **The intro diagonals have no musical reason.** They were added to raise the diagonal share (0.00 → 0.29) towards the human range. Several of them twist 45° into a straight cut instead of reversing (e.g. bar 4: left hand up-left, then down).
+- **The intro build (bars 3-7, guitar -30 → -7 dB) is mapped as flat 8th notes, the hands strictly alternating.** No hand leads the guitar's figure, and nothing climbs.
+
+**The common cause:** notes were placed to satisfy density, flow and shape numbers, not for the instruments and how they interact. Next round, before any remap: every note states the sound it plays, a view lists the prominent sounds that have no note, the lead line is drawn against the lead hand, a smoothness measure flags wrist twists, and the review reads every bar against the instruments.
