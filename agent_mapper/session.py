@@ -26,6 +26,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
     session.py 1fa93-Expert export [--install]
+    session.py mapset 1fa93-Easy 1fa93-Expert ... [--install]   # one song folder holding every difficulty
 
 Ops (one per line in a file; `#` comments):
     note A H x,y CUT           a note                    del A [H]        remove a hand's note (or both)
@@ -729,6 +730,53 @@ def export(s: Session, install: bool = False) -> str:
     return "\n".join(msg)
 
 
+DIFF_ORDER = ["Easy", "Normal", "Hard", "Expert", "ExpertPlus"]
+
+
+def mapset(ids: list[str], install: bool = False) -> str:
+    """Put several sessions of one song (one difficulty each) into one map: one Info.dat listing every
+    difficulty, each with its own NJS, colours and lights, plus the song. Sessions are not changed."""
+    sess = [Session(i) for i in ids]
+    keys = {(s.meta["audio"], s.meta["bpm"]) for s in sess}
+    if len(keys) != 1:
+        raise SystemExit(f"mapset: sessions are not one song: {sorted(keys)}")
+    diffs = [s.meta["difficulty"] for s in sess]
+    if len(set(diffs)) != len(diffs):
+        raise SystemExit(f"mapset: a difficulty appears twice: {diffs}")
+    sess.sort(key=lambda s: DIFF_ORDER.index(s.meta["difficulty"]))
+    blobs: dict[str, bytes] = {}
+    info = None
+    entries = []
+    for s in sess:
+        m = s.map()
+        i = json.loads(m.blobs[m.info_name].decode("utf-8-sig"))
+        if info is None:
+            info = i
+            for name, b in m.blobs.items():
+                if name != m.info_name and not name.endswith(".dat"):
+                    blobs[name] = b            # the song (and cover, if any) once
+        for st in i.get("_difficultyBeatmapSets", []):
+            for d in st["_difficultyBeatmaps"]:
+                blobs[d["_beatmapFilename"]] = m.blobs[d["_beatmapFilename"]]
+                entries.append(d)
+    stem = pathlib.Path(sess[0].meta["audio"]).stem
+    if info.get("_songName") == stem and not info.get("_songAuthorName"):
+        info["_songName"], info["_songAuthorName"] = song_names(stem)
+    info["_difficultyBeatmapSets"] = [{"_beatmapCharacteristicName": "Standard", "_difficultyBeatmaps": entries}]
+    out = SESSIONS / f"{sess[0].id.rsplit('-', 1)[0]}-Mapset.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("Info.dat", json.dumps(info, indent=2))
+        for name, b in blobs.items():
+            z.writestr(name, b)
+    msg = [f"mapset {out.relative_to(REPO)}: " + ", ".join(f"{d['_difficulty']} (NJS {d['_noteJumpMovementSpeed']:g})" for d in entries)]
+    if install:
+        import subprocess
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "deploy_maps.py"), "--keep-info", "--replace", str(out)],
+                           capture_output=True, text=True)
+        msg.append((r.stdout + r.stderr).strip()[-600:])
+    return "\n".join(msg)
+
+
 def preview(s: Session, bar: int = 1) -> str:
     import preview as PV
     return PV.write(s, bar)
@@ -756,6 +804,13 @@ def main(argv: list[str] | None = None) -> int:
         s = new(a.song, a.diff, a.name, a.force)
         print(f"session {s.id} at {s.dir.relative_to(REPO)} · {s.meta['bpm']:.2f} BPM · "
               f"{s.score['grid']['n_bars']} bars · write your plan: session.py {s.id} plan --set '...'")
+        return 0
+    if argv[0] == "mapset":
+        ap = argparse.ArgumentParser(prog="session.py mapset")
+        ap.add_argument("sessions", nargs="+")
+        ap.add_argument("--install", action="store_true")
+        a = ap.parse_args(argv[1:])
+        print(mapset(a.sessions, a.install))
         return 0
     if argv[0] == "list":
         for d in sorted(SESSIONS.glob("*/meta.json")):

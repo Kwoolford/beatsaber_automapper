@@ -75,3 +75,7 @@ op, instead of a scratch converter. (3) A hand-written jump or tremolo pattern n
 **Reviewed.** Score view of all 91 bars of each: no parity, reset or off-grid marks. 3D: all 91 bars of each viewed (Normal on 8 sheets of 12 bars, Easy on 4 sheets of about 23). No defects found on the sheets.
 
 **Not done.** Not installed yet; that waits on the mapset export. Not playtested.
+
+## 2026-12-21 · `mapset`: every difficulty in one song folder
+
+The gap logged with Expert+ is now closed. `session.py mapset S1 S2 … [--install]` merges sessions of one song (it refuses different songs or a repeated difficulty) into `outputs/sessions/<song>-Mapset.zip`: one Info.dat listing each difficulty with its own NJS, colours and lights, plus the song once. The sessions themselves are not changed. SO TIRED ROCK is installed this way in BSManager as `SO TIRED ROCK - NUEKI [Easy Normal Hard Expert ExpertPlus]`. Scan: 0 flow flags.
