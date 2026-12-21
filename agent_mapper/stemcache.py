@@ -12,6 +12,9 @@ returns. 22 050 Hz gives a Nyquist of 11 kHz — above every fundamental (a hi-h
 *energy* extends higher, but its onset and band ratio do not need those octaves).
 Use `separate_full()` if a future tool genuinely needs stereo at 44.1 kHz.
 
+Three separators, three caches: `stems()` (Demucs 4), `stems6()` (Demucs 6), `stems_deformer()`
+(DeFormer 12, the song score's source since 2026-12-21).
+
     from stemcache import stems, SR
     s = stems(pathlib.Path("data/eval_songset/1f333.ogg"))   # dict[str, np.ndarray]
 """
@@ -42,6 +45,47 @@ STEMS = ("drums", "bass", "other", "vocals")
 # what every existing number in this repo was measured on.
 STEMS6 = ("drums", "bass", "other", "vocals", "guitar", "piano")
 CACHE6 = REPO / "outputs" / "stem_cache_6s"
+
+
+# ★DeFormer's 12 stems, added 2026-12-21 for the toolkit's song score (docs/TOOLKIT_PLAN.md v0.1).
+# Meta's DeFormer (CC-BY-NC 4.0: free use only) splits the mix into 12 instrument slots, where
+# Demucs gives 4 or 6. It runs in its OWN checkout and venv (`$DEFORMER_HOME`, default: a `DeFormer`
+# folder beside this repo) so its torch pins never touch ours; `deformer_run.py` is the bridge.
+# Cached separately again: a different network, so its `bass` is not Demucs' `bass`.
+STEMS12 = ("drums", "bass", "vocals", "piano", "ac_guitar", "e_guitar", "wind",
+           "pitched_perc", "keys", "sitar", "sfx", "strings")
+CACHE12 = REPO / "outputs" / "stem_cache_deformer"
+
+
+def deformer_home() -> pathlib.Path:
+    import os
+    return pathlib.Path(os.environ.get("DEFORMER_HOME", REPO.parent / "DeFormer"))
+
+
+def stems_deformer(audio: pathlib.Path, force: bool = False) -> dict[str, np.ndarray]:
+    """The 12 DeFormer stems as mono float32 at `SR`. Separates once (~1.2x song length on a
+    5090), then caches. Falls back to nothing: if DeFormer is not installed this raises, and the
+    caller decides whether `stems6()` will do."""
+    import subprocess
+    CACHE12.mkdir(parents=True, exist_ok=True)
+    f = CACHE12 / f"{audio.stem}.npz"
+    if force or not f.exists():
+        py = deformer_home() / ".venv" / "bin" / "python"
+        if not py.exists():
+            raise FileNotFoundError(f"DeFormer venv not found at {py} (set DEFORMER_HOME)")
+        subprocess.run([str(py), "-I", str(REPO / "agent_mapper" / "deformer_run.py"),
+                        str(CACHE12), str(audio)], check=True)
+    d = np.load(f)
+    return {s: d[s].astype("float32") for s in STEMS12}
+
+
+def stem_levels_deformer(audio: pathlib.Path) -> dict[str, float]:
+    """Whole-song RMS dB per DeFormer stem (cheap: read from the cache, separating if needed)."""
+    f = CACHE12 / f"{audio.stem}.npz"
+    if not f.exists():
+        stems_deformer(audio)
+    d = np.load(f)
+    return dict(zip([str(x) for x in d["rms_names"]], map(float, d["rms_db"])))
 
 
 def _separate(audio: pathlib.Path, model: str | None = None) -> dict[str, np.ndarray]:

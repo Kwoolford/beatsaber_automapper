@@ -7,6 +7,11 @@
 > to look out for you. How you find errors or unfun parts to play."* … *"the human ground truth is
 > subjective. Songs can be mapped a lot of different ways and all be fun."*
 
+**Hearing the song (2026-12-21):** before anything else, read the song itself, bar by bar:
+`python agent_mapper/songscore.py <song>` (overview: which instruments play in each bar, sections,
+energy), then `--bars a-b` (every instrument on 1/16 cells: kit by piece, notes by pitch, lyric
+words). It is the toolkit's ears (docs/TOOLKIT_PLAN.md v0.1); what it cannot hear is in docs/TOOLKIT_LOG.md.
+
 This is that document. It is deliberately not a metrics reference — `WORKFLOW.md` has the commands
 and `PROGRESS.md` has the numbers. This is **what to do with your eyes**.
 

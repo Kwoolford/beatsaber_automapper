@@ -54,7 +54,12 @@ A question like "every VOX onset with no note within ±1 slot" is one line of nu
   notes L/R · doubles · E · main onsets answered/total · ✗ notes · wall share · human notes · Δ
 Read it first; zoom (`--bars`) where it says the map is weak. Clean bars stay coarse.
 
+## Song alone (v2, 2026-12-21)
+`score.py --song 1f333 [--bars a-b]` with no map prints the song score v2 (`songscore.py`): all 12
+DeFormer stems as notes, the kit as K/S/H/C by band, lyric words on vocal notes, sections with repeats.
+
 Usage:
+    python agent_mapper/score.py --song 1f333 --bars 33-36            # the song alone, every instrument
     python agent_mapper/score.py <map.zip> --song 1f333 --bars 33-36
     python agent_mapper/score.py <map.zip> --song 1f333 --sections
     python agent_mapper/score.py <map.zip> --song 1f333 --vs auto --bars 60-63
@@ -911,7 +916,9 @@ def build(map_path: pathlib.Path, song_spec: str | None, sub: int, vs: str | Non
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("map", type=pathlib.Path)
+    ap.add_argument("map", type=pathlib.Path, nargs="?",
+                    help="the map zip; leave out (with --song) to read the SONG alone: song score v2, "
+                         "every DeFormer stem as notes (agent_mapper/songscore.py)")
     ap.add_argument("--song", help="song id (1f333), or the audio path; default: guess from filename")
     ap.add_argument("--bars", help="bar range to print, e.g. 33-36 (mandatory above 32 bars)")
     ap.add_argument("--sub", type=int, default=4, help="rows per beat: 4 (1/16), 8, 12 (triplets)")
@@ -923,6 +930,15 @@ def main() -> int:
     ap.add_argument("--perceive", action="store_true", help="run any missing perception tool (slow)")
     ap.add_argument("--all", action="store_true", help="print every bar even above 32 (big)")
     a = ap.parse_args()
+
+    if a.map is None:
+        if not a.song:
+            ap.error("give a map, or --song for the song score alone")
+        import songscore
+        args = [a.song] + (["--bars", a.bars] if a.bars else []) + ["--sub", str(a.sub)]
+        if a.npz:
+            args += ["--npz", str(a.npz)]
+        return songscore.main(args)
 
     m, song, how, vsm, lat, sc, mc, hc = build(a.map, a.song, a.sub, a.vs, a.perceive)
     print("\n".join(header_lines(m, song, sc, mc, lat, how, vsm)))
