@@ -11,9 +11,11 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 1. **Listen on paper.** `songscore.py SONG --bars a-b`. Per bar: who leads as heard, what the drums do, where something stops, climbs or plays alone (`★ SOLO`).
 2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
+   **Write the loop, then answer it.** When the music's loop comes round again, bring the rhythm back with the hands swapped or new cuts (`rhythm`, rule M21). New rhythms in every bar feel random.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
-6. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
+6. **Light it by hand on the notes**: `@65.3.0 ring,center,left,right fL cut`, then `lights 65-66` and `lights texture`. Read a human show first: `lightview.py 1f333 188-190` (rules L1-L7).
+7. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
 
 ## Kinds of movement to choose from
 | Movement | What the arms do | Suits | Read one |
@@ -44,6 +46,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Every note justified, no idea in the section | a chorus split syllable by syllable between hands | choose the movement first |
 | Living on ten cuts | shapes that are clean and dull | `next`, `shape` |
 | Mapping to a statistic | diagonals added to reach a share, and it zigzagged | numbers describe, never aim |
+| A new rhythm in every bar | clever bars that never add up to a groove | `rhythm`: answer the loop, mirrored |
+| Even weight in every bar | nothing feels like an event | thin wide bars, then one full one (M20) |
 | "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 

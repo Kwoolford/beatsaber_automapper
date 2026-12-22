@@ -142,3 +142,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Gap: lights could only be on, flash or fade in two colours, one typed line per event.** Added white, glide, brightness, and compact lines: `@65.3.0 ring,center,left,right fL cut`. A second event for the same group at the same moment
   now replaces the first, and an off never cancels a light that starts at that moment.
 - Bars 57-91 typed by hand, then rewritten twice (my own read, critic round 8).
+- **Gap: nothing showed rhythm.** `session.py ID rhythm` and `strokes.py rhythm MAPID` print each bar's rhythm per hand and the earlier bar it repeats. It showed at once that human maps reuse rhythms and mine did not (M21).

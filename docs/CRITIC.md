@@ -43,6 +43,12 @@ ours old 49-56 **2.4**. Bars 9, 13, 15 and 48 were edited on its advice afterwar
 ours new 57-64 **4.6**. Useful: bar 88 (guitar alone at full level, scattered notes), 86, the vocal rhythm in 59, plain doubles in 74 and 82. All rewritten afterwards, not re-scored. Its complaints about the pauses at 64.4
 and 80.4 were not followed: they are the breath before a landing (M10).
 
+**Round 9.** Ours new 81-88 **7.4** (5.3 in round 8); human 28240 73-80 **6.9**; human 1f333 97-104 **6.6**; ours 17-24 **6.2**, 42-49 **5.9**, 57-64 **5.7**, 9-16 **5.2**; human 66e6 86-93 **3.8**.
+Bars 9-16 had now been low in four rounds, so they were rebuilt. "The good ideas mostly appear once and are not developed" led to rule M21.
+
+**Round 10.** Ours 73-80 **7.4**, 9-16 rebuilt **7.3**, 42-49 **7.1**; human 2144 77-84 / 1f913 81-88 / 32693 52-59 **4.0-6.8**; ours 25-32 **6.5**, 57-64 **6.1**. Bars 13-16, 29-32, 46, 60, 63, 67-70 and 75 were rewritten
+afterwards so that rhythms return, and have not been re-scored.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

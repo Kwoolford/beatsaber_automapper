@@ -27,6 +27,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert arms 33-38                 # each hand's path as a picture, wrist rolls in red (armpath.py)
     session.py 1fa93-Expert next 33.1.0 R              # where that hand is, and what top mappers cut from there (strokes.py)
     session.py 1fa93-Expert shape 33-40                # your variety, crossing, arcs against human passages of that length
+    session.py 1fa93-Expert rhythm                     # each bar's rhythm per hand and which earlier bar it repeats
     session.py 1fa93-Expert lights 33-36|texture        # your light show on the song's grid (lightview.py reads human ones)
     session.py 1fa93-Expert intent 33-38               # what each note plays; prominent sounds with no note (intent.py)
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
@@ -986,6 +987,10 @@ def main(argv: list[str] | None = None) -> int:
         import armpath as AP
         import strokes as SK
         print(SK.texture(AP.swings(s.zip)))
+    elif cmd == "rhythm":
+        import armpath as AP
+        import strokes as SK
+        print(SK.rhythm([{**x, "b": x["b"] - s.off} for x in AP.swings(s.zip)]))
     elif cmd == "shape":
         import strokes as SK
         ap.add_argument("bars")

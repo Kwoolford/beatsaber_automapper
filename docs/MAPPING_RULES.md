@@ -86,6 +86,14 @@ A repeated note suits a stream that stays put with small same-lane hops: `stroke
 **M19. Vary density between phrases on purpose.** Measured. Swings per phrase vary by 0.19 of the mean in the median human Expert+ map (0.10-0.31). `texture` prints yours and the longest stretch without a change.
 *Counter-example:* my bars 49-84, every bar 13-15 swings because every bar of the song is "loud".
 
+**M20. Save it for one bar.** Blind test 6, one example so far. Inside a phrase, thin wide bars make one full bar feel like an event. *Human example:* 1f913 score bars 47-50, 7, 8 and 8 swings, then nine 16ths on the
+drum fill and silence. *Counter-example:* mine, 8-11 in every bar. A thin bar has to travel instead: crossing cuts, one hand up while the other goes down.
+
+**M21. Rhythms return; positions do not.** Measured, and the biggest miss so far. In the median human Expert+ map 62 % of bars have a rhythm already heard in an earlier bar (31-80 %), 39 % with the same hands or the hands
+swapped (9-54 %). M12 is about repeating *notes*; the *rhythm* is what gives a section its groove. *Human example:* `strokes.py rhythm 2144`: bars 35-55, the second verse and chorus, replay the rhythms of 11-33 bar for bar
+with the hands swapped. *How:* find the song's loop (often four bars), write the first pass, then answer it with the same rhythm, mirrored or with new cuts. *Counter-example:* my SO TIRED had 26 % and a critic kept writing
+"the good ideas appear once and are not developed". I had taken M12 to mean every bar must be new.
+
 ## Lights
 
 From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.

@@ -6,6 +6,7 @@
     session.py <id> shape 1-24           your variety, crossing, sideways cuts, arcs and doubles against the human
                                          range (p10 p50 p90), and the strokes you lean on most
     strokes.py read 2b1bc 71-74 [--diff D]   a human passage as two hand rows, no song analysis needed
+    strokes.py rhythm 2144 [--diff D]        one line per bar: the rhythm each hand plays, and the earlier bar it repeats
     strokes.py texture 2144 [--diff D]       a whole human map as one line per 4 bars: density, both-hands share, what stands out
     session.py <id> texture                  the same for your own map: does each section have its own way of moving?
     strokes.py find KIND [--diff D]      human passages to study: solo, stream, sideways, cross, stop, contrary
@@ -257,9 +258,34 @@ def texture(sw: list[dict], bpb: int = 4, step: int = 4) -> str:
     return "\n".join(out)
 
 
+def rhythm(sw: list[dict], bpb: int = 4) -> str:
+    """One line per bar: which 16ths are cut and by whom, and the earlier bar with the same rhythm.
+
+    B both hands, L, R, · nothing. `= 12` the same rhythm and hands as bar 12, `~ 12` mirrored hands, `- 12` the same rhythm in other hands."""
+    bars = defaultdict(set)
+    for s in sw:
+        q = round(s["b"] * 4)
+        bars[q // (4 * bpb)].add((q % (4 * bpb), s["c"]))
+    out, seen, n, same, either = [], [], 0, 0, 0
+    for k in range(max(bars) + 1):
+        a = bars.get(k, set())
+        row = "".join("B" if {(i, 0), (i, 1)} <= a else "L" if (i, 0) in a else "R" if (i, 1) in a else "·" for i in range(4 * bpb))
+        ref = ""
+        if len(a) >= 5:
+            m, e = {(p, 1 - c) for p, c in a}, {p for p, _ in a}
+            hit = next((("=", j) for j, b in reversed(seen) if b == a), None) or next((("~", j) for j, b in reversed(seen) if b == m), None)
+            alt = next((("-", j) for j, b in reversed(seen) if {p for p, _ in b} == e), None)
+            n, same, either = n + 1, same + bool(hit), either + bool(hit or alt)
+            ref = "{} {}".format(*((hit or alt)[0], (hit or alt)[1] + 1)) if hit or alt else ""
+            seen.append((k, a))
+        out.append(f"{k + 1:4d}  " + " ".join(row[i:i + 4] for i in range(0, 4 * bpb, 4)) + f"  {ref}")
+    out.append(f"bars whose rhythm came before: same hands or mirrored {same / max(n, 1):.0%} (human Expert+ 9 / 39 / 54), any hands {either / max(n, 1):.0%} (31 / 62 / 80)")
+    return "\n".join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cmd", choices=["find", "read", "texture", "build"])
+    ap.add_argument("cmd", choices=["find", "read", "texture", "rhythm", "build"])
     ap.add_argument("kind", nargs="?", help="find: solo stream sideways cross stop contrary; read/texture: the map id")
     ap.add_argument("bars", nargs="?")
     ap.add_argument("--diff", default="ExpertPlus")
@@ -276,6 +302,10 @@ def main() -> int:
         r = next(q for q in load(a.diff) if q["id"] == a.kind)
         print(f"{a.kind} {a.diff} {r['bpm']:g} BPM")
         print(texture(r["swings"]))
+    elif a.cmd == "rhythm":
+        r = next(q for q in load(a.diff) if q["id"] == a.kind)
+        print(f"{a.kind} {a.diff} {r['bpm']:g} BPM")
+        print(rhythm(r["swings"]))
     elif a.cmd == "read":
         print(read(a.kind, a.bars, a.diff))
     else:
