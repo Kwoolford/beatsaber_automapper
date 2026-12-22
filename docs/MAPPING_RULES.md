@@ -106,6 +106,11 @@ and a cut-off at 1.0 s sits right on this song's two-beat rest (0.98 s), which m
 both meet on a double where the harmony changes, and the other hand takes over. *Human example:* `strokes.py read 29bdb 2-6 --diff ExpertPlus`. *How:* write the lead line for one hand first, check its sides alternate and end where the next hand can meet it, and only then add the double. It needs a clear line and thin drums.
 *Counter-example:* my SO TIRED 42-46 had the right hand on the guitar with the left tapping along; five bars of that and nobody could tell who was leading.
 
+**M29. Save the doubles: a line is one voice.** Read in 27a13 67-73, then measured. Top maps go long stretches in which the hands never cut together: the longest is 6 / 12 / 24 s in Expert+ (p10 / p50 / p90), 8 / 17 / 32 in Expert, 8 / 19 / 49 in Hard, and such stretches over 5 s fill 21 / 42 / 47 % of the median song.
+My SO TIRED never managed 5 s in Expert+. Its total share of doubles was normal; they were spread evenly, so none of them said anything. *Human example:* `strokes.py read 27a13 67-73 --diff ExpertPlus`: the guitar solo in single cuts, the hands passing it on in twos, thinner still in 75-78, and then
+the 16th run at 79 is an event. *How:* mark the passages with one clear voice (a sung line, a solo, an intro building up) and keep them single; put the double on the landing that ends them. To undo a double, slide one hand to the next sound (an 8th later) and the sides stay right.
+*Counter-example:* my intro had seven doubles before the first big hit at bar 9. Now it has none until the shred's last cut.
+
 **M23. Lower difficulties have their own hand.** From the top maps' own Normal and Easy (binned cuts): R 2,0↓ 29 %, 3,1↗ 24 %, 2,2↑ 9 %, 1,0↙ 8 %, 3,0↘ 6 %; left is the mirror. The commonest pair by far is ↓ then ↗ (37 % both
 ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
 *Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).

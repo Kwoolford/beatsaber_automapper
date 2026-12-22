@@ -12,7 +12,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
    **Write the loop, then answer it.** When the music's loop comes round again, bring the rhythm back with the hands swapped or new cuts (`rhythm`, rule M21). New rhythms in every bar feel random.
-   **Then read `session.py ID figures`** (M26, M27): a riff that returns should keep its shape and break once; it also lists the longest rests, so you can see whether they fall where the music opens up.
+   **Then read `session.py ID figures`** (M26, M27, M29): a riff that returns should keep its shape and break once; it also lists the stretches without a double (a map with none is spending its landings everywhere) and the longest rests, so you can see whether they fall where the music opens up.
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
@@ -51,6 +51,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | A new rhythm in every bar | clever bars that never add up to a groove | `rhythm`: answer the loop, mirrored |
 | Even weight in every bar | nothing feels like an event | thin wide bars, then one full one (M20) |
 | A device sits in the notes and is never used | "one hand sings" was in this guide for a day while my riff bars had a second hand tapping along | after a section, go down the movement table and ask of each row: would it suit a bar here better? |
+| Doubles sprinkled evenly | every phrase start and many beats had both hands, so the drop felt like the verse | single voice first, doubles only where something lands (M29) |
 | "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 

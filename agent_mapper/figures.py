@@ -1,4 +1,4 @@
-"""FIGURES — does the map remember itself, and does it breathe? Compared with the top maps of the same difficulty.
+"""FIGURES — does the map remember itself, does it breathe, and does it save its doubles? Compared with the top maps of the same difficulty.
 
     session.py ID figures [BARS]
 
@@ -38,10 +38,23 @@ def rests(sw: list[dict], spb: float, longer: float) -> list[tuple[float, float]
     return [(a, (b - a) * spb) for a, b in zip(t, t[1:]) if (b - a) * spb > longer]
 
 
+def one_voice(sw: list[dict], spb: float, longer: float = 5.0) -> list[tuple[float, float]]:
+    """(start beat, seconds) of the stretches in which the hands never cut together."""
+    ev: dict[int, list] = {}
+    for x in sw:
+        ev.setdefault(round(x["b"] * 16), []).append((x["b"], x["c"]))
+    k = sorted(ev)
+    both = [i for i in k if len({c for _, c in ev[i]}) == 2]
+    edges = [ev[i][0][0] for i in (k[0], *both, k[-1])]
+    return [(a, (b - a) * spb) for a, b in zip(edges, edges[1:]) if (b - a) * spb > longer]
+
+
 def numbers(sw: list[dict], spb: float) -> dict[str, float]:
     t = [x["b"] for x in sw]
     minutes = max((max(t) - min(t)) * spb / 60, 1e-6)
     out = {f"figure of {n} came back": figures(sw, n)[0] for n in (3, 4, 6, 8)}
+    v = [d for _, d in one_voice(sw, spb, 0)]
+    out |= {"longest without a double, s": max(v), "song in such stretches > 5 s": sum(d for d in v if d > 5) / (minutes * 60)}
     return out | {f"rests over {s} s, a minute": len(rests(sw, spb, s)) / minutes for s in (.45, .7, .95, 1.4)}
 
 
@@ -63,5 +76,6 @@ def report(s, bars: str | None = None) -> str:
         k = (s.addr(b).split(".")[0], s.addr(a).split(".")[0])
         pairs[k] = pairs.get(k, 0) + 1
     out.append("bars that replay a bar (figures of 4): " + (", ".join(f"{b}<-{a} x{n}" for (b, a), n in pairs.items() if n > 1) or "none"))
+    out.append("no doubles for over 5 s, from: " + (", ".join(f"{s.addr(b)} ({d:.0f} s)" for b, d in one_voice(sw, spb)) or "none: doubles everywhere mean nothing anywhere"))
     out.append("longest rests, after: " + (", ".join(f"{s.addr(b)} ({d:.1f} s)" for b, d in sorted(sorted(rests(sw, spb, .45), key=lambda r: -r[1])[:12])) or "none"))
     return "\n".join(out)
