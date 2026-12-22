@@ -103,6 +103,32 @@ def share(sw: list[dict], spb: float) -> float:
     return sum(map(len, bounces(moments(sw), spb, 5, False))) / max(len(sw), 1)
 
 
+def doubles(sw: list[dict]) -> collections.Counter:
+    """How often each two-hand cut is used, as 'left  right'."""
+    d: dict = {}
+    for x in sw:
+        d.setdefault(round(x["b"] * 16), {})[x["c"]] = x
+    return collections.Counter("  ".join(ST.show(ST.key(v[c]), c) for c in (0, 1)) for v in d.values() if len(v) == 2)
+
+
+def same_openings(s, sw: list[dict], a: int, z: int, least: int = 3) -> list[str]:
+    """Runs of bars that open with the same two-hand cut."""
+    d: dict = {}
+    for x in sw:
+        d.setdefault(s.addr(x["b"]), {})[x["c"]] = ST.show(ST.key(x), x["c"])
+    out, run = [], []
+    for i in range(a, z + 2):
+        v = d.get(f"{i}.1.0", {})
+        k = "  ".join(v[c] for c in (0, 1)) if len(v) == 2 else None
+        if run and k == run[0][1]:
+            run.append((i, k))
+            continue
+        if len(run) >= least:
+            out.append(f"{run[0][0]}-{run[-1][0]} ({run[0][1]})")
+        run = [(i, k)] if k else []
+    return out
+
+
 def report(s, bars: str | None = None) -> str:
     spb, sw = 60 / s.meta["bpm"], AP.swings(s.zip)
     named = {}
@@ -135,6 +161,12 @@ def report(s, bars: str | None = None) -> str:
     H = np.percentile([share(r["swings"], 60 / r["bpm"]) for r in ST.load(s.meta["difficulty"]) if len(r["swings"]) > 80], [10, 50, 90])
     out.append(f"notes in L-R-L-R runs, any sound: {share(part, spb):.2f}   top maps {H[0]:.2f} / {H[1]:.2f} / {H[2]:.2f} (whole songs)")
     a, z = (s.bar_range(bars) if bars else (1, int(s.addr(max(x["b"] for x in sw)).split(".")[0])))
+    n = doubles(part)
+    if sum(n.values()) >= 8:
+        k, v = n.most_common(1)[0]
+        T = [max(q.values()) / sum(q.values()) for r in ST.load(s.meta["difficulty"]) for q in [doubles(r["swings"])] if sum(q.values()) >= 40]
+        out.append(f"commonest double: {k}, {v / sum(n.values()):.2f} of them   top maps {np.percentile(T, 50):.2f}, high end {np.percentile(T, 90):.2f} (whole songs)")
+    out.append("bars in a row that open with the same double: " + (", ".join(same_openings(s, part, a, z)) or "none"))
     split = []
     for i in range(a, z + 1, 4):
         lo, hi = s.bar_beats(i, min(i + 3, z))
