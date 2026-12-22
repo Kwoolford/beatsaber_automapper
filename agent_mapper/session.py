@@ -252,6 +252,28 @@ def _mirror(o: dict, kind: str) -> dict:
     return o
 
 
+def _follow_arcs(m: ME.Map, had: set) -> list[str]:
+    """Arcs follow their notes: re-aim to the note at each end, drop an arc whose end note this step removed, keep one
+    arc per hand and start. An end that never had a note (some imported maps) is left as it is."""
+    at = {(round(n["b"], 3), n["c"]): n for n in m.notes}
+    keep: dict = {}
+    dropped = 0
+    for a in m.dat["sliders"]:
+        ends = [(round(a[k], 3), a["c"]) for k in ("b", "tb")]
+        if any(e in had and e not in at for e in ends):
+            dropped += 1
+            continue
+        h, tl = (at.get(e) for e in ends)
+        if h:
+            a.update(x=h["x"], y=h["y"], d=h["d"])
+        if tl:
+            a.update(tx=tl["x"], ty=tl["y"], tc=tl["d"])
+        dropped += ends[0] in keep
+        keep[ends[0]] = a
+    m.dat["sliders"][:] = keep.values()
+    return [f"{dropped} arc(s) dropped with their notes or replaced"] if dropped else []
+
+
 def expand(line: str) -> list[str]:
     """`33.1.0 L10↓ R20↓ kick` = one note op per hand; anything else passes through unchanged."""
     q = line.split("#")[0].split()
@@ -461,6 +483,7 @@ def do(s: Session, lines: list[str], why: str) -> str:
         return "nothing to do"
     m = s.map()
     before = _facts(m)
+    had = {(round(n["b"], 3), n["c"]) for n in m.notes}
     snap_n = len(list((s.dir / "snap").glob("*.json"))) + 1
     (s.dir / "snap" / f"{snap_n:05d}.json").write_text(json.dumps(m.dat))
     done, touched, errors = [], [], []
@@ -471,6 +494,7 @@ def do(s: Session, lines: list[str], why: str) -> str:
             touched += bs
         except OpError as e:
             errors.append(f"{ln.strip()}: {e}")
+    done += _follow_arcs(m, had)
     m.write()
     after = _facts(m)
     new_f = {k: sorted(after[k] - before[k]) for k in after}
