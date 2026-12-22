@@ -94,6 +94,17 @@ swapped (9-54 %). M12 is about repeating *notes*; the *rhythm* is what gives a s
 with the hands swapped. *How:* find the song's loop (often four bars), write the first pass, then answer it with the same rhythm, mirrored or with new cuts. *Counter-example:* my SO TIRED had 26 % and a critic kept writing
 "the good ideas appear once and are not developed". I had taken M12 to mean every bar must be new.
 
+**M23. Lower difficulties have their own hand.** From the top maps' own Normal and Easy (binned cuts): R 2,0↓ 29 %, 3,1↗ 24 %, 2,2↑ 9 %, 1,0↙ 8 %, 3,0↘ 6 %; left is the mirror. The commonest pair by far is ↓ then ↗ (37 % both
+ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
+*Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).
+
+**S13. The outward low cut lives between straight ups.** R 3,0↘ (L 0,0↙) follows ↑ and returns to ↑. Straight after ↗ (L ↖) it twists the wrist about 90°. *Found by* `arms`: all 40 worst rolls in my first redraw of
+Normal were this one pair; changing the neighbour to ↑ removed every one.
+
+**M22. A lower difficulty is the same song, thinned and redrawn.** Measured, 90 human pairs of neighbouring difficulties. About 97 % of the moments cut in the lower map are also cut in the one above, at 0.80 (Expert from
+Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.
+*Counter-example:* deleting notes from the harder map leaves hands with broken paths.
+
 ## Lights
 
 From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.

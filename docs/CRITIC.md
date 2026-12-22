@@ -49,6 +49,9 @@ Bars 9-16 had now been low in four rounds, so they were rebuilt. "The good ideas
 **Round 10.** Ours 73-80 **7.4**, 9-16 rebuilt **7.3**, 42-49 **7.1**; human 2144 77-84 / 1f913 81-88 / 32693 52-59 **4.0-6.8**; ours 25-32 **6.5**, 57-64 **6.1**. Bars 13-16, 29-32, 46, 60, 63, 67-70 and 75 were rewritten
 afterwards so that rhythms return, and have not been re-scored.
 
+**Round 11.** Human 28240 85-92 **7.6**; ours 65-72 **7.0**, 25-32 **6.8**, 13-20 **6.7**, 1-8 **6.4**; human 1f913 89-96 **5.6**; ours 57-64 **5.4**; human 1f333 73-80 **5.1**. Three complaints held up against the
+score and were fixed: 5-7 did not grow into the shred, beat 3 was skipped in 26 and 30, and the guitar's A5 in 68 had no note.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

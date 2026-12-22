@@ -143,3 +143,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
   now replaces the first, and an off never cancels a light that starts at that moment.
 - Bars 57-91 typed by hand, then rewritten twice (my own read, critic round 8).
 - **Gap: nothing showed rhythm.** `session.py ID rhythm` and `strokes.py rhythm MAPID` print each bar's rhythm per hand and the earlier bar it repeats. It showed at once that human maps reuse rhythms and mine did not (M21).
+- **SO TIRED v2, all five difficulties typed by hand, each with its own light show** (local sessions, not installed). NPS 6.1 / 4.6 / 3.5 / 2.5 / 1.8, 0 parity breaks, no two notes in one cell, every note names its sound.
+  Expert to Easy were written from the song's roles and not by deleting notes from the map above (M22). Checked with `stats`, `arms`, `shape`, `rhythm`, `lights texture`; nobody has played or heard them.
+- **Gap: redrawing cuts was clumsy.** `cut A H CUT` and `cell A H x,y` are two ops for one thought. A compact `recut` line that keeps the note's sound would help; for now it is a local helper script.
