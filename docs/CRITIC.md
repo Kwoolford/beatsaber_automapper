@@ -94,3 +94,5 @@ A reviewer who reads the drums first will square everything. Before moving a not
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
+
+**A fault list removes character.** Two separate readers listed the same sideways sway (SO TIRED 77, Expert and Hard) as a serious fault. Two judges then saw it beside the "clean" replacement and both kept the sway: "the only real idea in either version". So: apply fault-list fixes for crossed hands, holes on loud beats and cuts inside arcs; before removing an *idea*, ask a pair.

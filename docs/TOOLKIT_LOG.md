@@ -174,3 +174,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **New check in `hands`: a cut inside the same hand's arc (M32).** Two judges found one that every check had passed.
 - **Normal and Easy had runs of split doubles** (0.45 and 0.27 of their doubles, top maps 0.11 and 0.04). Retyped by hand to 0.15 and 0 (M33).
 - **Not checked:** nobody has played or heard any of this.
+- **Second whole-song fault lists for Expert (12) and Hard (11), then pairs.** Filled beats in Expert 26-32, Hard 35 and 67-70: 2-0 for the new version. The sideways sway in 77-78 was removed on the readers' word and lost 2-0, so it came back.
