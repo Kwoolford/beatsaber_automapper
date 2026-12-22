@@ -98,6 +98,12 @@ with the hands swapped. *How:* find the song's loop (often four bars), write the
 ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
 *Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).
 
+**M24. Move a whole bar off the beat, once.** *Human example:* 1f767 bar 96: after three bars of doubles on the beat, every double lands on the "and", then a fill returns to the beat. The number of notes does not change and
+the bar still feels new. Median 4 % of bars in Expert+ and 3 % in Expert, up to 18-27 %. *When:* the music itself pushes or a loop needs one surprise, not as decoration.
+
+**M25. Arcs carry held notes, one hand at a time.** v3 top Expert+ maps: about 6 arcs per 100 notes (3.9-12.8), typically one beat long, 73 % start alone, and the other hand plays at most one note meanwhile.
+*Counter-example:* I had 1.5 per 100, nearly all in pairs on landings.
+
 **S13. The outward low cut lives between straight ups.** R 3,0↘ (L 0,0↙) follows ↑ and returns to ↑. Straight after ↗ (L ↖) it twists the wrist about 90°. *Found by* `arms`: all 40 worst rolls in my first redraw of
 Normal were this one pair; changing the neighbour to ↑ removed every one.
 

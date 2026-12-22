@@ -55,6 +55,9 @@ score and were fixed: 5-7 did not grow into the shred, beat 3 was skipped in 26 
 **Round 12, lower difficulties, each judged as its own.** Ours Expert 65-72 **7.2**; human 32693 Expert **6.5**; ours Hard 9-16 **6.0**, Hard 42-49 **5.7**, Expert 17-24 **5.4**, Normal 25-32 **5.3**; human 2144 Hard **4.4**,
 2144 Normal **3.2**. The useful finding: the voice in 17-20 enters off the beat and the notes sat on it.
 
+**Round 13, mixed difficulties.** Ours Expert+ 84-91 **8.2** (top); human 28240 41-48 **7.8**; ours Expert+ 17-24 **7.6** (6.2 in round 9), 57-64 **6.7** (5.4 in round 11), Expert 17-24 **6.6** (5.4 in round 12), Hard 57-64 **6.0**,
+Easy 9-16 **6.0**; human 32693 Easy **3.8**. Four specific complaints were checked against the score and fixed afterwards.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
