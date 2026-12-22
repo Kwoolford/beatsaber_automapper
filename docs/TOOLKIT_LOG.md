@@ -146,3 +146,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **SO TIRED v2, all five difficulties typed by hand, each with its own light show** (local sessions, not installed). NPS 6.1 / 4.6 / 3.5 / 2.5 / 1.8, 0 parity breaks, no two notes in one cell, every note names its sound.
   Expert to Easy were written from the song's roles and not by deleting notes from the map above (M22). Checked with `stats`, `arms`, `shape`, `rhythm`, `lights texture`; nobody has played or heard them.
 - **Gap: redrawing cuts was clumsy.** `cut A H CUT` and `cell A H x,y` are two ops for one thought. A compact `recut` line that keeps the note's sound would help; for now it is a local helper script.
+- **Gap: nothing showed the hand between cuts.** `session.py ID travel [BARS]`: distance from one cut's exit to the next cut's entry over the time available, and where the two hands' paths meet, beside the top maps. All five
+  SO TIRED maps are inside the human range except the hardest swing on Easy, now fixed (S15). It is geometry from the BeatLeader swing model, not a playthrough. Robo-Saber would be one, but needs a pickled model and a
+  third-party environment, which wait for the owner's OK.
+- Critic round 12 (lower difficulties) is in `CRITIC.md`; Expert 17-24 and 72, Hard 13 and 47-48 were rewritten after it.

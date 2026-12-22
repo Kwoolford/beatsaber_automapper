@@ -101,6 +101,11 @@ ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 
 **S13. The outward low cut lives between straight ups.** R 3,0↘ (L 0,0↙) follows ↑ and returns to ↑. Straight after ↗ (L ↖) it twists the wrist about 90°. *Found by* `arms`: all 40 worst rolls in my first redraw of
 Normal were this one pair; changing the neighbour to ↑ removed every one.
 
+**S14. Crossed doubles are an Expert+ word.** Both hands cutting at once with the left hand right of the right hand: median 2 % of doubles in Expert+ (up to 25 %), 0 % in Expert and Hard (up to 12 % and 7 %), none in any Easy map.
+
+**S15. On Easy, no hand cuts twice within half a second or so.** Easy's fastest same-hand gaps sit near 0.54 s (5th percentile, median map). The trap is the bar line: a pickup on 4.2 followed by the same hand on 1.0.
+*Found by* `travel`: five of these in my first Easy, invisible in a bar-by-bar read.
+
 **M22. A lower difficulty is the same song, thinned and redrawn.** Measured, 90 human pairs of neighbouring difficulties. About 97 % of the moments cut in the lower map are also cut in the one above, at 0.80 (Expert from
 Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.
 *Counter-example:* deleting notes from the harder map leaves hands with broken paths.

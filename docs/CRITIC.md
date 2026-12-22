@@ -52,6 +52,9 @@ afterwards so that rhythms return, and have not been re-scored.
 **Round 11.** Human 28240 85-92 **7.6**; ours 65-72 **7.0**, 25-32 **6.8**, 13-20 **6.7**, 1-8 **6.4**; human 1f913 89-96 **5.6**; ours 57-64 **5.4**; human 1f333 73-80 **5.1**. Three complaints held up against the
 score and were fixed: 5-7 did not grow into the shred, beat 3 was skipped in 26 and 30, and the guitar's A5 in 68 had no note.
 
+**Round 12, lower difficulties, each judged as its own.** Ours Expert 65-72 **7.2**; human 32693 Expert **6.5**; ours Hard 9-16 **6.0**, Hard 42-49 **5.7**, Expert 17-24 **5.4**, Normal 25-32 **5.3**; human 2144 Hard **4.4**,
+2144 Normal **3.2**. The useful finding: the voice in 17-20 enters off the beat and the notes sat on it.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
