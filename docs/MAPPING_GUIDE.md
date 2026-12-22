@@ -80,4 +80,4 @@ Known gaps now:
 
 ## How good is a map made this way?
 The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
-Six such tests so far: 4 of 12 votes for ours (0, 1, 0, 1, 0, 2). Below the best mappers, and nobody has played these passages. No other model has tried this guide yet.
+Seven such tests so far: 6 of 14 votes for ours (0, 1, 0, 1, 0, 2, 2). Below the best mappers, and nobody has played these passages. No other model has tried this guide yet.

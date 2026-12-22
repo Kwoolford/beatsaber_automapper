@@ -194,3 +194,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Not checked:** nobody has played or heard any of this.
 - **Blind test 15 (2561d) won 2-0**, the first outright win. Tests 10-15 together: 4 of 12 votes. One song is not a trend; two more are queued.
 - **Whole-song fault list for Expert+: 11 items.** Taken: nine spots where one hand swept into a cell the other needed a 16th later, and the off-beat doubles in 18 and 27 (moved onto the drums). Not taken: changes that undo what paired judges had already preferred (the stomps in 57, the sway in 77).
+- **The band's entrance at bar 9 was thinner than the solo before it**, in Expert+, Expert and Hard. Two judges said it about both versions of an unrelated pair. Rewritten in each (both arms sway right, then left): 8 votes to 0 over four pairs (two of Expert+: bars 6-10 and 31-33; Expert and Hard: bars 8-10). Repairs made after the votes (9.1.2 up cuts in Expert+, a fuller bar 10) were not judged.
+- **Lane-clearing taken too far:** retyping 20 slanted cuts split the judges 2-2. Kept where the other hand arrives a 16th later in that lane, undone where the slant truly reverses the cut before.
+- **Beat a 16th off:** 25532 had 88 % of its kicks and snares on x.1. `songscore` now moves the beat when 60 % or more agree, and warns when under 35 % are on the beat (3b870, 291b9).
+- **Blind test 16 (25532) won 2-0**, with more cuts than the human. Tests 10-16: 6 of 14 votes, the last four in a row.
