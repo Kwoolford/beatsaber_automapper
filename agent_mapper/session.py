@@ -24,12 +24,14 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
+    session.py 1fa93-Expert arms 33-38                 # each hand's path as a picture, wrist rolls in red (armpath.py)
+    session.py 1fa93-Expert intent 33-38               # what each note plays; prominent sounds with no note (intent.py)
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
     session.py 1fa93-Expert export [--install]
     session.py mapset 1fa93-Easy 1fa93-Expert ... [--install]   # one song folder holding every difficulty
 
 Ops (one per line in a file; `#` comments):
-    note A H x,y CUT           a note                    del A [H]        remove a hand's note (or both)
+    note A H x,y CUT [SOUND]   a note, and the sound it plays (e.gtr kick vocals … free)   del A [H]   remove a hand's note (or both)
     cut A H CUT                change its cut            cell A H x,y     move it to another cell
     move A H A2 [x,y] [CUT]    move it in time
     bomb A x,y                 a bomb                    unbomb A [x,y]
@@ -260,8 +262,12 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             old = m.find(b, c)
             if old is not None:
                 dat["colorNotes"].remove(old)
-            dat["colorNotes"].append({"b": b, "x": x, "y": y, "c": c, "d": d, "a": 0})
-            return f"{'LR'[c]} {x},{y}{ME.ARROW[d]} at {args[0]}" + (" (replaced)" if old else ""), [b]
+            new_n = {"b": b, "x": x, "y": y, "c": c, "d": d, "a": 0}
+            if len(args) > 4:
+                import intent as IN
+                new_n["customData"] = {"snd": IN.parse(args[4])}
+            dat["colorNotes"].append(new_n)
+            return f"{'LR'[c]} {x},{y}{ME.ARROW[d]} at {args[0]}" + (f" = {args[4]}" if len(args) > 4 else "") + (" (replaced)" if old else ""), [b]
         if op == "del":
             b = s.beat(args[0])
             cs = [ME.parse_hand(args[1])] if len(args) > 1 else [0, 1]
@@ -866,6 +872,14 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("--width", type=int, default=400, help="pixels per still")
         a = ap.parse_args(rest)
         print(sheet(s, a.bars, a.width))
+    elif cmd == "intent":
+        import intent as IN
+        ap.add_argument("bars")
+        print(IN.text(s, ap.parse_args(rest).bars))
+    elif cmd == "arms":
+        import armpath as AP
+        ap.add_argument("bars")
+        print(AP.of_session(s, ap.parse_args(rest).bars))
     elif cmd == "export":
         ap.add_argument("--install", action="store_true")
         print(export(s, ap.parse_args(rest).install))

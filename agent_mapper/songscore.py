@@ -311,7 +311,8 @@ def spotlight(sc: dict, bar: int) -> str:
         st = sc["stems"][k]
         x = sorted(q[0] for q in _in_bar(st.get("notes") or st.get("hits") or [], t0, t1) + _in_bar(st.get("lead", []), t0, t1))
         return sum(1 for i, q in enumerate(x) if i == 0 or q - x[i - 1] > 0.03)
-    if lv[0][0] - lv[1][0] >= 9:
+    raw = {k: sc["levels"][k][bar - 1] for k in ORDER}      # and in raw level: a voice over a full band is no solo
+    if lv[0][0] - lv[1][0] >= 9 and all(raw[lv[0][1]] - v >= 9 for k, v in raw.items() if k != lv[0][1]):
         return f"★ {SHORT[lv[0][1]]} SOLO ({attacks(lv[0][1])} attacks)"
     mel = [(v, k) for v, k in lv if k not in ("drums", "bass", "sfx")]
     lead = [f"{SHORT[k]} {v:.0f} ({attacks(k)})" for v, k in mel if v > mel[0][0] - 6][:3]
