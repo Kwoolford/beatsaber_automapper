@@ -58,6 +58,12 @@ score and were fixed: 5-7 did not grow into the shred, beat 3 was skipped in 26 
 **Round 13, mixed difficulties.** Ours Expert+ 84-91 **8.2** (top); human 28240 41-48 **7.8**; ours Expert+ 17-24 **7.6** (6.2 in round 9), 57-64 **6.7** (5.4 in round 11), Expert 17-24 **6.6** (5.4 in round 12), Hard 57-64 **6.0**,
 Easy 9-16 **6.0**; human 32693 Easy **3.8**. Four specific complaints were checked against the score and fixed afterwards.
 
+**Round 14, two critics in parallel, every Expert+ section.** Ours: 65-72 **7.6**, 33-40 **7.4**, 73-80 **7.4**, 25-32 **7.1**, 1-8 **7.0**, 49-56 **6.7**, 41-48 **6.6**, 9-16 **6.5**, 17-24 **6.4**, 57-64 **6.0**. Human: 2144 **6.2**, 32693 **5.4**,
+1f333 **5.3**, 1f913 **4.6**, 66e6 **3.4**, 28240 **2.8** (its guitar solo, which the human left unmapped).
+
+**The critic is now used up as a ranking.** Ten of ours above six passages from maps people love cannot be quality; it is a brief that rewards what we write. The maps were edited against its reports for fourteen rounds. Its single
+complaints are still worth checking against the score. Its numbers are not evidence any more. Next test: hide one of ours among human passages and ask which one a machine wrote, and why.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
