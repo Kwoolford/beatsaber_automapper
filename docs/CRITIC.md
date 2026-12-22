@@ -39,6 +39,10 @@ convert. Its scores (3.0, 6.8, 6.6) are void. The other songs run at the score's
 **Round 7 (9-16 rebuilt, 42-56 new).** Ours new 49-56 **7.6**, 29-36 **7.3**; human 32693 60-67 **7.0**; human 28240 61-68 **6.8**; ours new 9-16 **6.4**, 42-49 **6.1**; human 66e6 70-77 **4.0**;
 ours old 49-56 **2.4**. Bars 9, 13, 15 and 48 were edited on its advice afterwards and have not been re-scored.
 
+**Round 8 (57-88 new).** Ours new 65-72 **6.6**; human 2144 101-108 **6.1**; ours old 65-72 **5.7**; ours new 73-80 **5.5**; human 1f913 65-72 **5.5**; ours new 81-88 **5.3**; human 32693 84-91 **5.0**;
+ours new 57-64 **4.6**. Useful: bar 88 (guitar alone at full level, scattered notes), 86, the vocal rhythm in 59, plain doubles in 74 and 82. All rewritten afterwards, not re-scored. Its complaints about the pauses at 64.4
+and 80.4 were not followed: they are the breath before a landing (M10).
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

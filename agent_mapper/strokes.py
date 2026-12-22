@@ -244,6 +244,16 @@ def texture(sw: list[dict], bpb: int = 4, step: int = 4) -> str:
         op = f["opposite doubles"]
         out.append(f"{lab:>9} {len(x) / step:8.1f}  {'#' * min(16, round(len(x) / step)):16s} {f['swings in doubles']:8.0%} "
                    f"{'-' if op != op else format(op, '.0%'):>8} {f['crossing the centre']:6.0%} {f['sideways cuts']:5.0%} {f['top row']:5.0%}  {who:8s}" + " ".join(f"{q:2d}" for q in per))
+    n = np.array([len(bars.get(i, [])) for i in range(max(bars) + 1)], float)[1:-1]
+    if len(n) >= 6:
+        run = best = end = 1
+        for i in range(1, len(n)):
+            run = run + 1 if abs(n[i] - n[i - 1]) <= .15 * max(n[i - 1], 1) else 1
+            if run > best:
+                best, end = run, i + 1
+        a = (end - best + 1) * step + 1
+        out.append(f"contrast between phrases: {n.std() / max(n.mean(), 1e-9):.2f} (human Expert+ over the same time span: 0.10 / 0.19 / 0.31)  "
+                   f"longest stretch without a change of density: bars {a}-{a + best * step - 1}")
     return "\n".join(out)
 
 

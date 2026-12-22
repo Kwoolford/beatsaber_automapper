@@ -135,3 +135,10 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 **Bars 42-56 by hand:** the solo sung by the right hand, then the left; the gallop figure shared; see-saw; both arms when the hats return; the bare guitar run as a climb.
 **Bars 1-56 against human passages:** every `shape` measure is inside p10-p90 except arcs, which are few (about 2 per 100 notes; human v3 maps 4-13).
 **Weakest now:** 42-49 (6.1, flat energy), then 17-24, which predates the new tools. **Next:** bars 57-91, then the light show, then the other difficulties.
+
+## 2026-12-22, third stretch: SO TIRED Expert+ to bar 91, and a light toolkit
+- **Gap: the plateau was invisible.** `texture` now prints the contrast between phrases against human maps and the longest stretch without a change of density.
+- **Gap: no way to see a light show, a human's or mine.** `lightview.py` draws one on the song's grid; `session.py ID lights 65-66`, `lights texture`. What it showed is L1-L7 in `MAPPING_RULES.md`.
+- **Gap: lights could only be on, flash or fade in two colours, one typed line per event.** Added white, glide, brightness, and compact lines: `@65.3.0 ring,center,left,right fL cut`. A second event for the same group at the same moment
+  now replaces the first, and an off never cancels a light that starts at that moment.
+- Bars 57-91 typed by hand, then rewritten twice (my own read, critic round 8).

@@ -27,6 +27,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert arms 33-38                 # each hand's path as a picture, wrist rolls in red (armpath.py)
     session.py 1fa93-Expert next 33.1.0 R              # where that hand is, and what top mappers cut from there (strokes.py)
     session.py 1fa93-Expert shape 33-40                # your variety, crossing, arcs against human passages of that length
+    session.py 1fa93-Expert lights 33-36|texture        # your light show on the song's grid (lightview.py reads human ones)
     session.py 1fa93-Expert intent 33-38               # what each note plays; prominent sounds with no note (intent.py)
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
     session.py 1fa93-Expert export [--install]
@@ -46,6 +47,11 @@ Ops (one per line in a file; `#` comments):
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
     light A GROUP VALUE [f]    a light event (GROUP back ring left right center spin zoom lspeed rspeed;
                                VALUE off | onL onR flashL flashR fadeL fadeR | a number for speeds)
+    @A GROUPS VALUES [>n] [cutN]   lights, compact: groups `ring+left` together, `ring,center,left` one after another (every n 16ths,
+                               default 1); values o F f t x + L R W, `.6` = brightness, cycling; cutN = off N 16ths later. `all` = all five;
+                               b g l r c = back ring left right center.
+                               `@65.3.0 ring,center,left,right fL cut` a chase; `@57,59-61:2.0 back fR cut2` one cue in several bars
+    @A spin | zoom | spin+zoom | speed N     rings and both lasers' speed
     boost A on|off             boost colours           lights clear a-b   remove light events in bars a..b
     unlight A [GROUP]          remove the light events at A (or only that group's)
     lights copy a-b c          copy bars a..b's light events onto bars c.. (replacing what is there)
@@ -274,9 +280,48 @@ def _follow_arcs(m: ME.Map, had: set) -> list[str]:
     return [f"{dropped} arc(s) dropped with their notes or replaced"] if dropped else []
 
 
-def expand(line: str) -> list[str]:
-    """`33.1.0 L10↓ R20↓ kick` = one note op per hand; anything else passes through unchanged."""
+def _step(addr: str, n: int) -> str:
+    """A bar.beat.sub address moved by n sixteenths."""
+    a = [int(x) for x in addr.split(".")] + [1, 0][len(addr.split(".")) - 1:]
+    k = (a[0] - 1) * 16 + (a[1] - 1) * 4 + a[2] + n
+    return f"{k // 16 + 1}.{k % 16 // 4 + 1}.{k % 4}"
+
+
+def _expand_light(line: str) -> list[str]:
+    """`@65.3.0 ring,center,left fL,fR cut` = one light op per event (see the ops list)."""
     q = line.split("#")[0].split()
+    addrs = [q[0][1:]]
+    if ":" in addrs[0]:                                   # @57,59-61:2.0 = the same cue in several bars
+        bars, rest = addrs[0].split(":")
+        addrs = [f"{b}.{rest}" for x in bars.split(",") for b in range(int(x.split("-")[0]), int(x.split("-")[-1]) + 1)]
+    out = []
+    for a in addrs:
+        if len(q) == 2 and q[1] in ("spin", "zoom", "spin+zoom"):
+            out += [f"light {a} {g} 1" for g in q[1].split("+")]
+        elif len(q) == 3 and q[1] == "speed":
+            out += [f"light {a} {g} {q[2]}" for g in ("lspeed", "rspeed")]
+        elif len(q) >= 3:
+            step = next((int(x[1:]) for x in q[3:] if x[0] == ">"), 1)
+            cut = next((int(x[4:] or 1) for x in q[3:] if x.startswith("cut")), 0)
+            seq, vals = q[1].split(","), q[2].split(",")
+            for i in range(max(len(seq), len(vals))):
+                g, v = seq[i % len(seq)], vals[i % len(vals)]
+                at = _step(a, i * step)
+                short = {"b": "back", "g": "ring", "l": "left", "r": "right", "c": "center"}
+                for x in short.values() if g == "all" else [short.get(y, y) for y in g.split("+")]:
+                    out.append(f"light {at} {x} {v}")
+                    if cut:
+                        out.append(f"light {_step(at, cut)} {x} off")
+        else:
+            raise OpError(f"light line needs `@bar.beat.sub GROUPS VALUES [>step] [cutN]`, got {line!r}")
+    return out
+
+
+def expand(line: str) -> list[str]:
+    """`33.1.0 L10↓ R20↓ kick` = one note op per hand, `@33.1.0 back fL` = lights; anything else passes through unchanged."""
+    q = line.split("#")[0].split()
+    if q and q[0][0] == "@":
+        return _expand_light(line)
     if len(q) < 2 or not q[0][0].isdigit():
         return [line]
     hands = [x for x in q[1:] if len(x) >= 4 and x[0] in "LR" and x[1:3].isdigit()]
@@ -392,13 +437,24 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             elif v.lstrip("-").isdigit():
                 i = int(v)
             else:
-                kind, side = v[:-1].lower(), v[-1].upper()
-                table = {"on": ST.ON, "flash": ST.FLASH, "fade": ST.FADE}
-                if kind not in table or side not in "LR":
-                    raise OpError("light value: off, on/flash/fade + L|R (e.g. flashL), or a number")
-                i = table[kind][side]
+                v, _, br = v.partition(".")               # fL.6 = brightness 0.6
+                kind, side = v[:-1], v[-1:].upper()
+                kind = {"o": "on", "F": "flash", "f": "fade", "t": "glide"}.get(kind, kind.lower())
+                table = {"on": 1, "flash": 2, "fade": 3, "glide": 4}
+                if v.lower() == "x":
+                    i = 0
+                elif kind not in table or side not in ("L", "R", "W"):
+                    raise OpError("light value: off (x), on/flash/fade/glide (o F f t) + L|R|W, e.g. flashL or fW.6, or a number")
+                else:
+                    i = table[kind] + {"R": 0, "L": 4, "W": 8}[side]
+                if br:
+                    args = [*args[:3], "." + br]
             f = float(args[3]) if len(args) > 3 else 1.0
-            dat.setdefault("basicBeatmapEvents", []).append({"b": b, "et": ST.GROUP_NAMES[grp], "i": i, "f": f})
+            et, ev = ST.GROUP_NAMES[grp], dat.setdefault("basicBeatmapEvents", [])
+            here = [e for e in ev if abs(e["b"] - b) < 1e-3 and e["et"] == et]
+            if et in (0, 1, 2, 3, 4) and i == 0 and any(e["i"] for e in here):
+                return f"light {grp} already starts again at {args[0]}: no off needed", [b]
+            dat["basicBeatmapEvents"] = [e for e in ev if not any(e is h for h in here)] + [{"b": b, "et": et, "i": i, "f": f}]
             dat["basicBeatmapEvents"].sort(key=lambda e: e["b"])
             return f"light {grp} {v} at {args[0]}", [b]
         if op == "boost":
@@ -912,6 +968,10 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("--width", type=int, default=400, help="pixels per still")
         a = ap.parse_args(rest)
         print(sheet(s, a.bars, a.width))
+    elif cmd == "lights":
+        import lightview as LV
+        ap.add_argument("bars")
+        print(LV.of_session(s, ap.parse_args(rest).bars))
     elif cmd == "intent":
         import intent as IN
         ap.add_argument("bars")

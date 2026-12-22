@@ -35,6 +35,9 @@ def packet(kind: str, sid: str, diff: str, bars: str):
 
 
 def main(argv: list[str]) -> int:
+    if not argv or argv[0].startswith("-"):
+        print(__doc__)
+        return 0
     out = pathlib.Path(argv[0])
     out.mkdir(parents=True, exist_ok=True)
     specs = argv[1:]

@@ -80,4 +80,20 @@ and a hand repeats its cut from two swings ago only 31 % of the time. *Human exa
 **M16. A fill can belong to one hand.** Blind test 5, one example so far. In 28240 score bar 44 the left hand keeps the beat while the right plays the last quick notes alone.
 **M17. Give a repeating figure's high note to one hand's up cut.** From SO TIRED 33-34, my own work, not yet confirmed in a human map. The arpeggio peaks on the second 16th of each beat and
 dips on the fourth, so one hand goes up on every peak and down on every dip while the other plays the notes between.
+**M18. Give a stream one shape and keep it for the run.** Measured, 15 human Expert+ maps with 16th runs of 12 or more. There is no common direction: in some maps both hands drift across the track together
+(27a13, 2144), in others they open and close like a breath (21d5b, 28052). Neighbouring cuts of the two hands sit one lane apart (46 %) or three (29 %), almost never in the same lane (2 %).
+A repeated note suits a stream that stays put with small same-lane hops: `strokes.py read 27a13 80`. *Counter-example:* my first runs in 65-84 alternated in the same two spots and had neither shape.
+**M19. Vary density between phrases on purpose.** Measured. Swings per phrase vary by 0.19 of the mean in the median human Expert+ map (0.10-0.31). `texture` prints yours and the longest stretch without a change.
+*Counter-example:* my bars 49-84, every bar 13-15 swings because every bar of the song is "loud".
 
+## Lights
+
+From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.
+
+**L1. Light the notes.** 90 % of lit moments fall on a note, and 85 % of note moments are lit (medians). The show and the hands play the same thing.
+**L2. Usually one group at a time.** 62 % of lit moments use one group; all five together is 5 %. Keep "all" for the hits that deserve it.
+**L3. Cut the light.** A light lasts about a third of a beat, then an "off" kills it. Most maps have 25-50 % off events. Lights left burning turn to mush.
+**L4. One colour at a time, changed with the phrase.** Two colours at once in 9 % of lit moments. The colour changes about every beat in the median map, every 4 beats in calmer ones.
+**L5. Runs chase.** In a 16th run each note lights the next group and the last one goes off. *Human example:* `lightview.py 1f333 188-190`.
+**L6. A landing can be everything white, then dark.** *Human example:* `lightview.py 32693 62`: one white hit and nothing for the rest of the bar.
+**L7. The show has valleys too.** Light density varies between 4-bar phrases by 0.31 of its mean (0.17-0.59), more than the notes do.

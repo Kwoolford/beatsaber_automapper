@@ -107,9 +107,9 @@ function lastBefore(arr,t,pred){let lo=0,hi=arr.length-1,r=-1;while(lo<=hi){cons
  for(let i=r;i>=0;i--)if(pred(arr[i]))return arr[i];return null;}
 function groupLight(grp,now){const e=lastBefore(D.lights,now,x=>x[1]===grp);if(!e||e[2]===0)return null;
  const v=e[2],dt=now-e[0],side=(v>=5&&v<=8)?0:1,f=e[3];let a;
- if(v===1||v===5)a=f;else if(v===2||v===6)a=f*(1+Math.max(0,0.6-dt*2));else if(v===3||v===7)a=f*Math.max(0,1-dt);else a=f;
+ const m=v%4;if(m===2)a=f*(1+Math.max(0,0.6-dt*2));else if(m===3)a=f*Math.max(0,1-dt);else a=f;
  const b=lastBefore(D.boost,now,()=>true),boost=b&&b[1];
- const col=side===0?(boost?D.pal.boost_left:D.pal.env_left):(boost?D.pal.boost_right:D.pal.env_right);return [col,a];}
+ const col=v>=9?'#ffffff':side===0?(boost?D.pal.boost_left:D.pal.env_left):(boost?D.pal.boost_right:D.pal.env_right);return [col,a];}
 function stage(now){const W=cv.width,H=cv.height,hz=H*0.55;
  let L=groupLight(0,now);if(L){const gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,hexA(L[0],0.55*L[1]));gr.addColorStop(1,hexA(L[0],0));g.fillStyle=gr;g.fillRect(0,0,W,hz);}
  L=groupLight(1,now);if(L){g.strokeStyle=hexA(L[0],0.8*L[1]);g.lineWidth=6*devicePixelRatio;g.beginPath();g.ellipse(W/2,hz-H*0.12,W*0.22,H*0.16,0,0,7);g.stroke();}
