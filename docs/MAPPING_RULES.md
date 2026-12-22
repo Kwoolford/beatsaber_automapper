@@ -52,7 +52,10 @@ single rising line (Kyle's example), not every bar.
 **M6. Spotlight a lead line by giving it one hand.** Blind test 2, and Kyle's review. One hand plays the line alone across the whole track while the other rests,
 then the hands swap and the phrase is mirrored. *Human example:* Fallen Kingdom bars 22-29, 36 swings. *Counter-example:* my blind version, 90 swings, every attack
 filled, no idea in it. It is a special effect: 15 of 35 human Expert+ maps have a one-hand run of six or more swings, usually a few times per map.
-**M7. An attack in the score is not a reason for a note.** Blind tests 1 and 2. Both humans played fewer notes than I did. Choose the line that matters and leave the
+**M7. An attack in the score is not a reason for a note.** Blind tests 1, 2 and 3. All three humans played fewer notes than I did (57 v 61, 36 v 90, 55 v 78). Choose the line that matters and leave the
 rest. This limits M1: every note needs a sound, but not every sound needs a note. `intent`'s "unanswered" list is for finding missed moments, not for filling.
 **M8. Contrast makes sections.** Blind test 2, one example so far. A sparse, wide passage beside a dense one is what makes both feel like something.
+**M9. Trading single notes is the base texture; doubles are punctuation.** Blind test 3. Hands alternate on the 8ths and a double marks the biggest hit of the phrase.
+The share varies a lot between mappers (16-57 % of Expert+ swings are in doubles), so this is a style to choose on purpose.
+**M10. Space can build tension.** Blind test 3, one example so far. Legends Never Die gets emptier in the bar before the band stops, not busier.
 

@@ -17,3 +17,19 @@ Bar 38: the full band lands on beat 1, hits again on 2.2, then 3 and 3.2. Bars 3
 - Bar 37 may be even emptier, or held with arcs in both hands.
 - The human may keep the syncopated kicks as a clear pattern that comes back.
 - Fewer notes than mine in bars 39-41.
+
+---
+# After opening the human map (sealed version: commit 864405c)
+
+**Score of my version against it: right idea for the stop, too many notes everywhere else.** 78 swings of mine, 55 human.
+
+| My assumption | What the human did | Verdict |
+|---|---|---|
+| Bar 37: one hand sweeps with the voice | One hand cuts on every beat under the voice, the other adds a single note on "C5" | **Right idea** |
+| Build by adding doubles, then a 16th pickup | Bar 36 gets *emptier*: single notes on the syncopated kicks with gaps between | **Wrong**: tension came from space |
+| Bar 38 lands with both hands down, then both up | One hand up, one down on the crash, then the hands separate again | Rule S7 again |
+| Chorus = many doubles | Mostly single notes trading right, left, right, left on the 8ths; one double (38.1) in the four chorus bars | **Wrong**: doubles are saved for the biggest hits |
+| Up cuts to the top row | Many up cuts stay in the bottom row here, with rolls up to 93° | This older map is rougher than rules S1 and S8. Not every top map is smooth |
+
+My guesses beforehand: "bar 37 emptier" roughly right, "syncopated kicks as a pattern" right, "fewer notes in 39-41" right.
+

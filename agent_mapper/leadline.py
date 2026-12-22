@@ -17,7 +17,7 @@ import json
 import numpy as np
 
 HOP = 128
-LEAD_VERSION = 4
+LEAD_VERSION = 5
 FMIN_MIDI = 40            # E2
 OCT = 5
 BPO = 36
@@ -66,7 +66,7 @@ def phase_fix(drums: np.ndarray, sr: int, grid: dict) -> float:
 
     brief.py's fit runs 16-30 ms early (it follows onset-strength peaks, which lead the attack), so every
     note was early by that much. Measured against the human maps of four songs; after the fix they agree
-    within a few ms. Returns 0 when the song has too few clear drum attacks to tell."""
+    within a few ms. Returns 0 when there are under 20 clear drum attacks or they do not agree (70 % within 12 ms)."""
     h = 32
     n = len(drums) // h
     e = np.convolve(np.sqrt((drums[:n * h] ** 2).reshape(n, h).mean(1)), np.ones(3) / 3, "same")
@@ -74,12 +74,12 @@ def phase_fix(drums: np.ndarray, sr: int, grid: dict) -> float:
     pre = np.array([e[max(i - 14, 0):max(i - 3, 1)].max() for i in range(n)])
     on = np.where((e > 0.15 * top) & (e > 4 * pre))[0]
     t = np.array([q for j, q in enumerate(on) if j == 0 or q - on[j - 1] > 30]) * h / sr
-    if len(t) < 40:
+    if len(t) < 20:
         return 0.0
     cell = grid["spb"] / 4
     r = (((t - grid["phase"]) / cell + .5) % 1 - .5) * cell
     fix = float(np.median(r))
-    return round(fix + HUMAN_LAG, 4) if np.mean(np.abs(r - fix) < 0.012) > 0.5 else 0.0
+    return round(fix + HUMAN_LAG, 4) if np.mean(np.abs(r - fix) < 0.012) > 0.7 else 0.0
 
 
 def heard(st: dict, sr: int, grid: dict) -> dict[str, list]:
