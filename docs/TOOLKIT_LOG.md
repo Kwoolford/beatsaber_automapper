@@ -130,5 +130,7 @@ In range: repeated stroke 0.26 (0.12/0.22/0.30), opposite doubles 0.41, doubles 
 
 Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 5 are in `docs/blind/`; new rules S10-S12 and M11-M17. `MAPPING_GUIDE.md` is the start page for a new model.
 **SO TIRED Expert+ 25-41 by hand:** riff with both arms, see-saw, the arpeggio alone as a stream, one hand carrying the guitar and then the other, the riff again, a held last chord. No lights yet.
-**Weakest part now:** bars 9-16 (5.0): the same diagonals and no build into 17.
-
+**Bars 9-16 rebuilt** after scoring 5.0 (same diagonals, no build): hold and air, a sway on the chord roots, 8ths, see-saw, a climb to the G#5. Now 6.4.
+**Bars 42-56 by hand:** the solo sung by the right hand, then the left; the gallop figure shared; see-saw; both arms when the hats return; the bare guitar run as a climb.
+**Bars 1-56 against human passages:** every `shape` measure is inside p10-p90 except arcs, which are few (about 2 per 100 notes; human v3 maps 4-13).
+**Weakest now:** 42-49 (6.1, flat energy), then 17-24, which predates the new tools. **Next:** bars 57-91, then the light show, then the other difficulties.
