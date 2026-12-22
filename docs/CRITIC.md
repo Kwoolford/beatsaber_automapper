@@ -64,6 +64,12 @@ Easy 9-16 **6.0**; human 32693 Easy **3.8**. Four specific complaints were check
 **The critic is now used up as a ranking.** Ten of ours above six passages from maps people love cannot be quality; it is a brief that rewards what we write. The maps were edited against its reports for fourteen rounds. Its single
 complaints are still worth checking against the score. Its numbers are not evidence any more. Next test: hide one of ours among human passages and ask which one a machine wrote, and why.
 
+**Spot the machine, first run (three readers, six passages each, one of ours in each).** Ours got 70 % (first of six; correct), 48 % (second, behind a human 1f913 at 62 %) and 18 % (fourth of six). One packet held an empty human passage (28240 97-104), so it was really five.
+Two readers independently gave the same tell: the rhythm returns but the cells are reshuffled. That one was then measured and held up (M26). This question gives more useful complaints than a score. Three readers is a small sample.
+
+**Second run, after the figure pass (three new readers, new human passages).** Ours got 50 % (first of six), 14 % (fourth) and 78 % (first). Over both runs the reader's top pick was ours in 3 of 6 packets; guessing gives 1 of 6. The human 32693 100-107 got 88 %, and 28240 33-40 got 77 %.
+**The readers contradict each other:** in run one the tell was reshuffled cells, in run two exact copies and an exact mirror. So a reader's tell is a hypothesis; measure it on the top maps before editing. Two were measured: figures (M26) held up, "never rests" mostly did not (M27).
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

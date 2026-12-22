@@ -94,6 +94,14 @@ swapped (9-54 %). M12 is about repeating *notes*; the *rhythm* is what gives a s
 with the hands swapped. *How:* find the song's loop (often four bars), write the first pass, then answer it with the same rhythm, mirrored or with new cuts. *Counter-example:* my SO TIRED had 26 % and a critic kept writing
 "the good ideas appear once and are not developed". I had taken M12 to mean every bar must be new.
 
+**M26. A figure comes back whole.** Measured, after a blind reader named it. A figure is 4 or more successive swings of one hand with the same cells, cuts and rhythm (a mirror in the other hand counts). Share that returns within 8 bars in top Expert+ maps,
+p10 / p25 / p50 / p90: 4 swings 2 / 9 / 11 / 24 %, 6 swings 0 / 3 / 8 / 16 %, 8 swings 0 / 1 / 5 / 13 %. My SO TIRED had 6 / 1 / 0 %: same riff, same rhythm, new cells every time, which reads as shuffling. *How:* give a returning riff one shape,
+play it again whole or mirrored, then break it once where the music breaks. This narrows M21 (positions need not return for most bars; for a signature riff they should) and does not cancel M12 (not the very next bar).
+
+**M27. Hold back before something exposed.** Weakly supported. Ordinary rests, up to two beats, were already at the human median in my maps. Pauses over 1.2 s come 0 / 0.7 / 2.0 times a minute in top Expert+ maps (p10 / p50 / p90) and 0.3 / 1.8 / 6.0 in Normal; my five maps had
+almost none. Several good maps have none either, so this is an option, not a duty. *How:* land the phrase with both hands, stop, let the bare guitar or voice begin into silence. Not in a showcase, and not because the drums drop out. *Two traps I fell into:* counting rests in bars makes a slow song look too full;
+and a cut-off at 1.0 s sits right on this song's two-beat rest (0.98 s), which made a normal map look as if it never paused. Try several cut-offs before believing a count.
+
 **M23. Lower difficulties have their own hand.** From the top maps' own Normal and Easy (binned cuts): R 2,0↓ 29 %, 3,1↗ 24 %, 2,2↑ 9 %, 1,0↙ 8 %, 3,0↘ 6 %; left is the mirror. The commonest pair by far is ↓ then ↗ (37 % both
 ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
 *Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).

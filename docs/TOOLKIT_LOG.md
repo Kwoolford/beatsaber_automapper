@@ -150,3 +150,11 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
   SO TIRED maps are inside the human range except the hardest swing on Easy, now fixed (S15). It is geometry from the BeatLeader swing model, not a playthrough. Robo-Saber would be one, but needs a pickled model and a
   third-party environment, which wait for the owner's OK.
 - Critic round 12 (lower difficulties) is in `CRITIC.md`; Expert 17-24 and 72, Hard 13 and 47-48 were rewritten after it.
+
+## 2026-12-22 midday: does a reader know a machine wrote it?
+- **Why:** fourteen critic rounds had turned the critic's score into a number that rewards what I write. I asked fresh readers a different question: which of these six passages did an AI map?
+- **Result:** ours was the top pick in 3 of 6 packets (guessing: 1 of 6). Small sample, and the readers' reasons contradict each other between runs. Details in `CRITIC.md`.
+- **What it gave:** my riffs kept their rhythm but changed cells every time. Measured against the top maps and true (M26). Fixed by hand in Expert+, Expert and Hard: bars 25-32 now state a figure, answer it, and break it once with a sideways clap; Expert+ 65-68, 35-38, 42/46 and 81-82 likewise.
+- **New view:** `session.py ID figures`: share of figures that return, which bars replay which, and the longest rests.
+- **Wrong turn:** I first wrote that all my maps lacked long rests. That came from a cut-off sitting on this song's two-beat rest. Corrected in M27.
+- **Not checked:** nobody has played or heard any of this.
