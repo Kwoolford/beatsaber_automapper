@@ -26,7 +26,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Together | both arms the same way on 8ths or quarters | choruses, riffs, dance beats | `read 2144 28-33` |
 | Parallel sweep | L 2,0 ↘ with R 3,1 ↘, then both up and leaning back | riff accents, side-to-side groove | `read 2144 30-31` |
 | See-saw | one arm up while the other goes down | driving 8ths, second time round | `read 1fe6d 94` |
-| One hand sings | one hand has the whole line, the other rests | a lead line in the open; then swap and mirror | `read 1f8d6 22-25` |
+| One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
 | Hook | a flat pair out and back, returned to | a sung or played catchphrase | `read 2b1bc 71-74` |
 | Hold and air | one big double under arcs, then nothing | the loudest entry, a last chord | 28240, map bar 89 |
@@ -50,6 +50,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Mapping to a statistic | diagonals added to reach a share, and it zigzagged | numbers describe, never aim |
 | A new rhythm in every bar | clever bars that never add up to a groove | `rhythm`: answer the loop, mirrored |
 | Even weight in every bar | nothing feels like an event | thin wide bars, then one full one (M20) |
+| A device sits in the notes and is never used | "one hand sings" was in this guide for a day while my riff bars had a second hand tapping along | after a section, go down the movement table and ask of each row: would it suit a bar here better? |
 | "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 

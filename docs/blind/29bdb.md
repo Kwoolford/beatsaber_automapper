@@ -20,3 +20,12 @@ through 7. Drums get busy in 3-5 and turn into a snare build in 7-8, everything 
 ```
 About 5 swings a second in the riff, 4 in bar 9.
 Expectations: (a) the human repeats one shape through 3-6; (b) doubles sit on the thick chords and not on the kick; (c) bar 8 stops dead at beat 3; (d) bar 9 is played by one hand, thinner than the riff; (e) I am again too dense, by about a third.
+
+## Comparison (after opening the map)
+- **The riff is a relay.** One hand plays the guitar's 8ths alone for about a bar (five cuts), the other hangs still. Both meet on one double, the other hand takes over. R from 2.3, L from 3.3, R from 4.3, L from 5.3. The handover falls on the third beat, where the harmony changes. I had expected the guitar to be shared.
+- **Doubles mark the handover**, not the thick chords.
+- **7-8, the snare build, is the plainest writing of the intro:** L on the quarters, R on the "and", the same two bars twice, then a flat double on 8.3 and a stop. I had written a climb.
+- **Bar 9, the bare guitar, is empty.** So is 28240's solo. Leaving it silent is a real choice that good mappers make. It is not one to copy where the player waits for the solo, as in SO TIRED's bar 8.
+- **The verse is one two-bar figure, exact, three times** (11-12 = 13-14 = 15-16), then something new at 17. That is M26 at its plainest.
+- *Right:* the stop on 8.3, a repeated idea through 3-6, a figure answered with the hands swapped. *Wrong:* who carries the riff, where doubles go, bar 9. *Density:* close for once in the riff.
+- **Measured (M28):** one-hand runs of five or more cuts hold 0.4 % of swings in the median top Expert+ map, 2.7 % at p90, 13 % in Fallen Kingdom and 5 % here. Rare in general, typical of maps that follow a riff.

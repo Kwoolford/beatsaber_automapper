@@ -102,6 +102,10 @@ play it again whole or mirrored, then break it once where the music breaks. This
 almost none. Several good maps have none either, so this is an option, not a duty. *How:* land the phrase with both hands, stop, let the bare guitar or voice begin into silence. Not in a showcase, and not because the drums drop out. *Two traps I fell into:* counting rests in bars makes a slow song look too full;
 and a cut-off at 1.0 s sits right on this song's two-beat rest (0.98 s), which made a normal map look as if it never paused. Try several cut-offs before believing a count.
 
+**M28. A riff can be a relay.** Read in 29bdb 2-6 and 1f8d6, then measured: rare in general (runs of five or more cuts by one hand hold 0.4 % of swings at the median, 2.7 % at p90), a signature in maps that follow a riff (13 % and 5 % in those two). One hand carries the line alone, the other hangs still,
+both meet on a double where the harmony changes, and the other hand takes over. *Human example:* `strokes.py read 29bdb 2-6 --diff ExpertPlus`. *How:* write the lead line for one hand first, check its sides alternate and end where the next hand can meet it, and only then add the double. It needs a clear line and thin drums.
+*Counter-example:* my SO TIRED 42-46 had the right hand on the guitar with the left tapping along; five bars of that and nobody could tell who was leading.
+
 **M23. Lower difficulties have their own hand.** From the top maps' own Normal and Easy (binned cuts): R 2,0↓ 29 %, 3,1↗ 24 %, 2,2↑ 9 %, 1,0↙ 8 %, 3,0↘ 6 %; left is the mirror. The commonest pair by far is ↓ then ↗ (37 % both
 ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
 *Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).
