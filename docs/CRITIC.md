@@ -96,3 +96,5 @@ what makes those passages fun. Winning a round means the known faults are gone. 
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
 
 **A fault list removes character.** Two separate readers listed the same sideways sway (SO TIRED 77, Expert and Hard) as a serious fault. Two judges then saw it beside the "clean" replacement and both kept the sway: "the only real idea in either version". So: apply fault-list fixes for crossed hands, holes on loud beats and cuts inside arcs; before removing an *idea*, ask a pair.
+
+**Control on the blind pairs (2026-12-22).** Three wins in a row (tests 15-17) looked too good, and the judges kept calling the winner "metronomic". So the human passages of tests 16 and 17 were also paired with a dummy: the same bar of home-cell cuts pasted eight times, clean parity, more cuts than the human (96 against 66 and 70). Two judges, slots swapped: **the human won all four votes, all "large".** So a judge does not simply reward density, a steady beat or comfort. What is still untested: whether these readers agree with people who play the maps.

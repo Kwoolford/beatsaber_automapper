@@ -198,3 +198,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Lane-clearing taken too far:** retyping 20 slanted cuts split the judges 2-2. Kept where the other hand arrives a 16th later in that lane, undone where the slant truly reverses the cut before.
 - **Beat a 16th off:** 25532 had 88 % of its kicks and snares on x.1. `songscore` now moves the beat when 60 % or more agree, and warns when under 35 % are on the beat (3b870, 291b9).
 - **Blind test 16 (25532) won 2-0**, with more cuts than the human. Tests 10-16: 6 of 14 votes, the last four in a row.
+- **Blind test 17 (275e3) won 2-0.** Tests 10-17: 8 of 16 votes, the last six in a row. A mindless control map lost all four votes against the same humans, so the judges are not just counting notes (`CRITIC.md`).
