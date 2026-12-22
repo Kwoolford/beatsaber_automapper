@@ -335,7 +335,28 @@ def load(spec: str, force: bool = False) -> dict:
         sc["stems"][k]["lead"] = v
     sc["heard"] = d["heard"]
     sc["grid"]["phase"] = round(sc["grid"]["phase"] + d["phase_fix"], 4)      # the fit runs 16-30 ms early
+    _seat_beat(sc)
     return sc
+
+
+def _seat_beat(sc: dict) -> None:
+    """Kick and snare tell which 16th is the beat. The tempo fit can land a 16th off (25532: 88 % of them on x.1), and
+    then every address reads wrong. Moved when 60 % or more agree on another 16th; when nothing dominates, say so."""
+    g = sc["grid"]
+    hits = [h[0] for h in sc["stems"].get("drums", {}).get("hits", []) if h[1] in ("kick", "snare")]
+    if len(hits) < 100:
+        return
+    slot = g["spb"] / 4
+    share = [0.0] * 4
+    for t in hits:
+        share[round((t - g["phase"]) / slot) % 4] += 1 / len(hits)
+    k = max(range(4), key=lambda i: share[i])
+    if k and share[k] >= .6:
+        g["phase"] = round(g["phase"] + (k if k < 3 else -1) * slot, 4)
+        g["source"] += f"; beat moved by {k if k < 3 else -1} 16th ({share[k]:.0%} of kicks and snares were there)"
+    elif share[0] < .35:
+        g["source"] += (f"; ONLY {share[0]:.0%} OF KICKS AND SNARES ARE ON THE BEAT (16ths of the beat: "
+                        + " ".join(f"{x:.0%}" for x in share) + "): check the tempo before trusting addresses")
 
 
 def spotlight(sc: dict, bar: int) -> str:
