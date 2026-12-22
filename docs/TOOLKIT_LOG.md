@@ -184,3 +184,11 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **`hands` now prints** the commonest double against top maps and runs of bars that open alike. It found that SO TIRED opened eight bars in a row with the same cut. Retyped by hand in Expert+, Expert and Hard: 6-0 in Expert+; 6-2 in Expert and Hard (M38).
 - **Copying the commonest human follow-up lost 8-0** (M39). Counts find gaps; judges decide swaps.
 - **Not built: an `accents` view** (attacks weighed by length, chord size and loudness, to show groupings). Tested on 12 human maps: drums plus melody ranks the 16ths a human cuts at AUC 0.85 without any weighting, the weights add nothing, and for 16ths off the 8th grid the melody weight is at chance (0.51). It would have looked authoritative and said nothing.
+
+## 2026-12-22 (afternoon, second part): crossing, one event per return, sway
+- **Blind test 14 (246e1) lost 2-0** ("clear", "slight"). Tests 10-14 together: 2 of 10 votes for my version. Still below the human maps.
+- **The left hand's default return.** After an up-left cut Expert+ went home to 10↓ 53 % of the time; the top maps measured 27 %. 43 returns retyped by hand, judged in four passages (one 2-0 for, one 0-2 against, two split), then 14 of them taken back where the hands crowd (M42). `hands` now prints crossing and default-return shares against the top maps. Expert+ still crosses less than most (0.14, top maps' median 0.25).
+- **Bar 57 has an event** (three stomps left, centre, right), 2-0 over the busier bar (M43). Expert and Hard got the same idea in their own rhythm; those two were not judged.
+- **Doubles that sway as one body:** 6-0 over bars 38-41, 52-54, 68-70 (M44). Three small edits after the vote were not judged again.
+- **Toolkit gaps closed:** `unarc A H` removes an arc and keeps its notes; `view` no longer cuts off the bracket of an arc that starts on a timed reset (a judge took the leftover tail for a stray).
+- **Not checked:** nobody has played or heard any of this.

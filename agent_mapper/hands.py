@@ -111,6 +111,22 @@ def doubles(sw: list[dict]) -> collections.Counter:
     return collections.Counter("  ".join(ST.show(ST.key(v[c]), c) for c in (0, 1)) for v in d.values() if len(v) == 2)
 
 
+def habits(sw: list[dict]) -> tuple[float, float, float] | None:
+    """(share of swings beyond the middle, share of returns from an up-and-out cut that go straight home (10↓ / 20↓), share that take the
+    long diagonal across the body (20↘ / 10↙)). Both hands, mirrored so that they read as the left one."""
+    over = n = home = across = back = 0
+    for c in (0, 1):
+        q = [ST.show(ST.key(x), 0).replace(",", "").replace(" ", "") for x in sorted(sw, key=lambda x: x["b"]) if x["c"] == c]
+        n += len(q)
+        over += sum(k[0] in "23" for k in q)
+        for a, b in zip(q, q[1:]):
+            if a[-1] == "↖":
+                back += 1
+                home += b == "10↓"
+                across += b == "20↘"
+    return (over / n, home / back, across / back) if n >= 40 and back >= 8 else None
+
+
 def same_openings(s, sw: list[dict], a: int, z: int, least: int = 3) -> list[str]:
     """Runs of bars that open with the same two-hand cut."""
     d: dict = {}
@@ -166,6 +182,12 @@ def report(s, bars: str | None = None) -> str:
         k, v = n.most_common(1)[0]
         T = [max(q.values()) / sum(q.values()) for r in ST.load(s.meta["difficulty"]) for q in [doubles(r["swings"])] if sum(q.values()) >= 40]
         out.append(f"commonest double: {k}, {v / sum(n.values()):.2f} of them   top maps {np.percentile(T, 50):.2f}, high end {np.percentile(T, 90):.2f} (whole songs)")
+    h = habits(part)
+    if h:
+        T = np.array([q for r in ST.load(s.meta["difficulty"]) for q in [habits(r["swings"])] if q])
+        for name, v, col in zip(("swings beyond the middle", "after an up-and-out cut: straight home (L 1,0 ↓, R 2,0 ↓)",
+                                 "after an up-and-out cut: across the body (L 2,0 ↘, R 1,0 ↙)"), h, T.T):
+            out.append(f"{name}: {v:.2f}   top maps {np.percentile(col, 10):.2f} / {np.percentile(col, 50):.2f} / {np.percentile(col, 90):.2f}")
     out.append("bars in a row that open with the same double: " + (", ".join(same_openings(s, part, a, z)) or "none"))
     split = []
     for i in range(a, z + 1, 4):

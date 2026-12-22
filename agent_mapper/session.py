@@ -47,6 +47,7 @@ Ops (one per line in a file; `#` comments):
     wall A0 A1 x [w] [full|crouch|y,h]     an obstacle from A0 to A1 (default full height, width 1)
     unwall A                   remove walls starting at A
     arc A H A2 [mid]           an arc between this hand's notes at A and A2 (mid = control 0-1, default 1)
+    unarc A H                  remove the arc that starts at A, keep both notes (retyping a note keeps its arc)
     chain A H x,y A2 [slices]  a chain from this hand's note at A to tail cell x,y at A2 (slices default 4)
     copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
@@ -429,6 +430,12 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             dat["sliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "mu": mu,
                                    "tb": b2, "tx": t["x"], "ty": t["y"], "tc": t["d"], "tmu": mu, "m": 0})
             return f"arc {'LR'[c]} {args[0]} → {args[2]}", [b, b2]
+        if op == "unarc":
+            b, c = s.beat(args[0]), ME.parse_hand(args[1])
+            gone = [a for a in dat["sliders"] if a["c"] == c and ME._near(a["b"], b)]
+            for a in gone:
+                dat["sliders"].remove(a)
+            return f"removed {len(gone)} arc(s) {'LR'[c]} at {args[0]}", [b]
         if op == "chain":
             b, c, (tx, ty), b2 = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2]), s.beat(args[3])
             h = _find(m, b, c)
@@ -647,7 +654,7 @@ def _map_rows(s: Session, m: ME.Map, parity: dict):
                     i = idx(ch["b"])
                     if 0 <= i < n:
                         cells[i] += "⛓"
-            out.append(f"{nm:11s}" + "".join(x[:w - 1].ljust(w) for x in cells).rstrip())
+            out.append(f"{nm:11s}" + "".join(x[:w].ljust(w) for x in cells).rstrip())
         bombs = ["·"] * n
         anyb = False
         for o in m.dat["bombNotes"]:
