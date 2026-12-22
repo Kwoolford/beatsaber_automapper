@@ -192,3 +192,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Doubles that sway as one body:** 6-0 over bars 38-41, 52-54, 68-70 (M44). Three small edits after the vote were not judged again.
 - **Toolkit gaps closed:** `unarc A H` removes an arc and keeps its notes; `view` no longer cuts off the bracket of an arc that starts on a timed reset (a judge took the leftover tail for a stray).
 - **Not checked:** nobody has played or heard any of this.
+- **Blind test 15 (2561d) won 2-0**, the first outright win. Tests 10-15 together: 4 of 12 votes. One song is not a trend; two more are queued.
+- **Whole-song fault list for Expert+: 11 items.** Taken: nine spots where one hand swept into a cell the other needed a 16th later, and the off-beat doubles in 18 and 27 (moved onto the drums). Not taken: changes that undo what paired judges had already preferred (the stomps in 57, the sway in 77).

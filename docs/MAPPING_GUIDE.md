@@ -18,6 +18,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
+   **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair (`CRITIC.md`).
 6. **Light it by hand on the notes**: `@65.3.0 ring,center,left,right fL cut`, then `lights 65-66` and `lights texture`. Read a human show first: `lightview.py 1f333 188-190` (rules L1-L7).
 7. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
 
@@ -27,6 +28,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Trading | hands take turns, out and back | verses, steady grooves | `strokes.py read 28240 85-88` |
 | Together | both arms the same way on 8ths or quarters | choruses, riffs, dance beats | `read 2144 28-33` |
 | Parallel sweep | L 2,0 ↘ with R 3,1 ↘, then both up and leaning back | riff accents, side-to-side groove | `read 2144 30-31` |
+| Sway | both arms as one body: down right, up right, down left, up left (M44) | runs of doubles, a loud riff in 8ths | `read 2144 28-33` |
+| Stomp and throw | both arms down on 1, 2, 3, one lane further each time, thrown up on 4 (M43) | the bar where the band comes back; once per return | `read 246e1 27` |
 | See-saw | one arm up while the other goes down | driving 8ths, second time round | `read 1fe6d 94` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
@@ -37,7 +40,10 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 - Down cuts low, up cuts high. The hand should already be where the next cut starts.
 - Each cut reverses the last one. A roll of 45° or more needs time or a reason.
 - Lead into a sweep from the inside: R 2,2 ↑ then R 3,1 ↘, not from R 3,1 ↗.
-- Cross the centre on down cuts when the other hand is out of the way; about a quarter of human swings do.
+- Cross the centre on down cuts when the other hand is out of the way; about a quarter of human swings do. After L ↖ the long way back is 2,0 ↘, not always 1,0 ↓ (M42).
+- **Don't sweep into a cell the other hand needs a 16th later.** R 1,0 ↙ then L 0,0 ↓ or L 2,0 ↘ a 16th apart tangles. Same beat, neighbouring lanes, one hand sweeping inward: also tight.
+- A run of doubles lifts on the side where it landed. Ups that always return to the same cell look stamped out.
+- Downbeats have three shapes, not one: home, sweep left, sweep right (M38).
 - Small sound, small stroke: R 1,0 ↙ then R 2,0 ↗. Not every up cut goes to the top.
 - Fast is fine when the shape is simple: a clean down-up, low to high.
 
@@ -57,6 +63,11 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Variety by odd cell | up cuts on the floor and down cuts at mid height, to widen the vocabulary; both blind judges called it cramped | down low, up high; vary the lane and the angle, not the length of the swing |
 | Doubles sprinkled evenly | every phrase start and many beats had both hands, so the drop felt like the verse | single voice first, doubles only where something lands (M29) |
 | "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
+| The default return | every up-and-out cut came home to the same down cut; judges said "safe", "generic" | `hands` prints your share beside the top maps' (M42) |
+| Swapping in what humans do most | matched answers replaced by the commonest human follow-up: lost 8-0 | counts show gaps; judge every swap on its own (M39) |
+| Thinning to break a run | deleted notes to stop long even 8ths; the holes were worse | change the movement, keep the notes (M40) |
+| The return played like any other bar | the band slams back and the map does what it did before | one event found nowhere else, and pay it off in the next bar (M43) |
+| Copying a rhythm to a bar whose music lacks it | syncopated doubles from a syncopated riff pasted onto a plain chug | check that the guitar or voice attacks there |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 
 ## Is the toolkit helping?
@@ -66,3 +77,7 @@ Known gaps now:
 - Fast or distorted runs have rough pitches.
 - Nothing plays the map: the feel of a passage in motion is inferred, never observed.
 - The critic reads notes, not sound, and rates some loved human maps low.
+
+## How good is a map made this way?
+The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
+Six such tests so far: 4 of 12 votes for ours (0, 1, 0, 1, 0, 2). Below the best mappers, and nobody has played these passages. No other model has tried this guide yet.
