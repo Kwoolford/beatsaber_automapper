@@ -6,6 +6,8 @@
     session.py <id> shape 1-24           your variety, crossing, sideways cuts, arcs and doubles against the human
                                          range (p10 p50 p90), and the strokes you lean on most
     strokes.py read 2b1bc 71-74 [--diff D]   a human passage as two hand rows, no song analysis needed
+    strokes.py texture 2144 [--diff D]       a whole human map as one line per 4 bars: density, both-hands share, what stands out
+    session.py <id> texture                  the same for your own map: does each section have its own way of moving?
     strokes.py find KIND [--diff D]      human passages to study: solo, stream, sideways, cross, stop, contrary
 
 It widens your options; it never picks for you. "Rare" is not "wrong": a surprise needs a musical reason, not permission.
@@ -212,10 +214,32 @@ def read(sid: str, bars: str, diff: str) -> str:
     return "\n".join(out)
 
 
+def texture(sw: list[dict], bpb: int = 4, step: int = 4) -> str:
+    """One line per `step` bars. Together = share of swings with both hands at once; L/R = who plays more."""
+    bars = defaultdict(list)
+    for s in sw:
+        bars[int((s["b"] + .06) // (bpb * step))].append(s)
+    out = [f"{'bars':>9} {'per bar':>8}  {'':16s} {'together':>8} {'opposite':>8} {'cross':>6} {'side':>5} {'top':>5}  hands   swings in each bar"]
+    for i in range(max(bars) + 1):
+        x = bars.get(i, [])
+        lab = f"{i * step + 1}-{(i + 1) * step}"
+        per = [sum(int((s["b"] + .06) // bpb) == i * step + j for s in x) for j in range(step)]
+        if len(x) < 3:
+            out.append(f"{lab:>9} {len(x) / step:8.1f}  (rest)")
+            continue
+        f = feats(x)
+        r = np.mean([s["c"] for s in x])
+        who = "R leads" if r > .62 else "L leads" if r < .38 else "even"
+        op = f["opposite doubles"]
+        out.append(f"{lab:>9} {len(x) / step:8.1f}  {'#' * min(16, round(len(x) / step)):16s} {f['swings in doubles']:8.0%} "
+                   f"{'-' if op != op else format(op, '.0%'):>8} {f['crossing the centre']:6.0%} {f['sideways cuts']:5.0%} {f['top row']:5.0%}  {who:8s}" + " ".join(f"{q:2d}" for q in per))
+    return "\n".join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cmd", choices=["find", "read", "build"])
-    ap.add_argument("kind", nargs="?", help="find: solo stream sideways cross stop contrary; read: the map id")
+    ap.add_argument("cmd", choices=["find", "read", "texture", "build"])
+    ap.add_argument("kind", nargs="?", help="find: solo stream sideways cross stop contrary; read/texture: the map id")
     ap.add_argument("bars", nargs="?")
     ap.add_argument("--diff", default="ExpertPlus")
     ap.add_argument("--skip", nargs="*", default=[], help="ids to leave out (songs still to be blind-tested)")
@@ -227,6 +251,10 @@ def main() -> int:
         CORPUS.parent.mkdir(parents=True, exist_ok=True)
         CORPUS.write_text(r.stdout)
         print(f"{len(r.stdout.splitlines())} difficulties")
+    elif a.cmd == "texture":
+        r = next(q for q in load(a.diff) if q["id"] == a.kind)
+        print(f"{a.kind} {a.diff} {r['bpm']:g} BPM")
+        print(texture(r["swings"]))
     elif a.cmd == "read":
         print(read(a.kind, a.bars, a.diff))
     else:

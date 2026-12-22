@@ -52,10 +52,20 @@ single rising line (Kyle's example), not every bar.
 **M6. Spotlight a lead line by giving it one hand.** Blind test 2, and Kyle's review. One hand plays the line alone across the whole track while the other rests,
 then the hands swap and the phrase is mirrored. *Human example:* Fallen Kingdom bars 22-29, 36 swings. *Counter-example:* my blind version, 90 swings, every attack
 filled, no idea in it. It is a special effect: 15 of 35 human Expert+ maps have a one-hand run of six or more swings, usually a few times per map.
-**M7. An attack in the score is not a reason for a note.** Blind tests 1, 2 and 3. All three humans played fewer notes than I did (57 v 61, 36 v 90, 55 v 78). Choose the line that matters and leave the
+**M7. An attack in the score is not a reason for a note.** Blind tests 1, 2 and 3: those humans played fewer notes than I did (57 v 61, 36 v 90, 55 v 78). Test 4 went the other way (86 v 73), so this is about choosing, not about using fewer notes. Choose the line that matters and leave the
 rest. This limits M1: every note needs a sound, but not every sound needs a note. `intent`'s "unanswered" list is for finding missed moments, not for filling.
 **M8. Contrast makes sections.** Blind test 2, one example so far. A sparse, wide passage beside a dense one is what makes both feel like something.
-**M9. Trading single notes is the base texture; doubles are punctuation.** Blind test 3. Hands alternate on the 8ths and a double marks the biggest hit of the phrase.
+**M9. In a trading section, doubles are punctuation.** Blind test 3; blind test 4 shows the other kind of section, where both arms move together throughout. Hands alternate on the 8ths and a double marks the biggest hit of the phrase.
 The share varies a lot between mappers (16-57 % of Expert+ swings are in doubles), so this is a style to choose on purpose.
-**M10. Space can build tension.** Blind test 3, one example so far. Legends Never Die gets emptier in the bar before the band stops, not busier.
+**M10. Space can build tension.** Blind tests 3 and 4. Shut Up and Dance 28-34 goes from 8ths to quarters to an empty beat and a half before the stop. Legends Never Die gets emptier in the bar before the band stops, not busier.
+**M11. Give each section one way of moving, chosen before any note.** Blind test 4 + measured. Within one human Expert+ map the share of swings with both hands together ranges widely
+between 4-bar phrases (p10 to p90 spans 0.49 of all swings, median map), and neighbouring phrases are only a little more alike than distant ones. So sections do not share one house style.
+Ask "is this trading, both arms together, one hand singing, or a stream?" first. *Human example:* Shut Up and Dance: verse 77-84 has no doubles, chorus 89-104 is 75-100 % doubles.
+*Counter-example:* my blind chorus, where every note had a reason and the section had no idea.
+**M12. Do not repeat a bar straight away; you may bring it back later.** Measured. A bar with (nearly) the same notes as one in the previous 7 bars: 1 % of human Expert+ bars (0-7 %). As one 8 or more
+bars earlier: 10 % (0-31 %), and a further 6 % are its mirror image. Ten of 35 maps never bring anything back exactly. When a chorus returns, reuse, mirror or vary it on purpose.
+**M13. A plain figure becomes new by sliding one hand a 16th.** Blind test 4, one example so far. Shut Up and Dance 30-31: both hands play the same down-up, the right a 16th later.
+**M14. Streams walk.** Measured + read. In alternating 16th runs of 12 or more (85 runs in 17 maps) each hand uses about 3 lanes, down cuts stay in the bottom row (88 %), up cuts go high (91 % middle or top),
+and a hand repeats its cut from two swings ago only 31 % of the time. *Human example:* `strokes.py read 27a13 79-80`.
+**M15. One bright sideways figure can be a hook.** Read in 2b1bc 71-74, 3bcb2 52-54, 47764 121-122: flat cuts out and back, passed between the hands and returned to. Most maps have almost none (median 1 % of swings), so it stands out.
 

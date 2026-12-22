@@ -884,6 +884,10 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("hand", choices=["L", "R", "l", "r"])
         a = ap.parse_args(rest)
         print(SK.nxt(s, a.addr, a.hand))
+    elif cmd == "texture":
+        import armpath as AP
+        import strokes as SK
+        print(SK.texture(AP.swings(s.zip)))
     elif cmd == "shape":
         import strokes as SK
         ap.add_argument("bars")
