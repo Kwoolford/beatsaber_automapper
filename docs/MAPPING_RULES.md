@@ -59,6 +59,8 @@ A philosophy, not a hard rule (from the player, 2026-12-22): there must be a rea
 - *Exceptions:* runs too fast for one hand, and hands that play different sounds (right on the drum, left on the off-beat keys). Two blind judges, slots swapped, preferred the one-hand phrases in both Hard passages and the shared 8ths in Normal.
 - *By difficulty:* in human Normal and Easy maps one hand almost never swings twice within 0.3 s. There, a hand can keep a phrase of quarter notes, but 8ths are shared. In Hard, one-hand 8th runs exist and are short.
 - Top maps do bounce at times, more in the lower difficulties: middle map 6 % of notes in Expert+, 27 % in Expert, 33 % in Hard.
+**M30. Off the beat only with a sound under it.** Three readers, two judge rounds on my own map. A note a 16th beside a strong snare feels late unless a guitar or voice attack is there. If there is one, keep it: it is the riff. If only a soft key or bass note is there, slide it to the snare. A rhythm that fits one bar must be checked again in every bar it is copied to.
+**M31. No inward claps.** Both hands cutting towards each other in neighbouring cells: 1 of 35 top Expert+ maps does it. Sweep outwards, or both the same way.
 **M3. A solo is a showcase, never a rest.** When the drums stop, the bar's loudness falls. Read the `★ SOLO` mark, not the loudness.
 **M4. A big hit can be one big gesture, with air after it.** Blind tests 1 and 5. 28240's chorus (score bar 45), the loudest entry in the song, opens on a single double held by arcs in both hands, then a gap;
 I wrote six doubles there. Two band stabs in The Phoenix bar 35 are a single hand sweeping flat across the

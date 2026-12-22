@@ -68,6 +68,16 @@ def clashes(sw: list[dict], spb: float) -> list[tuple[float, str]]:
     return out
 
 
+def _attack(s, k: int, spb: float) -> str:
+    """'e.gtr plays there: ' when the guitar or voice attacks on sixteenth k and not on the beat beside it (then the note may be right, M30)."""
+    t = lambda q: (q / 4 + s.off) * spb
+    beat = round(k / 4) * 4
+    for snd in ("e.gtr", "vocals"):
+        if IN.attacks(s.score, snd, t(k) - .05, t(k) + .05) and not IN.attacks(s.score, snd, t(beat) - .05, t(beat) + .05):
+            return f"{snd} plays there: "
+    return ""
+
+
 def off_the_hit(s, ev: list[tuple[float, set, str]], spb: float) -> list[str]:
     """Strong drum hits (kick with snare, or a crash) with no note, while a note sits a 16th before or after with no drum under it."""
     d: dict[int, set] = {}
@@ -78,7 +88,7 @@ def off_the_hit(s, ev: list[tuple[float, set, str]], spb: float) -> list[str]:
     for q, w in sorted(d.items()):
         if q % 4 == 0 and ({"kick", "snare"} <= w or "crash" in w) and q not in at:
             near = [k for k in (q - 1, q + 1) if k in at and not d.get(k)]
-            out += [f"{s.addr(q / 4 + s.off)} ({"double" if at[k] == 2 else "note"} at {s.addr(k / 4 + s.off)})" for k in near]
+            out += [f"{s.addr(q / 4 + s.off)} ({_attack(s, k, spb)}{"double" if at[k] == 2 else "note"} at {s.addr(k / 4 + s.off)})" for k in near]
     return out
 
 

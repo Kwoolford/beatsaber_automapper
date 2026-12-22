@@ -377,6 +377,11 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             b, c, b2 = s.beat(args[0]), ME.parse_hand(args[1]), s.beat(args[2])
             n = _find(m, b, c)
             n["b"] = b2
+            for arc in dat["sliders"]:               # an arc goes with its note
+                if arc["c"] == c:
+                    for k in ("b", "tb"):
+                        if ME._near(arc[k], b):
+                            arc[k] = b2
             for t in args[3:]:
                 if "," in t:
                     n["x"], n["y"] = ME.parse_cell(t)

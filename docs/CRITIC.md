@@ -84,6 +84,13 @@ Two readers independently gave the same tell: the rhythm returns but the cells a
 - both sabers in one cell a 16th apart.
 Turned down: replacing parallel sweeps every top map uses, and filling a rest held on purpose. `session.py ID hands` now lists the claps, shared cells and off-snare doubles, so look there first.
 
+**A fault list needs a second opinion too.** I applied two rounds of lists (33, then 19 faults) and ran before-against-after pairs with two judges, slots swapped:
+- 51-55 (doubles on the snare, no claps, no dead beat): after clearly better, 2-0.
+- 9-14: *before* better, 2-0. The reviewer had called the 16th offsets in 10-11 "flams"; they were the guitar run. Restored.
+- 25-32: split 1-1. Both said the syncopated doubles belong where the guitar has that rhythm (25) and not where it doesn't (29).
+
+A reviewer who reads the drums first will square everything. Before moving a note onto the beat, check whether the guitar or voice attacks where the note already is.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
