@@ -174,7 +174,7 @@ def song_names(stem: str) -> tuple[str, str]:
 def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = False) -> Session:
     from beatsaber_automapper.generation.export import build_info_dat
     audio = SS.resolve_audio(song)
-    sc = SS.build(audio)
+    sc = SS.load(str(audio))
     sid = name or f"{audio.stem.replace(' ', '_')}-{diff}"
     d = SESSIONS / sid
     if d.exists() and not force:
@@ -510,7 +510,7 @@ def _map_rows(s: Session, m: ME.Map, parity: dict):
     viol = parity
 
     def rows(bar, t0, cell, n, w):
-        b0 = t0 / spb
+        b0 = s.off + (bar - 1) * 4        # the session's own grid: sessions made before 2026-12-22 sit ~20 ms early
         cb = cell / spb
         def idx(b):
             return int(math.floor((b - b0) / cb + 0.5))

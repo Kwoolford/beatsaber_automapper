@@ -90,3 +90,15 @@ The **Reviewed** lines above for Expert+, Hard, Normal and Easy overstate the sc
 - **The intro build (bars 3-7, guitar -30 → -7 dB) is mapped as flat 8th notes, the hands strictly alternating.** No hand leads the guitar's figure, and nothing climbs.
 
 **The common cause:** notes were placed to satisfy density, flow and shape numbers, not for the instruments and how they interact. Next round, before any remap: every note states the sound it plays, a view lists the prominent sounds that have no note, the lead line is drawn against the lead hand, a smoothness measure flags wrist twists, and the review reads every bar against the instruments.
+
+## 2026-12-22 · Overhaul, step 0: simulators and the ears
+
+**Swing simulator.** The BeatLeader analyzer (MIT) builds and runs; `agent_mapper/swingdump` exports every swing (entry, exit, direction, wrist rotation, strain). Run on all 40 top maps (131 difficulties) and on our SO TIRED set. Ours is far outside the human range on geometry, on every difficulty. Main cause: the vertical layout was upside down (up cuts in the bottom row). Rules S1-S4 in `docs/MAPPING_RULES.md`. Robo-Saber's code was read but not run: it needs its weights and player replays downloaded.
+
+**The transcriber lost the bar 8 shred.** The score's guitar row went empty after beat 2 because basic-pitch drops fast runs; the guitar stem is loud for the whole bar. `leadline.py` now reads attacks straight from each stem and fills the holes (cells marked `'`). Bar 8 went from 4 to 25 attacks. The pitches of filled notes are rough: trust the rhythm, not the note name.
+
+**Loudness hid the solo.** Each bar now names who leads by A-weighted level, with `★ SOLO` when one stem is 9 dB over the rest. Bars 6-8 of SO TIRED read as guitar solo.
+
+**Every note was about 20 ms early.** The tempo fit's phase sat 16-19 ms ahead of the drum attacks (two songs measured), and 22-30 ms ahead of the human notes in 1f8d6, 1f913, 1f767 and 1f333. `songscore.load` now corrects it (+19 to +31 ms). The five installed SO TIRED maps still have the early timing. The correction uses drum attacks, so a song without clear drums gets none.
+
+**Checked.** Test suite passes. The new timing has not been judged by ear or in the headset.

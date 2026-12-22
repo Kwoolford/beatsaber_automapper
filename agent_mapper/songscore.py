@@ -285,7 +285,37 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
 
 
 def load(spec: str, force: bool = False) -> dict:
-    return build(resolve_audio(spec), force=force)
+    """The song score, with each pitched stem's dropped attacks filled in (`lead`: leadline.py)."""
+    import leadline
+    audio = resolve_audio(spec)
+    sc = build(audio, force=force)
+    d = leadline.fill(sc, audio, CACHE, force=force)
+    for k, v in d["fill"].items():
+        sc["stems"][k]["lead"] = v
+    sc["heard"] = d["heard"]
+    sc["grid"]["phase"] = round(sc["grid"]["phase"] + d["phase_fix"], 4)      # the fit runs 16-30 ms early
+    return sc
+
+
+def spotlight(sc: dict, bar: int) -> str:
+    """Who the ear follows in this bar (A-weighted levels): the leading melody stems, and SOLO when one stem is
+    9 dB or more over all others. Loudness alone hides a solo: when the drums stop, the bar's level falls and a
+    shred reads as a rest."""
+    lv = sorted(((v[bar - 1], k) for k, v in sc["heard"].items()), reverse=True)
+    if lv[0][0] < -45:
+        return "near silence"
+    t0 = bar_start(sc, bar)
+    t1 = t0 + sc["grid"]["bar_s"]
+
+    def attacks(k):
+        st = sc["stems"][k]
+        x = sorted(q[0] for q in _in_bar(st.get("notes") or st.get("hits") or [], t0, t1) + _in_bar(st.get("lead", []), t0, t1))
+        return sum(1 for i, q in enumerate(x) if i == 0 or q - x[i - 1] > 0.03)
+    if lv[0][0] - lv[1][0] >= 9:
+        return f"★ {SHORT[lv[0][1]]} SOLO ({attacks(lv[0][1])} attacks)"
+    mel = [(v, k) for v, k in lv if k not in ("drums", "bass", "sfx")]
+    lead = [f"{SHORT[k]} {v:.0f} ({attacks(k)})" for v, k in mel if v > mel[0][0] - 6][:3]
+    return f"lead: {', '.join(lead)} | drums {sc['heard']['drums'][bar - 1]:.0f}"
 
 
 # ───────────────────────────────────────────────────────────── reading
@@ -393,7 +423,7 @@ def _cells_words(notes: list, t0: float, cell: float, n: int, w: int) -> str:
 
 
 def _in_bar(items: list, t0: float, t1: float) -> list:
-    return [x for x in items if t0 - 0.02 <= x[0] < t1 - 0.02]
+    return [x for x in items if t0 - 0.045 <= x[0] < t1 - 0.045]      # detectors run ~20 ms early
 
 
 def _bleed_of(sc: dict, k: str, ns: list, lv: dict, t0: float, t1: float) -> str | None:
@@ -438,7 +468,7 @@ def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_
             sec = f"section {s['label']} bar {k}/{s['bars']}"
             sec += f", repeats the {s['label']} from bar {s['repeat_of_bar']}" if s["repeat_of_bar"] else ", first time"
         lv = {k: sc["levels"][k][bar - 1] for k in ORDER}
-        lines.append(f"── bar {bar} · {_mmss(t0)} · {sec} · energy {sc['energy'][bar - 1]}/9 "
+        lines.append(f"── bar {bar} · {_mmss(t0)} · {sec} · loudness {sc['energy'][bar - 1]}/9 · {spotlight(sc, bar)} "
                      + "─" * 4)
         lines.append(f"{'':11s}{head}")
         faint = []
@@ -457,6 +487,12 @@ def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_
                 extra = ""
             else:
                 cells, n_on = _cells_pitched(st["notes"], t0, cell, n, w)
+                fills: dict[int, list] = {}
+                for x in _in_bar(st.get("lead", []), t0, t1):
+                    fills.setdefault(min(max(int(math.floor((x[0] - t0) / cell + 0.5)), 0), n - 1), []).append(x)
+                for i, xs in fills.items():
+                    if cells[i].strip() in ("·", "─"):
+                        cells[i] = ("'" + name(max(xs, key=lambda x: x[2])[1]) + (f"x{len(xs)}" if len(xs) > 1 else ""))[:w - 1].ljust(w)
                 ns = _in_bar(st["notes"], t0, t1)
                 extra = ""
                 if ns:
@@ -482,7 +518,7 @@ def bars_text(sc: dict, b0: int, b1: int, sub: int = 4, faint_db: float = FAINT_
         return "\n".join(lines)
     lines.append("")
     lines.append("# cells: drums K kick S snare H hat C crash (lower case = soft) · pitched: note at onset, "
-                 "─ held, ~X held over from the bar before, +n = n more notes start with it · sfx X/x · the number after the name = level vs the mix (dB)")
+                 "'X an attack the transcriber missed (pitch rough; x2 = two in the cell) · ─ held, ~X held over from the bar before, +n = n more notes start with it · sfx X/x · the number after the name = level vs the mix (dB)")
     return "\n".join(lines)
 
 
@@ -614,7 +650,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true", help="rebuild the cached score")
     a = ap.parse_args(argv)
     audio = resolve_audio(a.song)
-    sc = build(audio, force=a.force)
+    sc = load(str(audio), force=a.force)
     if a.listen:
         if not a.bars:
             ap.error("--listen needs --bars")

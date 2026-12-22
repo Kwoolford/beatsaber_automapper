@@ -94,7 +94,7 @@ def read_song(sid: str) -> None:
 
     def run():
         try:
-            SS.build(audio_of(sid))
+            SS.load(str(audio_of(sid)))
             _building.pop(sid, None)
         except Exception as e:  # noqa: BLE001
             _building[sid] = f"error: {type(e).__name__}: {e}"
