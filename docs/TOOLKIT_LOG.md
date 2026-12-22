@@ -204,3 +204,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Still disliked and not solved:** bar 57's three stomps are called stiff by most judges who see them in passing, though they beat the busier bar 2-0.
 - **Blind test 18 (3ba3a) split 1-1.** Tests 10-18: 9 of 18 votes.
 - **Section ranking on Expert:** both readers put 9-16 and 57-64 in the bottom three. Bars 10-11, 13-14 and 58, 62, 64 retyped by hand: 2-0 in both passages. Then 42-48 (one arm stomps with the drums, the other plays the guitar, swapped at 46): 2-0. Lights for all of these bars written by hand.
+- **Blind test 19 (32266) won 2-0.** Tests 10-19: 11 of 20 votes.
+- **Expert+ after a second section ranking.** 42-46 now have the left arm stomping and the right playing the guitar (won 2-0). A fill at 31.4 is played into a slam on 32 (won 2-0). Backbeat doubles and a sideways sway in 60-64 lost 0-2 and were taken out (M48).
+- **Accidental copies found** in Expert+ (30 = 28, my own rewrite), Expert (30, 32) and Hard (27, 29); all rewritten (M49).

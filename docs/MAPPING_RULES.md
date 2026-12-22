@@ -162,6 +162,12 @@ Normal were this one pair; changing the neighbour to ↑ removed every one.
 Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.
 *Counter-example:* deleting notes from the harder map leaves hands with broken paths.
 
+**M48. Both arms swaying sideways needs quarter notes.** →→ ←← →→ on quarters is the most remembered movement in my SO TIRED Expert+ (bars 77-78, named by several readers). The same sway on 8ths, set between straight down cuts, lost 0-2:
+the left wrist gets no time to turn into →, and nothing in the music turned sideways there. Give it room, and a reason (a word, a held chord).
+
+**M49. Check for bars you have already written.** Two bars that sit four apart look different in a packet that holds only one of them. I replaced a copy of bar 26 with what turned out to be an exact copy of bar 28, and two judges praised it.
+Expert had two such pairs and Hard one bar three times. After any rewrite, compare the bar with its whole section, not just its neighbours. A deliberate return (M46) is fine; an accidental one is filler.
+
 ## Lights
 
 From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.
