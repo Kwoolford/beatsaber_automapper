@@ -2,7 +2,7 @@
 
     session.py ID hands [BARS]
 
-One line per hand and phrase: `R 7.1.0-7.4.2 (8) e.gtr x8`. A phrase ends where the hand rests for a second or more.
+With BARS, one line per bar: what each hand plays, and how often they cut together.
 "passed back and forth": single notes of ONE sound going L-R-L-R (4 or more) although one hand could play them, with no beat where both meet.
 That needs a reason (M2): another instrument, a new phrase, a shared hit, a run too fast for one hand, or a level where one hand can't play 8ths (Normal, Easy).
 The split per 4 bars is only there to show that uneven is normal. Never even it out.
@@ -65,17 +65,13 @@ def report(s, bars: str | None = None) -> str:
     snd = lambda x: named.get((round(x["b"] * 16), x["c"]), "?")
     out = []
     if bars:
-        ph = []
-        for c in (0, 1):
-            run = []
-            for x in [x for x in part if x["c"] == c] + [None]:
-                if run and (x is None or (x["b"] - run[-1]["b"]) * spb >= SLOWEST):
-                    n = collections.Counter(map(snd, run)).most_common(3)
-                    ph.append((run[0]["b"], f"{'LR'[c]} {s.addr(run[0]['b'])}-{s.addr(run[-1]['b'])} ({len(run)})  " + ", ".join(f"{k} x{v}" for k, v in n)))
-                    run = []
-                if x:
-                    run.append(x)
-        out += [t for _, t in sorted(ph)]
+        a, z = s.bar_range(bars)
+        for i in range(a, z + 1):
+            lo, hi = s.bar_beats(i, i)
+            x = [x for x in part if lo - .02 <= x["b"] < hi - .02]
+            both = len(moments(x)) and sum(len(m[1]) == 2 for m in moments(x))
+            who = ["LR"[c] + " " + (" ".join(f"{k} x{v}" for k, v in collections.Counter(snd(q) for q in x if q["c"] == c).most_common(3)) or "rests") for c in (0, 1)]
+            out.append(f"{i:>3}  {who[0]:34s} {who[1]:34s} meet x{both}")
     ev = moments(part, snd)
     b = bounces(ev, spb)
     out.append("one sound passed back and forth: " + ("; ".join(f"{s.addr(ev[r[0]][0])}-{s.addr(ev[r[-1]][0])} {ev[r[0]][2]} x{len(r)}" for r in b) or "none"))
