@@ -45,7 +45,8 @@ From Kyle's review of the first set; the blind tests will confirm, sharpen or co
 **M1. Every note names the sound it plays.** No sound, no note.
 **M2. The lead hand plays the lead instrument, and climbs when the line climbs or builds.** The other hand plays what supports it.
 **M3. A solo is a showcase, never a rest.** When the drums stop, the bar's loudness falls. Read the `★ SOLO` mark, not the loudness.
-**M4. A big hit can be one big gesture.** Blind test 1, one example so far. Two band stabs in The Phoenix bar 35 are a single hand sweeping flat across the
+**M4. A big hit can be one big gesture, with air after it.** Blind tests 1 and 5. 28240's chorus (score bar 45), the loudest entry in the song, opens on a single double held by arcs in both hands, then a gap;
+I wrote six doubles there. Two band stabs in The Phoenix bar 35 are a single hand sweeping flat across the
 whole track and back, not two doubles.
 **M5. Hand roles are not fixed.** Blind test 1, one example so far. The hands swap and share the lead within a phrase. This qualifies M2: a lead hand suits a
 single rising line (Kyle's example), not every bar.
@@ -68,4 +69,5 @@ bars earlier: 10 % (0-31 %), and a further 6 % are its mirror image. Ten of 35 m
 **M14. Streams walk.** Measured + read. In alternating 16th runs of 12 or more (85 runs in 17 maps) each hand uses about 3 lanes, down cuts stay in the bottom row (88 %), up cuts go high (91 % middle or top),
 and a hand repeats its cut from two swings ago only 31 % of the time. *Human example:* `strokes.py read 27a13 79-80`.
 **M15. One bright sideways figure can be a hook.** Read in 2b1bc 71-74, 3bcb2 52-54, 47764 121-122: flat cuts out and back, passed between the hands and returned to. Most maps have almost none (median 1 % of swings), so it stands out.
+**M16. A fill can belong to one hand.** Blind test 5, one example so far. In 28240 score bar 44 the left hand keeps the beat while the right plays the last quick notes alone.
 

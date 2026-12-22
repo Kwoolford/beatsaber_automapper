@@ -33,8 +33,11 @@ class Study(SE.Session):
         z = zipfile.ZipFile(src)
         info = json.loads(z.read(next(n for n in z.namelist() if n.lower() == "info.dat")).decode("utf-8-sig"))
         bpm = info["_beatsPerMinute"]
-        self.meta = {"bpm": bpm, "song": sid}
-        self.spb = 60 / bpm
+        g = self._sc["grid"]
+        # everything below is in SCORE beats: the mapper's BPM may be double or half the score's (28240: 184 v 92)
+        self.k = g["bpm"] / bpm
+        self.meta = {"bpm": g["bpm"], "map_bpm": bpm, "song": sid}
+        self.spb = 60 / g["bpm"]
         self.off = self._sc["grid"]["phase"] / self.spb
         sets = {s["_beatmapCharacteristicName"]: s for s in info["_difficultyBeatmapSets"]}
         f = next(b["_beatmapFilename"] for b in sets["Standard"]["_difficultyBeatmaps"] if b["_difficulty"] == diff)
@@ -49,13 +52,21 @@ class Study(SE.Session):
             notes = [{"b": n["_time"], "x": n["_lineIndex"], "y": n["_lineLayer"], "c": n["_type"], "d": n["_cutDirection"]}
                      for n in d["_notes"] if n["_type"] in (0, 1)]
             arcs, chains = [], []
+        for q in [*notes, *arcs, *chains]:
+            q["b"] = q.get("b", 0) * self.k
+            if "tb" in q:
+                q["tb"] *= self.k
         self._m = type("M", (), {})()
-        self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), bpm
+        self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), g["bpm"]
         self._m.dat = {"sliders": [{"c": 0, "b": 0, "tb": 0, **a} for a in arcs],
                        "burstSliders": [{"c": 0, "b": 0, **a} for a in chains], "bombNotes": [], "obstacles": []}
 
     def map(self):
         return self._m
+
+    def swings(self) -> list[dict]:
+        import armpath as AP
+        return [{**x, "b": x["b"] * self.k} for x in AP.swings(self.src, self.diff)]
 
 
 def main() -> int:
@@ -70,7 +81,7 @@ def main() -> int:
     if a.arms:
         import armpath as AP
         b0, b1 = s.bar_range(a.bars)
-        sw = AP.swings(s.src, a.diff)
+        sw = s.swings()
         p = AP.draw(sw, s.off, b0, b1, OUT / f"{s.id}_{b0}-{b1}.png", f"{s.id} bars {b0}-{b1}: arm path")
         print(AP.text(sw, s.off, s.addr, b0, b1) + f"\npicture: {p}")
     else:
