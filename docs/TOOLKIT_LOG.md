@@ -175,3 +175,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Normal and Easy had runs of split doubles** (0.45 and 0.27 of their doubles, top maps 0.11 and 0.04). Retyped by hand to 0.15 and 0 (M33).
 - **Not checked:** nobody has played or heard any of this.
 - **Second whole-song fault lists for Expert (12) and Hard (11), then pairs.** Filled beats in Expert 26-32, Hard 35 and 67-70: 2-0 for the new version. The sideways sway in 77-78 was removed on the readers' word and lost 2-0, so it came back.
+- **Gap closed: quick resets.** I added a left cut at Expert+ 38.4 on a reader's word that the swing before it was a backhand. It wasn't, `stats` still said "0 breaks", and both judges found it. `stats` now lists any same-direction repeat under 0.3 s (S16). None of the five maps has one now.

@@ -142,6 +142,7 @@ Normal were this one pair; changing the neighbour to ↑ removed every one.
 **S14. Crossed doubles are an Expert+ word.** Both hands cutting at once with the left hand right of the right hand: median 2 % of doubles in Expert+ (up to 25 %), 0 % in Expert and Hard (up to 12 % and 7 %), none in any Easy map.
 
 **S15. On Easy, no hand cuts twice within half a second or so.** Easy's fastest same-hand gaps sit near 0.54 s (5th percentile, median map). The trap is the bar line: a pickup on 4.2 followed by the same hand on 1.0.
+**S16. Never the same way twice in a hurry.** One hand cutting down, then down again within 0.3 s: none in at least 9 of 10 top maps, at every difficulty. The simulator calls it a timed reset, not a break, so it used to pass silently; two judges heard it as a hiccup at once. `stats` prints any case. After adding a note to a phrase, check the cut before it and the cut after it.
 *Found by* `travel`: five of these in my first Easy, invisible in a bar-by-bar read.
 
 **M22. A lower difficulty is the same song, thinned and redrawn.** Measured, 90 human pairs of neighbouring difficulties. About 97 % of the moments cut in the lower map are also cut in the one above, at 0.80 (Expert from
