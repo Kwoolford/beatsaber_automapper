@@ -69,7 +69,7 @@ def clashes(sw: list[dict], spb: float) -> list[tuple[float, str]]:
 
 
 def off_the_hit(s, ev: list[tuple[float, set, str]], spb: float) -> list[str]:
-    """Strong drum hits (kick with snare, or a crash) with no note, while a double sits a 16th before or after."""
+    """Strong drum hits (kick with snare, or a crash) with no note, while a note sits a 16th before or after with no drum under it."""
     d: dict[int, set] = {}
     for t, what, *_ in s.score["stems"]["drums"]["hits"]:
         d.setdefault(round((t / spb - s.off) * 4), set()).add(what)
@@ -77,8 +77,8 @@ def off_the_hit(s, ev: list[tuple[float, set, str]], spb: float) -> list[str]:
     out = []
     for q, w in sorted(d.items()):
         if q % 4 == 0 and ({"kick", "snare"} <= w or "crash" in w) and q not in at:
-            near = [k for k in (q - 1, q + 1) if at.get(k) == 2 and not d.get(k)]
-            out += [f"{s.addr(q / 4 + s.off)} (double at {s.addr(k / 4 + s.off)})" for k in near]
+            near = [k for k in (q - 1, q + 1) if k in at and not d.get(k)]
+            out += [f"{s.addr(q / 4 + s.off)} ({"double" if at[k] == 2 else "note"} at {s.addr(k / 4 + s.off)})" for k in near]
     return out
 
 
@@ -112,7 +112,7 @@ def report(s, bars: str | None = None) -> str:
     out.append("one sound passed back and forth: " + ("; ".join(f"{s.addr(ev[r[0]][0])}-{s.addr(ev[r[-1]][0])} {ev[r[0]][2]} x{len(r)}" for r in b) or "none"))
     c = clashes(part, spb)
     out.append("sabers in each other's way: " + (", ".join(f"{s.addr(b)} {w}" for b, w in c) or "none"))
-    out.append("double a 16th off a strong drum hit that has no note: " + (", ".join(off_the_hit(s, ev, spb)) or "none"))
+    out.append("a 16th beside a strong drum hit that has no note: " + (", ".join(off_the_hit(s, ev, spb)) or "none"))
     H = np.percentile([share(r["swings"], 60 / r["bpm"]) for r in ST.load(s.meta["difficulty"]) if len(r["swings"]) > 80], [10, 50, 90])
     out.append(f"notes in L-R-L-R runs, any sound: {share(part, spb):.2f}   top maps {H[0]:.2f} / {H[1]:.2f} / {H[2]:.2f} (whole songs)")
     a, z = (s.bar_range(bars) if bars else (1, int(s.addr(max(x["b"] for x in sw)).split(".")[0])))
