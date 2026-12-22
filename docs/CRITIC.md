@@ -28,7 +28,8 @@ Ours (old set): 5.3 (Expert 25-32), 4.6 (Expert+ 65-72), **2.5 (Expert+ intro; K
 **Round 3 (new SO TIRED bars 1-16, first try).** human 1f913 ExpertPlus 41-48 **7.9**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 1-8 **7.7**; human 1f333 ExpertPlus 9-16 **7.3**; human 2144 ExpertPlus 8-15 **6.4**; ours SO_TIRED_ROCK_-_NUEKI-ExpertPlus ExpertPlus 9-16 **5.5**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 9-16 **4.9**; human 28240 ExpertPlus 17-24 **3.0**.
 **Round 4 (bars 8-16 remapped around the guitar riff).** ours SO_TIRED-v2-ExpertPlus ExpertPlus 1-8 **8.2**; human 28240 ExpertPlus 49-56 **6.8**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 9-16 **6.3**; human 1f913 ExpertPlus 57-64 **5.8**; human 1f333 ExpertPlus 49-56 **5.3**; human 32693 ExpertPlus 100-107 **4.7**; human 2144 ExpertPlus 60-67 **3.0**.
 
+**Round 5 (new SO TIRED bars 17-24).** Ours new **7.7**; human 1f913 25-32 **7.5**; human 28240 65-72 **6.6**; human 1f333 65-72 **6.4**; human 66e6 58-65 **6.2**; ours old **2.7**.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
-

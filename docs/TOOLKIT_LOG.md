@@ -111,3 +111,10 @@ The **Reviewed** lines above for Expert+, Hard, Normal and Easy overstate the sc
 - **SO TIRED Expert+ remap:** bars 1-16 done by hand in session `SO_TIRED-v2-ExpertPlus`. Bars 1-8 went from 2.5 to 8.2 with the critic; bars 9-16 are at 6.3. Bars 17-91, all lights and the other four difficulties are not started. Nothing is installed.
 - **Note:** keys attacks in bars 9-16 show about a 16th after the beat. This looks like the kick ducking the keys; not verified by ear. The figure is mapped on the beat.
 
+## 2026-12-22 · SO TIRED Expert+ remap reaches bar 24
+
+Bars 17-24 by hand: one hand sings the verse, the hands swap at 19, the guitar answers at 21, the guitar run in 24 is played. Critic 7.7 (old version 2.7).
+**Known weakness, measured on bars 1-24 (human Expert+ p10/p50/p90):** crossed lanes 0.09 (0.12/0.25/0.32); arcs none (every v3-format human map uses them); no sideways cuts. Every critic round says the same diagonals come back too often.
+In range: repeated stroke 0.26 (0.12/0.22/0.30), opposite doubles 0.41, doubles 0.26.
+**Next:** go back over 1-24 where the music gives a reason: arcs on held notes, a wide gesture for bar 9's landing, a crossing sweep in the verse, the bar 24 run shaped to the guitar line. Then bar 25 on.
+

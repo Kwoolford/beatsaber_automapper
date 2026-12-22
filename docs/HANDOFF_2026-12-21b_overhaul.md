@@ -2,7 +2,7 @@
 
 > **RESUME HERE (2026-12-22).** Step 0 is done (Robo-Saber not run). Step 1: three of the blind tests are done, continue with 2144 and 28240 (audio already analysed; some of
 > their bars were seen only by the critic, not by the mapper). Step 2's views exist. Step 3's critic exists, with limits (`docs/CRITIC.md`). Step 4: session `SO_TIRED-v2-ExpertPlus`
-> has bars 1-16; next is bar 17 (the voice enters). The critic's advice still open: bars 5-7 should follow the guitar's own rhythm; bar 9's landing needs a bigger gesture.
+> has bars 1-24; next is a pass for width and arcs on 1-24 (see the last log entry), then bar 25. The critic's advice still open: bars 5-7 should follow the guitar's own rhythm; bar 9's landing needs a bigger gesture.
 > Details: `docs/TOOLKIT_LOG.md`, last two entries. Correction to the text below: bs-parity's arm-rotation support is only planned.
 
 **Where things stand (all times EST, 2026-12-21 evening).** SO TIRED ROCK has five hand-typed difficulties, installed as one BSManager folder via `session.py mapset`. Kyle reviewed the Expert+ intro and **rated it 1.5/10**. He will not look at another map until the toolkit is overhauled **and** the agent can honestly claim **9.5/10 confidence** in a map's quality. The existing SO TIRED maps are the **before** set: keep them, do not polish them.
