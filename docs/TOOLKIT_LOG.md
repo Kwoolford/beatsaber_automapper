@@ -158,3 +158,9 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **New view:** `session.py ID figures`: share of figures that return, which bars replay which, and the longest rests.
 - **Wrong turn:** I first wrote that all my maps lacked long rests. That came from a cut-off sitting on this song's two-beat rest. Corrected in M27.
 - **Not checked:** nobody has played or heard any of this.
+
+## 2026-12-22 afternoon: two more blind tests, and a rewrite taken back
+- **Blind tests 8 (29bdb) and 9 (27a13):** the relay (M28) and the single voice (M29). Both read from the notes, both measured across the top maps.
+- **I then rewrote four passages in three difficulties to match, and reverted all of it** except two small gains in Expert+ (off-beat left hand in 3-4, the hole at 60.2). Same mistake as the diagonals in v1: a true number about human maps became a target.
+- **Bug found:** the critic's packet order was not random. Fixed in `critic.py`.
+- **New habit:** before trusting a judge on a new question, give it a pair where the answer is known.

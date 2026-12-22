@@ -70,6 +70,13 @@ Two readers independently gave the same tell: the rhythm returns but the cells a
 **Second run, after the figure pass (three new readers, new human passages).** Ours got 50 % (first of six), 14 % (fourth) and 78 % (first). Over both runs the reader's top pick was ours in 3 of 6 packets; guessing gives 1 of 6. The human 32693 100-107 got 88 %, and 28240 33-40 got 77 %.
 **The readers contradict each other:** in run one the tell was reshuffled cells, in run two exact copies and an exact mirror. So a reader's tell is a hypothesis; measure it on the top maps before editing. Two were measured: figures (M26) held up, "never rests" mostly did not (M27).
 
+**Pairs: which of two versions of the same bars?** A better question than a score, because both sides are the same song. How it went:
+1. Old against new Expert+, two judges. The new one was slot B in all five folders: `critic.py` seeded its shuffle from the packet's size, so equal-shaped packets always got one order. (Fixed. It also means ours mostly sat in the middle slots in rounds 11-14.) Repeated with the slots swapped and two more judges.
+2. Over four judges, enjoyment: bars 17-24 old 4-0, 42-49 (relay) old 4-0, 57-64 old 4-0, 1-9 old 3-1, 25-32 (figures) 2-2, with music 4-0 for new.
+3. **Control on the judges**, with passages by loved human mappers. Same rhythm but every cut made a plain down or up (66e6, 32693): both judges chose the human both times, "clear". A tapping second hand added to a human one-hand line (29bdb, 1f8d6): on 1f8d6 they split, on 29bdb both said they would take my filled version but for one collision.
+
+**So: trust pairs for shapes, not for how much the second hand plays.** They favour the fuller bar. Always swap the slots, and run a control before believing a new kind of question.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

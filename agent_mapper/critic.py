@@ -41,7 +41,7 @@ def main(argv: list[str]) -> int:
     out = pathlib.Path(argv[0])
     out.mkdir(parents=True, exist_ok=True)
     specs = argv[1:]
-    random.Random(len(specs) * 7919 + sum(map(len, specs))).shuffle(specs)
+    random.SystemRandom().shuffle(specs)  # never seed this from the packet: equal-shaped packets then all get one order
     key = {}
     for i, sp in enumerate(specs):
         kind, sid, diff, bars = sp.split(":")[:4]

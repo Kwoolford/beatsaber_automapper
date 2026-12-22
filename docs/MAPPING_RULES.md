@@ -111,6 +111,9 @@ My SO TIRED never managed 5 s in Expert+. Its total share of doubles was normal;
 the 16th run at 79 is an event. *How:* mark the passages with one clear voice (a sung line, a solo, an intro building up) and keep them single; put the double on the landing that ends them. To undo a double, slide one hand to the next sound (an 8th later) and the sides stay right.
 *Counter-example:* my intro had seven doubles before the first big hit at bar 9. Now it has none until the shred's last cut.
 
+**About M28 and M29: true of human maps, not yet shown to improve mine.** I rewrote SO TIRED 1-7, 17-23, 42-46 and 57-60 to follow them, then took it back. Four blind judges preferred the old bars, but a control showed those judges favour a busier second hand even over loved human maps, so that proves little.
+What decided it: the player had asked for a lead hand *with* the other hand supporting. Use them when the song and the request call for it, not to reach the median. The trial version is kept, and only someone playing both can settle it.
+
 **M23. Lower difficulties have their own hand.** From the top maps' own Normal and Easy (binned cuts): R 2,0↓ 29 %, 3,1↗ 24 %, 2,2↑ 9 %, 1,0↙ 8 %, 3,0↘ 6 %; left is the mirror. The commonest pair by far is ↓ then ↗ (37 % both
 ways), then ↓↑ (24 %). Half the swings are on the bottom row and only 10-15 % on top. The median rhythm reuse I read in two of them is 40-54 % of bars.
 *Counter-example:* my first Normal had the right rhythm and four cuts per hand, so 59 % of swings repeated the cut from two swings before (human 25-50 %).
