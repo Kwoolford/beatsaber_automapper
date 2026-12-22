@@ -51,6 +51,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | A new rhythm in every bar | clever bars that never add up to a groove | `rhythm`: answer the loop, mirrored |
 | Even weight in every bar | nothing feels like an event | thin wide bars, then one full one (M20) |
 | A device sits in the notes and is never used | "one hand sings" was in this guide for a day while my riff bars had a second hand tapping along | after a section, go down the movement table and ask of each row: would it suit a bar here better? |
+| One line passed L-R-L-R | the hands took turns on a single guitar line because it is the easy way to stay legal | give a hand the phrase, hand over where they meet or the music changes (M2) |
+| Variety by odd cell | up cuts on the floor and down cuts at mid height, to widen the vocabulary; both blind judges called it cramped | down low, up high; vary the lane and the angle, not the length of the swing |
 | Doubles sprinkled evenly | every phrase start and many beats had both hands, so the drop felt like the verse | single voice first, doubles only where something lands (M29) |
 | "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |

@@ -52,6 +52,13 @@ From Kyle's review of the first set; the blind tests will confirm, sharpen or co
 
 **M1. Every note names the sound it plays.** No sound, no note.
 **M2. The lead hand plays the lead instrument, and climbs when the line climbs or builds.** The other hand plays what supports it.
+A philosophy, not a hard rule (from the player, 2026-12-22): there must be a reason for which hand plays what.
+- The lead can swap. Swap where something changes: a new phrase, a new instrument, or a beat where both hands meet.
+- Don't pass one instrument back and forth note by note. If one hand can play the line comfortably, let it play a few notes in a row.
+- Never even out the hands for its own sake. An uneven split is fine.
+- *Exceptions:* runs too fast for one hand, and hands that play different sounds (right on the drum, left on the off-beat keys). Two blind judges, slots swapped, preferred the one-hand phrases in both Hard passages and the shared 8ths in Normal.
+- *By difficulty:* in human Normal and Easy maps one hand almost never swings twice within 0.3 s. There, a hand can keep a phrase of quarter notes, but 8ths are shared. In Hard, one-hand 8th runs exist and are short.
+- Top maps do bounce at times, more in the lower difficulties: middle map 6 % of notes in Expert+, 27 % in Expert, 33 % in Hard.
 **M3. A solo is a showcase, never a rest.** When the drums stop, the bar's loudness falls. Read the `★ SOLO` mark, not the loudness.
 **M4. A big hit can be one big gesture, with air after it.** Blind tests 1 and 5. 28240's chorus (score bar 45), the loudest entry in the song, opens on a single double held by arcs in both hands, then a gap;
 I wrote six doubles there. Two band stabs in The Phoenix bar 35 are a single hand sweeping flat across the
