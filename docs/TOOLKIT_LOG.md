@@ -179,3 +179,8 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Blind test 10 (2f365), the first one judged blind against the human map: lost 2-0.** Comfortable but generic. Rules M35-M37 and the `pushes` view come from it.
 - **Bug: tempo on songs that jump.** 2ab5b was fitted at 140.08; it is 140.0 with half-beat jumps, so everything after the first jump was off the grid. The score now fits inside 14 s windows and prints "THE BEAT MOVES before m:ss" in its grid line. My first repair (one better tempo for the whole song) matched the mapper's own 139.87 and was still wrong. The other 13 scored songs are unchanged. Not done: following the jump.
 
+## 2026-12-22 (afternoon): blind tests 11 and 12, downbeats, and a view not built
+- **Blind tests against human maps so far (two judges each):** test 10 lost 2-0, test 11 split 1-1, test 12 lost 2-0 (both slight). Not at the level of the best mappers yet.
+- **`hands` now prints** the commonest double against top maps and runs of bars that open alike. It found that SO TIRED opened eight bars in a row with the same cut. Retyped by hand in Expert+, Expert and Hard: 6-0 in Expert+; 6-2 in Expert and Hard (M38).
+- **Copying the commonest human follow-up lost 8-0** (M39). Counts find gaps; judges decide swaps.
+- **Not built: an `accents` view** (attacks weighed by length, chord size and loudness, to show groupings). Tested on 12 human maps: drums plus melody ranks the 16ths a human cuts at AUC 0.85 without any weighting, the weights add nothing, and for 16ths off the 8th grid the melody weight is at chance (0.51). It would have looked authoritative and said nothing.
