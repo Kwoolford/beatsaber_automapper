@@ -26,3 +26,21 @@ The right hand sits in the same two places for most of bars 36-41, so it may fee
 
 ## My own check before sealing
 61 swings: mean roll L 23°, R 20°, none over 45°. `intent` says two notes name a voice attack that is not there (35.3.0, 35.4.2). Every bar leaves 5-8 voice attacks unanswered, mostly off-beat 16ths the transcriber is unsure of. The arm-path picture shows the hands reusing the same two or three strokes.
+
+---
+# After opening the human map (sealed version: commit f230362)
+
+**Score of my version against it: smooth, but dull.** Bars 35-40: 61 swings of mine, 57 human. Same rhythm grid (8ths, no 16ths), so rhythm choice was fine. The shapes were not.
+
+| My assumption | What the human did | Verdict |
+|---|---|---|
+| Right sings, left drums, all the way | No fixed roles. The right hand carries more of the voice in bar 36, then both share it | Too rigid |
+| Doubles always go the same way | One hand up while the other goes down in bars 38, 39 and 42 | **Wrong** (42 % of human doubles) |
+| Bar 35: two stabs = down, then up, both hands | One hand sweeps flat across the whole track, left then right, with an arc. The other hand waits, then takes "young" | Human far better: the two hits become one big gesture |
+| Straight cuts, one lane per hand | Down cuts often cross the centre (left hand at lane 2 ↘, right hand at lane 1 ↙) | **Missed a basic tool** |
+| Held voice = fewer notes | Held voice = arcs across 2-4 beats (bars 38, 40-42) | Missed arcs |
+| 36.1 landing = both hands straight down | Both hands cut up-left together, so the whole body swings, then both come back down-right | Human better |
+| Zero wrist rolls | 14 rolls over 45°, mostly where the hand has half a beat or more, or across an arc | Zero is not the goal |
+
+My guesses beforehand: "more notes, 16th bursts" was wrong. "More middle lanes and sideways movement" was right.
+

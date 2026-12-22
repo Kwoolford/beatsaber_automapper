@@ -22,6 +22,22 @@ bottom outside corner followed by a straight down in the middle outside cell rol
 **S4. Lane 1 is open to the right hand (lane 2 to the left) for down cuts.** Measured: 33 % of Expert+ down cuts. The two centre middle-row
 cells stay almost empty (0-2 %), because they block the view.
 
+**S5. Smooth is not the same as unchanging: vary the stroke.** Measured + blind test 1. Only 22 % of human Expert+ swings repeat the cut and
+cell of two swings earlier (p10-p90 12-30 %). *Human example:* The Phoenix bar 37, left hand: six swings, six different places.
+*Counter-example:* my blind chorus, 59 %: clean strokes in the same two spots, and dull.
+
+**S6. Let the hands cross the centre.** Measured + blind test 1. A quarter of human Expert+ swings (12-32 %) have the left hand in lanes 2-3 or
+the right in 0-1, usually a down cut that sweeps inward (L ↘ at lane 2, R ↙ at lane 1) while the other hand is out of the way, then
+back out on the up cut. *Human example:* The Phoenix 36.2.0 L and 36.3.0 R. *Counter-example:* both of my maps, 0 %.
+
+**S7. Doubles may go opposite ways.** Measured + blind test 1. 42 % of human Expert+ doubles have one hand up and one down (25-53 %).
+*Human example:* The Phoenix 38.2.0. *Counter-example:* both of my maps avoided it entirely and lost patterns for nothing.
+
+**S8. A wrist roll needs time or a purpose.** Measured. Share of human swings that roll more than 45°, by the time since the last cut:
+under 0.25 s 7 %, 0.25-0.5 s 12 %, 0.5-1 s 20 %. The first SO TIRED Expert+ rolled on 42 / 59 / 53 %.
+
+**S9. Held sounds are arcs.** Blind test 1; all 16 v3-format Expert+ maps use arcs (about 6 per 100 notes). *Human example:* The Phoenix 38.1-38.3.
+
 ## Music (what the notes play)
 
 From Kyle's review of the first set; the blind tests will confirm, sharpen or correct these.
@@ -29,3 +45,7 @@ From Kyle's review of the first set; the blind tests will confirm, sharpen or co
 **M1. Every note names the sound it plays.** No sound, no note.
 **M2. The lead hand plays the lead instrument, and climbs when the line climbs or builds.** The other hand plays what supports it.
 **M3. A solo is a showcase, never a rest.** When the drums stop, the bar's loudness falls. Read the `★ SOLO` mark, not the loudness.
+**M4. A big hit can be one big gesture.** Blind test 1, one example so far. Two band stabs in The Phoenix bar 35 are a single hand sweeping flat across the
+whole track and back, not two doubles.
+**M5. Hand roles are not fixed.** Blind test 1, one example so far. The hands swap and share the lead within a phrase. This qualifies M2: a lead hand suits a
+single rising line (Kyle's example), not every bar.
