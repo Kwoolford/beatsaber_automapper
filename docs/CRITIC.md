@@ -77,6 +77,13 @@ Two readers independently gave the same tell: the rhythm returns but the cells a
 
 **So: trust pairs for shapes, not for how much the second hand plays.** They favour the fuller bar. Always swap the slots, and run a control before believing a new kind of question.
 
+**Fault list: the most useful question so far.** One reader per half of the map. Give the player's own words as the standard, forbid scores and praise, cap the list, and ask for address, what the music does there, why it hurts, and the exact change with forehand/backhand checked. The first run on Expert+ gave 33 faults; I took about 28. Real ones no view had shown:
+- inward claps (none in 34 of 35 top maps; I had added them on purpose as a "device");
+- doubles a 16th before or after a snare that had no note;
+- a rhythm pasted from bar 25 onto bar 29, where the riff is square;
+- both sabers in one cell a 16th apart.
+Turned down: replacing parallel sweeps every top map uses, and filling a rest held on purpose. `session.py ID hands` now lists the claps, shared cells and off-snare doubles, so look there first.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.
