@@ -207,3 +207,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Blind test 19 (32266) won 2-0.** Tests 10-19: 11 of 20 votes.
 - **Expert+ after a second section ranking.** 42-46 now have the left arm stomping and the right playing the guitar (won 2-0). A fill at 31.4 is played into a slam on 32 (won 2-0). Backbeat doubles and a sideways sway in 60-64 lost 0-2 and were taken out (M48).
 - **Accidental copies found** in Expert+ (30 = 28, my own rewrite), Expert (30, 32) and Hard (27, 29); all rewritten (M49).
+- **Expert+:** 53-54 on the drum grid lost 0-2, reverted; 29-30 rewritten (won 2-0); three down-right slams now go left (kept by both judges), wide centre drops reverted.
+- **Expert:** 30, 32 won 2-0. Intro 2-7, bar 46 and bar 64 rewritten, NOT judged yet.
+- **Hard:** 25-32 won 2-0, 10-16 won 2-0, 42-47 won 2-0. **Normal:** 69-78 won 2-0; 25-32 1-1, then 2-0 after a fix; 29 and 71.4 changed again since (unjudged).
+- **Easy:** 61 and 84 changed. Section ranking done; its three weakest (50-56, 17-24, 42-49) not reworked.

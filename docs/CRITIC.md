@@ -98,3 +98,8 @@ to a number. Kyle's own ratings are the only real calibration, and there is one 
 **A fault list removes character.** Two separate readers listed the same sideways sway (SO TIRED 77, Expert and Hard) as a serious fault. Two judges then saw it beside the "clean" replacement and both kept the sway: "the only real idea in either version". So: apply fault-list fixes for crossed hands, holes on loud beats and cuts inside arcs; before removing an *idea*, ask a pair.
 
 **Control on the blind pairs (2026-12-22).** Three wins in a row (tests 15-17) looked too good, and the judges kept calling the winner "metronomic". So the human passages of tests 16 and 17 were also paired with a dummy: the same bar of home-cell cuts pasted eight times, clean parity, more cuts than the human (96 against 66 and 70). Two judges, slots swapped: **the human won all four votes, all "large".** So a judge does not simply reward density, a steady beat or comfort. What is still untested: whether these readers agree with people who play the maps.
+
+**Can the judges tell a loved map from a disliked one? (2026-12-22, five of six songs.)** Same song, same audio, 8 bars from 40 % in, two human maps rated far apart on BeatSaver (0.92-0.98 against 0.36-0.64). Two judges per song, slots swapped.
+8 of 10 votes went to the loved map: 7cdf 2-0, 2b874 1-1, 1a0b9 2-0, 1d742 2-0, b99e 1-1; 30560 not judged. Where the loved map had fewer notes (7cdf, 2b874, b99e) it took 4 of 6 votes; where it had more (1a0b9, 1d742) it took 4 of 4.
+So the judges do better than guessing on clearly good against clearly bad, with a possible lean to the fuller map. Ten votes is a small sample, and it does not show that they can order two good maps.
+

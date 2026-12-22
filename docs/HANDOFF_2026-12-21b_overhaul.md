@@ -1,3 +1,8 @@
+> **Resume here (2026-12-22, about 15:15 EST, stopped by the usage limit).** Nothing is installed or shown to Kyle; not at 9.5.
+> 1. Read the last lines of `TOOLKIT_LOG.md` and `CRITIC.md`. 2. Judge Expert 2-8, 45-48 and 63-65 against `outputs/remap/v2_backup_pre_intro_Expert`.
+> 3. Rework Easy: 50-56 (beat 2 is never played), 42-46 (downbeats missing in 43-44, no double in eight bars), 17-24 (one hand idle for long). 4. Finish the judge validity test (30560).
+> 5. Blind test 20. 6. Ask Kyle about Robo-Saber. Blind tests 10-19: 11 of 20 votes against human maps.
+
 # HANDOFF 2026-12-21 (b): toolkit overhaul. Resume here.
 
 > **RESUME HERE (2026-12-22).** Step 0 is done (Robo-Saber not run). Step 1: three of the blind tests are done, continue with 2144 and 28240 (audio already analysed; some of
