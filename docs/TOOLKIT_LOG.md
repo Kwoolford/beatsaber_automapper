@@ -118,3 +118,17 @@ Bars 17-24 by hand: one hand sings the verse, the hands swap at 19, the guitar a
 In range: repeated stroke 0.26 (0.12/0.22/0.30), opposite doubles 0.41, doubles 0.26.
 **Next:** go back over 1-24 where the music gives a reason: arcs on held notes, a wide gesture for bar 9's landing, a crossing sweep in the verse, the bar 24 run shaped to the guitar line. Then bar 25 on.
 
+## 2026-12-22 (later) · Is the toolkit helping? Five gaps found and closed, SO TIRED to bar 41
+
+| What got in my way | What there is now |
+|---|---|
+| I reused my own few strokes and could not ask what else is possible | `session.py ID next A H`: what top maps cut from this hand position |
+| Variety, crossing and arcs were checked by a throwaway script, afterwards | `session.py ID shape BARS`, with the cuts I "hardly use" |
+| No sight of a whole song's movement | `strokes.py texture ID`, `session.py ID texture` |
+| A double took two long lines to type | `33.1.0 L10↓ R20↓ kick` |
+| **Human maps whose tempo differs from the score were shown at the wrong bars** (28240) | fixed in `study.py`; notes checked against raw times on seven songs |
+
+Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 5 are in `docs/blind/`; new rules S10-S12 and M11-M17. `MAPPING_GUIDE.md` is the start page for a new model.
+**SO TIRED Expert+ 25-41 by hand:** riff with both arms, see-saw, the arpeggio alone as a stream, one hand carrying the guitar and then the other, the riff again, a held last chord. No lights yet.
+**Weakest part now:** bars 9-16 (5.0): the same diagonals and no build into 17.
+

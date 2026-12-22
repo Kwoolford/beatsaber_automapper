@@ -33,6 +33,9 @@ Ours (old set): 5.3 (Expert 25-32), 4.6 (Expert+ 65-72), **2.5 (Expert+ intro; K
 **Correction, 2026-12-22.** In rounds 3, 4 and 5 (and any earlier round that used it) the 28240 passages showed the wrong bars: that map counts at twice the score's tempo and the view did not
 convert. Its scores (3.0, 6.8, 6.6) are void. The other songs run at the score's tempo and were not affected. Fixed in `study.py`.
 
+**Round 6 (new SO TIRED bars 25-41; corrected human view).** Ours new 33-41 **7.9**; human 28240 43-50 **7.2**; ours new 25-32 **6.4**; human 2144 89-96 **6.0**; ours new 9-16 **5.0**
+(6.3 in round 4); human 1f913 13-20 **3.2**; ours old 25-32 **2.4**. The same bars moving 1.3 between rounds is the size of the noise. After the round, 31 and 33-34 were rewritten on its advice and have not been re-scored.
+
 **Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
 what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
 to a number. Kyle's own ratings are the only real calibration, and there is one of them.

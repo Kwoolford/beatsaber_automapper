@@ -34,6 +34,7 @@ beside it; acting on that is the mapper's choice.
 
 Ops (one per line in a file; `#` comments):
     note A H x,y CUT [SOUND]   a note, and the sound it plays (e.gtr kick vocals … free)   del A [H]   remove a hand's note (or both)
+    33.1.0 L10↓ R20↓ kick      the same, compact: every hand at that moment on one line, one sound
     cut A H CUT                change its cut            cell A H x,y     move it to another cell
     move A H A2 [x,y] [CUT]    move it in time
     bomb A x,y                 a bomb                    unbomb A [x,y]
@@ -249,6 +250,18 @@ def _mirror(o: dict, kind: str) -> dict:
     if kind == "sliders":
         o["tc"] = ME.H_MIRROR[int(o["tc"])]      # an arc's tc is its tail CUT, not a colour
     return o
+
+
+def expand(line: str) -> list[str]:
+    """`33.1.0 L10↓ R20↓ kick` = one note op per hand; anything else passes through unchanged."""
+    q = line.split("#")[0].split()
+    if len(q) < 2 or not q[0][0].isdigit():
+        return [line]
+    hands = [x for x in q[1:] if len(x) >= 4 and x[0] in "LR" and x[1:3].isdigit()]
+    snd = [x for x in q[1:] if x not in hands]
+    if not hands or len(snd) > 1:
+        raise OpError(f"compact line needs `bar.beat.sub L10↓ R20↓ [sound]`, got {line!r}")
+    return [f"note {q[0]} {x[0]} {x[1]},{x[2]} {x[3:]}" + (f" {snd[0]}" if snd else "") for x in hands]
 
 
 def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
@@ -833,6 +846,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("--why", default="")
         a = ap.parse_args(rest)
         lines = list(a.ops) + (a.file.read_text().splitlines() if a.file else [])
+        lines = [q for ln in lines for q in expand(ln)]
         print(do(s, lines, a.why))
     elif cmd == "view":
         ap.add_argument("bars")

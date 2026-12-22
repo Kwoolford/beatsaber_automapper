@@ -155,6 +155,17 @@ def shape(s, bars: str) -> str:
             continue
         p = np.nanpercentile(h, [10, 50, 90])
         out.append(f"{k:34s}{v:6.2f} {p[0]:6.2f} {p[1]:6.2f} {p[2]:6.2f}" + ("  <- outside" if not p[0] <= v <= p[2] else ""))
+    # the vocabulary gap: cuts the top maps use that these bars never do, most common first (right-hand view, mirrored for L)
+    hum, mine_k = Counter(), Counter(key(x) for x in sw)
+    maps = defaultdict(set)
+    for r in load(s.meta["difficulty"]):
+        for x in r["swings"]:
+            hum[key(x)] += 1
+            maps[key(x)].add(r["id"])
+    n = sum(hum.values())
+    miss = [(k, v) for k, v in hum.most_common(40) if v / n >= .006 and mine_k[k] <= .15 * v / n * len(sw)]
+    out.append("hardly used here, R / L (share in top maps, how many maps): " + ", ".join(
+        f"{show(k, 1)} / {show(k, 0)} ({v / n:.1%}, {len(maps[k])})" for k, v in miss[:14]))
     for c in (0, 1):
         t = Counter(key(x) for x in sw if x["c"] == c).most_common(5)
         out.append(f"{'LR'[c]} leans on: " + ", ".join(f"{show(k, c)} x{v}" for k, v in t))

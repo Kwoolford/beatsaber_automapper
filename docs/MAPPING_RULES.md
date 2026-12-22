@@ -38,6 +38,14 @@ under 0.25 s 7 %, 0.25-0.5 s 12 %, 0.5-1 s 20 %. The first SO TIRED Expert+ roll
 
 **S9. Held sounds are arcs.** Blind test 1; all 16 v3-format Expert+ maps use arcs (about 6 per 100 notes). *Human example:* The Phoenix 38.1-38.3.
 
+**S10. The parallel sweep.** Measured. R 3,1 ↘ is 4 % of human Expert+ swings and all 35 maps use it; 77 % of the time it is half of a double, usually with L 2,0 ↘ beside it (mirror: L 0,1 ↙ with
+R 1,0 ↙). Mappers come into it from the inside top (R 2,2 ↑, 42 %) and leave to the same place (48 %). It is allowed about 50° of roll, twice the usual.
+*Counter-example:* I swept with R 3,0 ↘ out of R 3,1 ↗ for 77-84°.
+
+**S11. Short strokes exist.** Measured. R 2,0 ↗ (1.6 %, 32 maps) comes from R 1,0 ↙ with only 15° of roll: a low bounce for a small sound. S1 describes the big swing, not every swing.
+
+**S12. Keep a wide vocabulary.** Measured. Human Expert+ uses about 18 different cuts in any 100 swings (13-25); a whole map has about 31 (22-45). My first 41 bars had 10 before I looked.
+
 ## Music (what the notes play)
 
 From Kyle's review of the first set; the blind tests will confirm, sharpen or correct these.
@@ -70,4 +78,6 @@ bars earlier: 10 % (0-31 %), and a further 6 % are its mirror image. Ten of 35 m
 and a hand repeats its cut from two swings ago only 31 % of the time. *Human example:* `strokes.py read 27a13 79-80`.
 **M15. One bright sideways figure can be a hook.** Read in 2b1bc 71-74, 3bcb2 52-54, 47764 121-122: flat cuts out and back, passed between the hands and returned to. Most maps have almost none (median 1 % of swings), so it stands out.
 **M16. A fill can belong to one hand.** Blind test 5, one example so far. In 28240 score bar 44 the left hand keeps the beat while the right plays the last quick notes alone.
+**M17. Give a repeating figure's high note to one hand's up cut.** From SO TIRED 33-34, my own work, not yet confirmed in a human map. The arpeggio peaks on the second 16th of each beat and
+dips on the fourth, so one hand goes up on every peak and down on every dip while the other plays the notes between.
 

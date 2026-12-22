@@ -1,5 +1,7 @@
 # The map toolkit: start here
 
+**New here? Read `MAPPING_GUIDE.md` first:** how to map by hand with these tools, and the mistakes already made.
+
 An AI agent maps a Beat Saber song by hand, and a person steers it from a web page. The plan is in
 `TOOLKIT_PLAN.md`; what each version can and can't do is in `TOOLKIT_LOG.md`.
 

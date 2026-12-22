@@ -1,0 +1,56 @@
+# How to map a song by hand with this toolkit
+
+For any model (or person) starting cold. Read this first, then `MAPPING_RULES.md` for the evidence behind each rule and `TOOLKIT.md` for every command.
+Everything here was learned by mapping against the best human maps blind, being wrong, and writing down how. It is a way of working, not a recipe: no script places notes.
+
+## The one idea
+A map is a dance to the song, not a transcription of it. Every note needs a sound, but a passage also needs an **idea**: one way of moving that a player could describe
+("both arms bounce, then sweep right"). Notes that are each justified and add up to nothing are the commonest failure, and the hardest to see from inside.
+
+## The loop
+1. **Listen on paper.** `songscore.py SONG --bars a-b`. Per bar: who leads as heard, what the drums do, where something stops, climbs or plays alone (`★ SOLO`).
+2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
+3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
+4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?
+5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
+6. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
+
+## Kinds of movement to choose from
+| Movement | What the arms do | Suits | Read one |
+|---|---|---|---|
+| Trading | hands take turns, out and back | verses, steady grooves | `strokes.py read 28240 85-88` |
+| Together | both arms the same way on 8ths or quarters | choruses, riffs, dance beats | `read 2144 28-33` |
+| Parallel sweep | L 2,0 ↘ with R 3,1 ↘, then both up and leaning back | riff accents, side-to-side groove | `read 2144 30-31` |
+| See-saw | one arm up while the other goes down | driving 8ths, second time round | `read 1fe6d 94` |
+| One hand sings | one hand has the whole line, the other rests | a lead line in the open; then swap and mirror | `read 1f8d6 22-25` |
+| Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
+| Hook | a flat pair out and back, returned to | a sung or played catchphrase | `read 2b1bc 71-74` |
+| Hold and air | one big double under arcs, then nothing | the loudest entry, a last chord | 28240, map bar 89 |
+
+## How the arm works
+- Down cuts low, up cuts high. The hand should already be where the next cut starts.
+- Each cut reverses the last one. A roll of 45° or more needs time or a reason.
+- Lead into a sweep from the inside: R 2,2 ↑ then R 3,1 ↘, not from R 3,1 ↗.
+- Cross the centre on down cuts when the other hand is out of the way; about a quarter of human swings do.
+- Small sound, small stroke: R 1,0 ↙ then R 2,0 ↗. Not every up cut goes to the top.
+- Fast is fine when the shape is simple: a clean down-up, low to high.
+
+## Mistakes already made, so you need not repeat them
+| Mistake | What it looked like | What to do |
+|---|---|---|
+| Reading quiet drums as a rest | the loudest guitar solo in the song had no notes | trust `★ SOLO`, not loudness |
+| Filling every detected attack | 90 swings where the human used 36 | pick the line that matters |
+| Loud section = many notes | six doubles where the human held one | weight comes from size, hold and the gap after |
+| Every note justified, no idea in the section | a chorus split syllable by syllable between hands | choose the movement first |
+| Living on ten cuts | shapes that are clean and dull | `next`, `shape` |
+| Mapping to a statistic | diagonals added to reach a share, and it zigzagged | numbers describe, never aim |
+| "Reviewed" meaning "searched for error marks" | faults the player saw in seconds | read each bar against the instruments |
+| Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
+
+## Is the toolkit helping?
+Ask this at every step. When you do something twice by hand, keep a fact in your head, or are surprised by a human map, the toolkit has a gap: fix it, then log it in `TOOLKIT_LOG.md`.
+Known gaps now:
+- No view of the lead line's pitch against the lead hand's height.
+- Fast or distorted runs have rough pitches.
+- Nothing plays the map: the feel of a passage in motion is inferred, never observed.
+- The critic reads notes, not sound, and rates some loved human maps low.
