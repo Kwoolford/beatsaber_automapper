@@ -1,0 +1,34 @@
+# The critique agent
+
+A separate agent rates passages without seeing who made them or why. Build the packets with `agent_mapper/critic.py`, start a **fresh** agent each round
+with the brief below, and never show it the key, the mapping log or an expected score. Mix human passages in every time, so each round checks the critic too.
+
+## Brief (standards every passage is held to)
+Scale: 10 = as good as the best mappers in the world, 5 = playable but ordinary, 1 = fails the song. Use the whole scale.
+
+1. **Showcase moments are the test.** Find the moment a listener would remember (a solo, a drop, a landing, a build). If the lead instrument plays a showcase and
+   the map leaves it largely unplayed, the passage fails the song: 3 or lower, however tidy the rest is. Silence is only "restraint" when the music is quiet too,
+   or when one clear gesture carries the moment.
+2. **Intent.** You should be able to say what each hand plays and why. A generic beat under a leading melody has no intent, even when it is on time.
+3. **A build must build.** If the lead line rises or grows over several bars, the notes should grow, climb or gather with it.
+4. **Smooth means the next cut reverses the last.** For reference, human Expert+ maps average 18-30 degrees of roll with 3-17 % of swings over 50. A passage averaging
+   over 40 on plain, steady notes zigzags. Rolls inside arcs or after a pause are normal.
+5. **Smooth is not enough.** The same two strokes over and over is dull. Look for width, crossing, contrast and ideas that return.
+6. More notes are not better, fewer are not better.
+
+## Calibration log
+**Round 1, 2026-12-22 (without points 1, 3 and the roll reference): not calibrated.** Human passages 8.6, 8.2, 7.8, 5.7. My blind maps 6.3, 5.2, 2.9.
+The old SO TIRED Expert+ intro got **6.6; Kyle rated it 1.5**. The critic saw the unplayed shred and excused it as a dramatic stop.
+
+**Round 2, 2026-12-22 (brief as above, fresh agent, eight passages, seven of them new).** Human: 7.1 (1f913), 6.7 (1f333), 6.6 (2144), 5.9 (1f8d6), 5.1 (1f767 Expert).
+Ours (old set): 5.3 (Expert 25-32), 4.6 (Expert+ 65-72), **2.5 (Expert+ intro; Kyle 1.5)**. The order now agrees with Kyle, and four of five human passages beat everything of ours.
+*Limits:* the brief was written from Kyle's remarks on that same intro, so his 1.5 is not an independent test. One human passage fell below one of ours.
+**The critic's ceiling is about 7-8.6 even for top human maps, so "9.5" cannot be read off its scale.** Read our score against the human passages in the same round.
+
+**Round 3 (new SO TIRED bars 1-16, first try).** human 1f913 ExpertPlus 41-48 **7.9**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 1-8 **7.7**; human 1f333 ExpertPlus 9-16 **7.3**; human 2144 ExpertPlus 8-15 **6.4**; ours SO_TIRED_ROCK_-_NUEKI-ExpertPlus ExpertPlus 9-16 **5.5**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 9-16 **4.9**; human 28240 ExpertPlus 17-24 **3.0**.
+**Round 4 (bars 8-16 remapped around the guitar riff).** ours SO_TIRED-v2-ExpertPlus ExpertPlus 1-8 **8.2**; human 28240 ExpertPlus 49-56 **6.8**; ours SO_TIRED-v2-ExpertPlus ExpertPlus 9-16 **6.3**; human 1f913 ExpertPlus 57-64 **5.8**; human 1f333 ExpertPlus 49-56 **5.3**; human 32693 ExpertPlus 100-107 **4.7**; human 2144 ExpertPlus 60-67 **3.0**.
+
+**Do not over-trust it.** The critic gives several passages from loved human maps 3-6, so it is stricter than players on "the lead must be played" and probably blind to
+what makes those passages fun. Winning a round means the known faults are gone. It does not mean a 9.5, and tuning a map to the critic would repeat the old mistake of mapping
+to a number. Kyle's own ratings are the only real calibration, and there is one of them.
+

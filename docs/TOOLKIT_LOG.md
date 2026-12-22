@@ -102,3 +102,12 @@ The **Reviewed** lines above for Expert+, Hard, Normal and Easy overstate the sc
 **Every note was about 20 ms early.** The tempo fit's phase sat 16-19 ms ahead of the drum attacks (two songs measured), and 22-30 ms ahead of the human notes in 1f8d6, 1f913, 1f767 and 1f333. `songscore.load` now corrects it (+19 to +31 ms). The five installed SO TIRED maps still have the early timing. The correction uses drum attacks, so a song without clear drums gets none.
 
 **Checked.** Test suite passes. The new timing has not been judged by ear or in the headset.
+
+## 2026-12-22 · Overhaul, steps 1-4 so far
+
+- **Blind tests:** three done (The Phoenix, Fallen Kingdom, Legends Never Die), each sealed by a commit before opening the human map. `docs/blind/`. The lesson all three shared: I overfill. Rules S5-S9 and M4-M10 came from them. The rules were still changing after the third, so more songs are needed.
+- **New tools:** `session.py intent` (what each note plays, prominent sounds with no note), `session.py arms` (arm-path picture), `study.py` (the same views on a human map), `critic.py` (anonymous packets). Notes can name their sound.
+- **Critique agent:** see `docs/CRITIC.md` for four rounds and its limits.
+- **SO TIRED Expert+ remap:** bars 1-16 done by hand in session `SO_TIRED-v2-ExpertPlus`. Bars 1-8 went from 2.5 to 8.2 with the critic; bars 9-16 are at 6.3. Bars 17-91, all lights and the other four difficulties are not started. Nothing is installed.
+- **Note:** keys attacks in bars 9-16 show about a 16th after the beat. This looks like the kick ducking the keys; not verified by ear. The figure is mapped on the beat.
+
