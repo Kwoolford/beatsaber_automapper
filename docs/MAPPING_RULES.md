@@ -49,3 +49,10 @@ From Kyle's review of the first set; the blind tests will confirm, sharpen or co
 whole track and back, not two doubles.
 **M5. Hand roles are not fixed.** Blind test 1, one example so far. The hands swap and share the lead within a phrase. This qualifies M2: a lead hand suits a
 single rising line (Kyle's example), not every bar.
+**M6. Spotlight a lead line by giving it one hand.** Blind test 2, and Kyle's review. One hand plays the line alone across the whole track while the other rests,
+then the hands swap and the phrase is mirrored. *Human example:* Fallen Kingdom bars 22-29, 36 swings. *Counter-example:* my blind version, 90 swings, every attack
+filled, no idea in it. It is a special effect: 15 of 35 human Expert+ maps have a one-hand run of six or more swings, usually a few times per map.
+**M7. An attack in the score is not a reason for a note.** Blind tests 1 and 2. Both humans played fewer notes than I did. Choose the line that matters and leave the
+rest. This limits M1: every note needs a sound, but not every sound needs a note. `intent`'s "unanswered" list is for finding missed moments, not for filling.
+**M8. Contrast makes sections.** Blind test 2, one example so far. A sparse, wide passage beside a dense one is what makes both feel like something.
+

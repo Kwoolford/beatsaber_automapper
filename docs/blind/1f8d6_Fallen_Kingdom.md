@@ -22,3 +22,21 @@ The chord changes every bar, with a bass pickup on 4.2 before most changes. The 
 
 ## My own check before sealing
 90 swings, mean roll L 22°, R 21°, 11 over 45° (largest 63°). One note names a strings attack that is not there (27.3.2). Weakest point: no motif.
+
+---
+# After opening the human map (sealed version: commit 32153d7)
+
+**Score of my version against it: fluent, but it missed the idea.** Mine has 90 swings, the human 36. The human plays this whole passage with **one hand at a time**:
+the right hand alone for bars 22-23, the left alone for 24-25, right for 26-27, left for 28-29. The left hand's phrase is close to a mirror of the right's.
+
+| My assumption | What the human did | Verdict |
+|---|---|---|
+| The figure never stops, so both hands play 8ths | Quarter notes, one hand, the other rests | **Wrong**: I filled every attack because I could see it |
+| Chord changes are doubles | A chord change is where the phrase turns, and every two bars the other hand takes over | Human clearer |
+| Crossing = a hand reaches one lane over | One hand sweeps the whole track, lane 3 to lane 0, flat and diagonal cuts, in every bar | I was far too timid |
+| Doubles both ways add interest | No doubles at all in eight bars | Contrast with the busy parts does the work |
+| Varied cells avoid boredom | Few notes, each one large. Rolls stay low (mean 17-18°, one of 71° in each hand) | Size of movement matters more than number |
+
+My guesses beforehand: "a clear two-bar pattern" was right. "More 16ths" was wrong.
+Kyle said the same about SO TIRED's intro before this test: one arm plays the rising line. He was right, and the best-known map of this song does it.
+
