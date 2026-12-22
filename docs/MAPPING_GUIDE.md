@@ -13,6 +13,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
    **Write the loop, then answer it.** When the music's loop comes round again, bring the rhythm back with the hands swapped or new cuts (`rhythm`, rule M21). New rhythms in every bar feel random.
    **Read `session.py ID hands [BARS]`** (M2): which hand plays which sound, and lines passed L-R-L-R without a reason.
+   **Read `session.py ID pushes` and the grid line of `songscore.py SONG` before writing** (M35): where the melody lands early, and whether the beat jumps somewhere in the song.
    **Then read `session.py ID figures`** (M26, M27, M29): a riff that returns should keep its shape and break once; it also lists the stretches without a double (a map with none is spending its landings everywhere) and the longest rests, so you can see whether they fall where the music opens up.
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?

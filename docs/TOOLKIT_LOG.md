@@ -176,3 +176,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Not checked:** nobody has played or heard any of this.
 - **Second whole-song fault lists for Expert (12) and Hard (11), then pairs.** Filled beats in Expert 26-32, Hard 35 and 67-70: 2-0 for the new version. The sideways sway in 77-78 was removed on the readers' word and lost 2-0, so it came back.
 - **Gap closed: quick resets.** I added a left cut at Expert+ 38.4 on a reader's word that the swing before it was a backhand. It wasn't, `stats` still said "0 breaks", and both judges found it. `stats` now lists any same-direction repeat under 0.3 s (S16). None of the five maps has one now.
+- **Blind test 10 (2f365), the first one judged blind against the human map: lost 2-0.** Comfortable but generic. Rules M35-M37 and the `pushes` view come from it.
+- **Bug: tempo on songs that jump.** 2ab5b was fitted at 140.08; it is 140.0 with half-beat jumps, so everything after the first jump was off the grid. The score now fits inside 14 s windows and prints "THE BEAT MOVES before m:ss" in its grid line. My first repair (one better tempo for the whole song) matched the mapper's own 139.87 and was still wrong. The other 13 scored songs are unchanged. Not done: following the jump.
+

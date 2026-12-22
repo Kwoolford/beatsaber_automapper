@@ -31,6 +31,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert travel [17-24]             # how fast each hand must move between cuts, and where the hands meet
     session.py 1fa93-Expert figures [17-24]            # which riffs come back with the same shape, and where the map rests
     session.py 1fa93-Expert hands [17-24]              # which hand plays which sound, and lines passed back and forth without a reason
+    session.py 1fa93-Expert pushes [17-24]             # melody notes that land a 16th early and ring over the beat, and what the map does there
     session.py 1fa93-Expert lights 33-36|texture        # your light show on the song's grid (lightview.py reads human ones)
     session.py 1fa93-Expert intent 33-38               # what each note plays; prominent sounds with no note (intent.py)
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
@@ -1029,6 +1030,10 @@ def main(argv: list[str] | None = None) -> int:
         import hands as HD
         ap.add_argument("bars", nargs="?")
         print(HD.report(s, ap.parse_args(rest).bars))
+    elif cmd == "pushes":
+        import pushes as PU
+        ap.add_argument("bars", nargs="?")
+        print(PU.text(s, ap.parse_args(rest).bars))
     elif cmd == "arms":
         import armpath as AP
         ap.add_argument("bars")

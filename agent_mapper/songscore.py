@@ -193,6 +193,45 @@ def _attach_words(notes: list, words: list) -> None:
         n.append(w)
 
 
+def refit_on_drums(g: dict, hits: list) -> tuple[dict, str]:
+    """The grid checked against kick, snare and crash in 14 s windows. Returns the grid and a note for its `source`.
+
+    Windows, because a song can jump (an edit, a half-beat bar): one tempo fitted over the jump is wrong everywhere (2ab5b: 140.08 from
+    the onset fit, 139.87 from the whole song's drums, 140.0 inside every window, with half-beat jumps at about 1:20 and 2:20).
+    The tempo changes only when the windows agree clearly better on another one. Jumps are reported, not followed."""
+    t = np.array([h[0] for h in hits if h[1] in ("kick", "snare", "crash")])
+    win = [w for a in np.arange(0, t.max() if len(t) else 0, 14.0) for w in [t[(t >= a) & (t < a + 14)]] if len(w) >= 12]
+    if len(win) < 4:
+        return g, ""
+    z = lambda w, bpm: np.exp(2j * np.pi * w * bpm / 60 * 2).mean()          # on the 8th grid
+    fit = lambda bpm: float(np.mean([abs(z(w, bpm)) for w in win]))
+    # slope of the phase inside runs of neighbouring windows: finer than the windows themselves
+    def slide(bpm):
+        a = np.angle([z(w, bpm) for w in win]) / (4 * np.pi)                 # beats
+        d = np.diff(a)
+        d = (d + .25) % .5 - .25
+        return d, a
+    bpm = g["bpm"]
+    d, _ = slide(bpm)
+    step = np.diff([w.mean() for w in win])
+    better = bpm - float(np.median(d / step)) * 60
+    note = ""
+    from beatsaber_automapper.data.tempo import snap_bpm
+    better = snap_bpm(better)
+    off = abs(better - bpm) / 60 * float(t.max())                             # beats of drift by the end
+    if off > .2 and fit(better) > fit(bpm) - .02:
+        spb = 60 / better
+        first = np.exp(2j * np.pi * win[0] * better / 60).mean()
+        g = {**g, "bpm": better, "spb": spb, "slot": spb / 4, "bar_s": spb * 4, "phase": float(np.angle(first) / (2 * np.pi) * spb)}
+        note, bpm = f", refitted on the drums from {bpm:.2f}", better
+    a = [np.angle(np.exp(2j * np.pi * w * bpm / 60).mean()) / (2 * np.pi) for w in win if abs(np.exp(2j * np.pi * w * bpm / 60).mean()) > .45]
+    m = [w.mean() for w in win if abs(np.exp(2j * np.pi * w * bpm / 60).mean()) > .45]
+    jumps = [f"{int(m[k + 1] // 60)}:{int(m[k + 1] % 60):02d}" for k in range(len(a) - 1) if abs((a[k + 1] - a[k] + .5) % 1 - .5) > .15]
+    if jumps:
+        note += "; THE BEAT MOVES before " + ", ".join(jumps) + ": bars after that are off this grid"
+    return g, note
+
+
 def build(audio: pathlib.Path, force: bool = False) -> dict:
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / f"{audio.stem}.json"
@@ -215,10 +254,12 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
 
     a = brief.analyse(audio)
     g = brief.grid(a)
+    drum_hits = _drums(st["drums"], SR)
+    g, refit = refit_on_drums(g, drum_hits)
     n_bars = int(math.ceil((dur - g["phase"]) / g["bar_s"]))
     grid = {"bpm": round(g["bpm"], 3), "phase": round(g["phase"], 4), "spb": g["spb"],
             "bar_s": g["bar_s"], "beats_per_bar": 4, "n_bars": n_bars,
-            "source": "constant-tempo fit (brief.py); 4/4 assumed; no tempo changes tracked"}
+            "source": "constant-tempo fit (brief.py" + refit + "); 4/4 assumed; no tempo changes tracked"}
 
     # levels: each stem's loudness per bar, relative to the mix in that bar
     mix_db = _frame_db(m)
@@ -235,7 +276,7 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
     energy = [int(np.clip(round(9 * 10 ** ((v - top) / 20)), 0, 9)) for v in mix_bar]
 
     stems_out: dict[str, dict] = {}
-    stems_out["drums"] = {"kind": "drums", "fields": ["t", "piece", "vel"], "hits": _drums(st["drums"], SR)}
+    stems_out["drums"] = {"kind": "drums", "fields": ["t", "piece", "vel"], "hits": drum_hits}
     stems_out["sfx"] = {"kind": "events", "fields": ["t", "vel"], "hits": _events(st["sfx"], SR)}
     tmp_dir = CACHE / "_tmp"
     tmp_dir.mkdir(exist_ok=True)
