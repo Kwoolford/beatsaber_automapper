@@ -92,6 +92,12 @@ def off_the_hit(s, ev: list[tuple[float, set, str]], spb: float) -> list[str]:
     return out
 
 
+def cut_while_holding(dat: dict) -> list[tuple[float, int]]:
+    """Notes inside an arc of the same hand: the player is told to hold and to cut at once."""
+    return sorted({(n["b"], n["c"]) for a in dat["sliders"] for n in dat["colorNotes"]
+                   if n["c"] == a["c"] and a["b"] + .02 < n["b"] < a["tb"] - .02})
+
+
 def share(sw: list[dict], spb: float) -> float:
     """Share of the swings inside L-R-L-R runs of 5 or more, whatever they play (human maps don't name sounds)."""
     return sum(map(len, bounces(moments(sw), spb, 5, False))) / max(len(sw), 1)
@@ -104,6 +110,7 @@ def report(s, bars: str | None = None) -> str:
         named.setdefault((round(n["b"] * 16), n["c"]), IN.sound(n) or "?")
     if bars:
         lo, hi = s.bar_beats(*s.bar_range(bars))
+        lo_hi = (lo, hi)
         part = [x for x in sw if lo - .02 <= x["b"] < hi - .02]
     else:
         part = sw
@@ -122,6 +129,8 @@ def report(s, bars: str | None = None) -> str:
     out.append("one sound passed back and forth: " + ("; ".join(f"{s.addr(ev[r[0]][0])}-{s.addr(ev[r[-1]][0])} {ev[r[0]][2]} x{len(r)}" for r in b) or "none"))
     c = clashes(part, spb)
     out.append("sabers in each other's way: " + (", ".join(f"{s.addr(b)} {w}" for b, w in c) or "none"))
+    held = [(b, c) for b, c in cut_while_holding(s.map().dat) if not bars or lo_hi[0] - .02 <= b < lo_hi[1] - .02]
+    out.append("a cut inside the same hand's arc: " + (", ".join(f"{s.addr(b)} {'LR'[c]}" for b, c in held) or "none"))
     out.append("a 16th beside a strong drum hit that has no note: " + (", ".join(off_the_hit(s, ev, spb)) or "none"))
     H = np.percentile([share(r["swings"], 60 / r["bpm"]) for r in ST.load(s.meta["difficulty"]) if len(r["swings"]) > 80], [10, 50, 90])
     out.append(f"notes in L-R-L-R runs, any sound: {share(part, spb):.2f}   top maps {H[0]:.2f} / {H[1]:.2f} / {H[2]:.2f} (whole songs)")
