@@ -32,6 +32,9 @@ back out on the up cut. *Human example:* The Phoenix 36.2.0 L and 36.3.0 R. *Cou
 
 **S7. Doubles may go opposite ways.** Measured + blind test 1. 42 % of human Expert+ doubles have one hand up and one down (25-53 %).
 *Human example:* The Phoenix 38.2.0. *Counter-example:* both of my maps avoided it entirely and lost patterns for nothing.
+*Re-measured 2026-12-23 with BeatLeader's analyzer:* both arms the same way (up or down) in .38 / .52 / .65 of a map's doubles (Expert .46 / .61 / .85, Hard .57 / .66 / .75). I had written this rule and still
+made .75 in SO TIRED, .90 in its riffs: every double a slam. Remedy: keep the slams for the arrival; the **second** time the riff comes, leave out one cut of one hand, and the arms go opposite ways from there until you
+leave out another. SO TIRED 29 and 31 done so: preferred ("slight", one judge), and the slam on 32 counts again. `check` now shows the share.
 
 **S8. A wrist roll needs time or a purpose.** Measured. Share of human swings that roll more than 45°, by the time since the last cut:
 under 0.25 s 7 %, 0.25-0.5 s 12 %, 0.5-1 s 20 %. The first SO TIRED Expert+ rolled on 42 / 59 / 53 %.

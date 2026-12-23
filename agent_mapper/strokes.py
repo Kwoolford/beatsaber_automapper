@@ -106,6 +106,21 @@ def nxt(s, addr: str, hand: str) -> str:
     return "\n".join(out)
 
 
+def doubles(sw: list[dict]) -> tuple[int, int, int]:
+    """Cuts both hands make at once: (both up or both down, one up and one down, at least one flat)."""
+    rise = lambda x: x["exit"][1] - x["entry"][1]  # noqa: E731
+    right = sorted((x for x in sw if x["c"] == 1), key=lambda x: x["b"])
+    t = np.array([x["b"] for x in right])
+    n = [0, 0, 0]
+    for x in sw:
+        if x["c"] == 0 and len(t):
+            i = int(np.abs(t - x["b"]).argmin())
+            if abs(t[i] - x["b"]) < .03:
+                a, b = rise(x), rise(right[i])
+                n[2 if min(abs(a), abs(b)) < .35 else 0 if a * b > 0 else 1] += 1
+    return tuple(n)
+
+
 def low_alone(sw: list[dict]) -> list[int]:
     """Lane of every low cut one hand makes alone, seen from that hand: 0 its outer lane, 1 its inner lane, 2 across the centre."""
     t = {c: np.array([x["b"] for x in sw if x["c"] == c]) for c in (0, 1)}

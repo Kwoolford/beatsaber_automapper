@@ -22,6 +22,7 @@ IDLE = 2.0           # seconds one hand rests while the other keeps cutting
 CROSS = {"ExpertPlus": (.10, .23, .36), "Expert": (.07, .18, .32), "Hard": (0, .13, .27), "Normal": (0, .09, .26), "Easy": (0, .06, .20)}
 WRIST = {"ExpertPlus": (.03, .09, .17), "Expert": (.05, .12, .20), "Hard": (.08, .18, .30), "Normal": (.10, .20, .40), "Easy": (.11, .23, .43)}
 TRUE = {"ExpertPlus": (.39, .53, .65), "Expert": (.40, .48, .59), "Hard": (.37, .45, .57), "Normal": (.25, .48, .70), "Easy": (.21, .35, .52)}
+SAME = {"ExpertPlus": (.38, .52, .65), "Expert": (.46, .61, .85), "Hard": (.57, .66, .75), "Normal": (.53, .86, 1.0), "Easy": (.44, .73, 1.0)}
 INNER = {"ExpertPlus": (.22, .31, .56), "Expert": (.35, .48, .63), "Hard": (.33, .58, .72), "Normal": (.45, .60, .76), "Easy": (.53, .72, .91)}
 CUTS = {"ExpertPlus": (16, 23, 33), "Expert": (14, 19, 26), "Hard": (10, 15, 21), "Normal": (8, 12, 17), "Easy": (6, 9, 14)}
 
@@ -95,6 +96,11 @@ def report(s, bars: str | None = None) -> str:
             out.append(f"low cuts by one hand alone: outer {lanes.count(0) / len(lanes):.2f}, inner {inner:.2f}, across {lanes.count(2) / len(lanes):.2f} "
                        f"(inner in whole top maps {of(INNER)})"
                        + (" <- the hand keeps coming back beside the other one, so neither can cross (S19)" if inner > INNER[s.meta["difficulty"]][2] else ""))
+        both = ST.doubles(part)
+        if sum(both) >= 10:
+            same = both[0] / sum(both)
+            out.append(f"doubles with both arms up or both down {same:.2f}, one up one down {both[1] / sum(both):.2f} (same way in whole top maps {of(SAME)})"
+                       + (" <- if every double is a slam, none is an accent: shift one hand by a cut (S7)" if same > SAME[s.meta["difficulty"]][2] else ""))
         out.append(f"exact reversals {ST.reversals(part):.2f} (whole top maps {of(TRUE)})")
         out.append(f"wrist turns of 50° or more {sum(x['rot'] >= 50 for x in part) / len(part):.2f} of swings (whole top maps {of(WRIST)}): some are normal")
     return "\n".join(out)
