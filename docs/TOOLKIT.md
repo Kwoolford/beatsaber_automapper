@@ -27,6 +27,7 @@ CLI, or the same tools over MCP: `claude mcp add beatsaber-toolkit -- .venv/bin/
 ```
 python agent_mapper/page.py inbox                      # what the user asked for or said
 python agent_mapper/songscore.py <song>                # hear: one row per bar (sections, energy, instruments)
+python agent_mapper/session.py MAP.zip check 33-40 --diff Hard   # read ANY map file (or installed folder) with every reading view
 python agent_mapper/songscore.py <song> --bars 33-36   #       every instrument on 1/16 cells
                                                        #       <song> = a file, a name in data/test_songs, or a published map's id (its audio only)
                                                        #       a band that wanders in tempo is followed (tempomap.py); the grid line says so

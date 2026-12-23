@@ -122,6 +122,6 @@ def draw(sw: list[dict], off: float, b0: int, b1: int, out: pathlib.Path, title:
 
 def of_session(s, bars: str) -> str:
     a, b = s.bar_range(bars)
-    sw = swings(s.zip, None)
+    sw = s.swings()
     p = draw(sw, s.off, a, b, s.dir / f"arms_{a}-{b}.png", f"{s.id} bars {a}-{b}: arm path")
     return text(sw, s.off, s.addr, a, b) + f"\npicture: {p}"

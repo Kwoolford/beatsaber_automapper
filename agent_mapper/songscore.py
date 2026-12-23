@@ -37,7 +37,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import pathlib
+import re
 import sys
 import zipfile
 
@@ -64,7 +66,11 @@ HOP = 512
 # ───────────────────────────────────────────────────────────── finding the song
 def resolve_audio(spec: str) -> pathlib.Path:
     p = pathlib.Path(spec)
-    if p.exists():
+    if p.suffix.lower() == ".zip" and p.is_file():
+        if p.parent.name != "topmaps":
+            return _song_from_map(p, map_name(p))
+        spec = map_name(p)                                   # a top map: its song may be here and scored already
+    elif p.is_file():
         return p
     for d in ("data/eval_songset", "data/test_songs"):
         for ext in (".ogg", ".egg", ".mp3", ".wav", ".flac"):
@@ -82,6 +88,43 @@ def resolve_audio(spec: str) -> pathlib.Path:
                             "data/eval_songset, or the id of a map in data/topmaps)")
 
 
+def map_name(path: pathlib.Path) -> str:
+    """The name a map file's song gets in data/test_songs: the id for a top map, else the file's own name."""
+    return path.stem.split("_")[0] if path.parent.name == "topmaps" else re.sub(r"[^\w-]+", "_", path.stem)
+
+
+def _same_song(data: bytes) -> pathlib.Path | None:
+    """The song file here that sounds the same (another encoding counts): its score is reused instead of made again."""
+    import io
+
+    import soundfile as sf
+
+    def part(f):                                   # 10 s from the middle, one channel
+        with sf.SoundFile(f) as x:
+            x.seek(max(len(x) // 2 - 5 * x.samplerate, 0))
+            return x.read(10 * x.samplerate, always_2d=True).mean(1)
+    try:
+        me = sf.info(io.BytesIO(data))
+        mine = part(io.BytesIO(data))
+    except Exception:  # noqa: BLE001 — a format soundfile can't read: score it as a new song
+        return None
+    for d in ("data/eval_songset", "data/test_songs"):
+        for q in sorted((REPO / d).glob("*")):
+            if q.suffix.lower() not in (".ogg", ".egg", ".mp3", ".wav", ".flac"):
+                continue
+            try:
+                i = sf.info(str(q))
+                if i.samplerate != me.samplerate or abs(i.duration - me.duration) > .1:
+                    continue
+                other = part(str(q))
+            except Exception:  # noqa: BLE001
+                continue
+            n = min(len(mine), len(other))
+            if n and np.corrcoef(mine[:n], other[:n])[0, 1] > .98:
+                return q
+    return None
+
+
 def _song_from_map(path: pathlib.Path, sid: str) -> pathlib.Path:
     """Only the song out of a published map, into data/test_songs: nothing of its notes is read or shown."""
     with zipfile.ZipFile(path) as z:
@@ -90,7 +133,16 @@ def _song_from_map(path: pathlib.Path, sid: str) -> pathlib.Path:
         src = next(n for n in z.namelist() if n.endswith(name))
         out = REPO / "data" / "test_songs" / f"{sid}{pathlib.PurePosixPath(name).suffix.lower()}"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(z.read(src))
+        data = z.read(src)
+        known = _same_song(data)
+        if known:
+            return known
+        if out.exists() and out.read_bytes() != data:         # another song has this name: leave it alone
+            out = out.with_stem(f"{sid}-map")
+        if not out.exists() or out.read_bytes() != data:
+            tmp = out.with_name(f".{out.name}.{os.getpid()}")
+            tmp.write_bytes(data)
+            tmp.replace(out)                                 # whole or not at all: another command may be reading
     return out
 
 
@@ -354,8 +406,16 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
 
 def load(spec: str, force: bool = False) -> dict:
     """The song score, with each pitched stem's dropped attacks filled in (`lead`: leadline.py)."""
-    import leadline
+    import fcntl
     audio = resolve_audio(spec)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with open(CACHE / f".{audio.stem}.lock", "w") as lock:   # scoring takes minutes and 20 GB of GPU: one at a time, the rest read its result
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _load(audio, force)
+
+
+def _load(audio: pathlib.Path, force: bool) -> dict:
+    import leadline
     sc = build(audio, force=force)
     d = leadline.fill(sc, audio, CACHE, force=force)
     for k, v in d["fill"].items():

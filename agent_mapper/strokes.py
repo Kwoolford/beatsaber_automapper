@@ -83,7 +83,7 @@ def nxt(s, addr: str, hand: str) -> str:
     import armpath as AP
     c = 1 if hand.upper() == "R" else 0
     b = s.beat(addr)
-    sw = AP.swings(s.zip)
+    sw = s.swings()
     h = [x for x in sw if x["c"] == c]
     prev = [x for x in h if x["b"] < b - .02][-1:]
     if not prev:
@@ -145,7 +145,7 @@ def shape(s, bars: str) -> str:
     import armpath as AP
     b0, b1 = s.bar_range(bars)
     lo, hi = s.bar_beats(b0, b1)
-    sw = [x for x in AP.swings(s.zip) if lo - .02 <= x["b"] < hi - .02]
+    sw = [x for x in s.swings() if lo - .02 <= x["b"] < hi - .02]
     if len(sw) < 12:
         return "too few swings in these bars"
     arcs = sum(lo - .02 <= a["b"] < hi - .02 for a in s.map().dat["sliders"])

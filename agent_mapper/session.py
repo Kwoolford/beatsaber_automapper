@@ -23,6 +23,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert stats                      # notes, NPS by section, swing shape, facts
     session.py 1fa93-Expert check [33-36]              # everything worth a second look, one page, with addresses (check.py)
     session.py 1fa93-Expert@112 view 33-36             # the map as it stood after step 112, read only (any view, any critic packet)
+    session.py some_map.zip view 33-36 --diff Expert   # any map, or an installed map's folder: every reading view (hardest difficulty if none is named)
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
@@ -100,6 +101,9 @@ class OpError(Exception):
     pass
 
 
+READS = ("view", "check", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms")
+
+
 def now_est() -> str:
     from zoneinfo import ZoneInfo
     return _dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M:%S %Z")
@@ -144,6 +148,11 @@ class Session:
         if self._sc is None:
             self._sc = SS.load(self.meta["song"])
         return self._sc
+
+    def swings(self) -> list[dict]:
+        """Every swing with its arm path (BeatLeader's analyzer), in the score's beats."""
+        import armpath
+        return armpath.swings(self.zip)
 
     def map(self) -> ME.Map:
         return ME.Map(self.zip)
@@ -1014,7 +1023,16 @@ def main(argv: list[str] | None = None) -> int:
         for d in sorted(SESSIONS.glob("*/meta.json")):
             print(d.parent.name)
         return 0
-    s = Session(argv[0])
+    path = pathlib.Path(argv[0])
+    if path.suffix.lower() == ".zip" or path.is_dir() and any(path.glob("*.dat")):     # anybody's map: read it with every view
+        import study
+        d = argv.index("--diff") if "--diff" in argv else 0
+        s = study.Study(argv[0], argv[d + 1] if d else "")
+        argv = argv[:d] + argv[d + 2:] if d else argv
+        if (argv[1:2] or ["stats"])[0] not in READS:
+            raise OpError(f"{path.name} is not a session: it can only be read ({' '.join(READS)})")
+    else:
+        s = Session(argv[0])
     cmd, rest = (argv[1] if len(argv) > 1 else "stats"), argv[2:]
     ap = argparse.ArgumentParser(prog=f"session.py {s.id} {cmd}")
     if cmd == "do":
@@ -1086,7 +1104,7 @@ def main(argv: list[str] | None = None) -> int:
     elif cmd == "texture":
         import armpath as AP
         import strokes as SK
-        print(SK.texture(AP.swings(s.zip)))
+        print(SK.texture(s.swings()))
     elif cmd == "pace":
         import pace as PC
         ap.add_argument("bars", nargs="?")
@@ -1094,7 +1112,7 @@ def main(argv: list[str] | None = None) -> int:
     elif cmd == "rhythm":
         import armpath as AP
         import strokes as SK
-        print(SK.rhythm([{**x, "b": x["b"] - s.off} for x in AP.swings(s.zip)]))
+        print(SK.rhythm([{**x, "b": x["b"] - s.off} for x in s.swings()]))
     elif cmd == "shape":
         import strokes as SK
         ap.add_argument("bars")

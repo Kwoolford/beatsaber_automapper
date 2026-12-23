@@ -9,7 +9,6 @@ empty page is NOT a review. It cannot hear whether the notes play the song; for 
 """
 from __future__ import annotations
 
-import armpath as AP
 import hands as HD
 import session as SE
 import strokes as ST
@@ -17,6 +16,11 @@ import strokes as ST
 GROUP = {0: "back", 1: "ring", 2: "left", 3: "right", 4: "center"}
 ROLL = 50.0          # degrees the wrist turns between two cuts
 IDLE = 2.0           # seconds one hand rests while the other keeps cutting
+
+
+# top maps, every 8-bar passage, p10 / p50 / p90 (2026-12-23: 510 passages of Expert+ down to 126 of Easy)
+CROSS = {"ExpertPlus": (.10, .23, .36), "Expert": (.07, .18, .32), "Hard": (0, .13, .27), "Normal": (0, .09, .26), "Easy": (0, .06, .20)}
+CUTS = {"ExpertPlus": (16, 23, 33), "Expert": (14, 19, 26), "Hard": (10, 15, 21), "Normal": (8, 12, 17), "Easy": (6, 9, 14)}
 
 
 def dark_flashes(m) -> dict[float, list[str]]:
@@ -40,7 +44,7 @@ def idle(sw: list[dict], spb: float) -> list[tuple[float, float, int]]:
 
 
 def report(s, bars: str | None = None) -> str:
-    m, sw = s.map(), AP.swings(s.zip)
+    m, sw = s.map(), s.swings()
     lo, hi = s.bar_beats(*s.bar_range(bars)) if bars else (-1e9, 1e9)
     here = lambda b: lo - .02 <= b < hi - .02
     A, H = s.addr, "LR"
@@ -56,7 +60,8 @@ def report(s, bars: str | None = None) -> str:
     b0, b1 = s.bar_range(bars) if bars else (1, 10**6)
     rows.append(("bars with exactly the same cuts", ["=".join(map(str, g)) for g in SE.same_bars(s, m) if any(b0 <= b <= b1 for b in g)]))
     silent = [n for n in m.notes if here(n["b"]) and not (n.get("customData") or {}).get("snd")]
-    rows.append(("note that names no sound", [f"{A(n['b'])} {H[n['c']]}" for n in silent]))
+    if not hasattr(s, "src"):                    # somebody else's map never names its sounds
+        rows.append(("note that names no sound", [f"{A(n['b'])} {H[n['c']]}" for n in silent]))
     out = [f"# {s.id} {'bars ' + bars if bars else 'whole map'}: questions, not errors. Clean here says nothing about how good it is."]
     for name, v in rows:
         if v:
@@ -64,5 +69,13 @@ def report(s, bars: str | None = None) -> str:
     out.append("nothing on: " + (", ".join(name for name, v in rows if not v) or "-"))
     part = [x for x in sw if here(x["b"])]
     if len(part) >= 12:
+        lo, mid, hi = CROSS[s.meta["difficulty"]]
+        k = [(x["c"], ST.key(x)) for x in part]
+        c = sum(q[0] <= 1 for _, q in k) / len(k)
+        out.append(f"hands over the centre {c:.2f} (8-bar human passages {lo:.2f} / {mid:.2f} / {hi:.2f})"
+                   + (" <- the arms stay at home: where could one cut travel across? (S6, M42)" if c < lo else ""))
+        if bars and 6 <= b1 - b0 + 1 <= 10:
+            lo, mid, hi = CUTS[s.meta["difficulty"]]
+            out.append(f"different cuts {len(set(k))} (8-bar human passages {lo} / {mid} / {hi})" + (" <- few" if len(set(k)) < lo else ""))
         out.append(f"exact reversals {ST.reversals(part):.2f} (top Expert+ passages 0.39 / 0.53 / 0.66, p10 / p50 / p90)")
     return "\n".join(out)

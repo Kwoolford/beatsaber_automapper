@@ -42,3 +42,28 @@ def test_a_wandering_band_is_followed_and_written_out():
     assert np.allclose(TM.to_real(warp, TM.to_straight(warp, beats)), beats, atol=1e-3)
     back = TM.beat_clock(TM.bpm_events(warp, bpm), bpm, {"bpm": 60, "spb": 1.0, "warp": []})    # file beats to seconds
     assert np.allclose([back(x) for x in s], beats, atol=2e-3)
+
+
+def test_a_map_file_is_read_with_the_session_views(tmp_path, monkeypatch):
+    """A zip opens as a read-only map in the score's beats; nothing can be written to it."""
+    import json
+    import zipfile
+
+    import pytest
+    import session as SE
+    import study
+    z = tmp_path / "some map.zip"
+    info = {"_beatsPerMinute": 120, "_songFilename": "song.ogg", "_difficultyBeatmapSets": [{"_beatmapCharacteristicName": "Standard",
+            "_difficultyBeatmaps": [{"_difficulty": d, "_beatmapFilename": f"{d}.dat"} for d in ("Easy", "Hard")]}]}
+    dat = {"version": "3.3.0", "colorNotes": [{"b": 8.01, "x": 2, "y": 0, "c": 1, "d": 1}]}
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("Info.dat", json.dumps(info))
+        f.writestr("Easy.dat", json.dumps(dat))
+        f.writestr("Hard.dat", json.dumps(dat))
+    monkeypatch.setattr(study, "OUT", tmp_path / "out")
+    monkeypatch.setattr(study.SS, "load", lambda spec: {"grid": {"bpm": 60.0, "spb": 1.0, "phase": 0.0, "bar_s": 4.0, "n_bars": 4}})
+    s = study.Study(str(z), "")
+    assert s.meta["difficulty"] == "Hard"
+    assert s.addr(s.map().notes[0]["b"]) == "2.1.0"                  # beat 8 at 120 BPM = second 4, a few ms late
+    with pytest.raises(SE.OpError):
+        SE.main([str(z), "undo"])

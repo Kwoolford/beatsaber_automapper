@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import numpy as np
 
-import armpath as AP
 import strokes as ST
 
 
@@ -52,7 +51,7 @@ def numbers(sw: list[dict], spb: float) -> dict[str, float]:
 
 
 def report(s, bars: str | None = None) -> str:
-    sw = AP.swings(s.zip)
+    sw = s.swings()
     if bars:
         lo, hi = s.bar_beats(*s.bar_range(bars))
         sw = [x for x in sw if lo - .02 <= x["b"] < hi - .02]

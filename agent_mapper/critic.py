@@ -30,7 +30,7 @@ import study as ST  # noqa: E402
 def packet(kind: str, sid: str, diff: str, bars: str):
     s = ST.Study(sid, diff) if kind == "human" else SE.Session(sid)
     b0, b1 = s.bar_range(bars)
-    sw = s.swings() if kind == "human" else AP.swings(s.zip, diff)
+    sw = s.swings()
     # the same grid for all: a session made before the timing fix is read on its own grid
     view = SE.view(s, bars)
     view = "\n".join(re.sub(r"~(?=\s|$)", "", ln) if ln.startswith(("L map", "R map")) else ln for ln in view.splitlines())

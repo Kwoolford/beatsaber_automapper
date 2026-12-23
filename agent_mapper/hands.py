@@ -14,7 +14,6 @@ import collections
 
 import numpy as np
 
-import armpath as AP
 import intent as IN
 import strokes as ST
 
@@ -146,7 +145,7 @@ def same_openings(s, sw: list[dict], a: int, z: int, least: int = 3) -> list[str
 
 
 def report(s, bars: str | None = None) -> str:
-    spb, sw = 60 / s.meta["bpm"], AP.swings(s.zip)
+    spb, sw = 60 / s.meta["bpm"], s.swings()
     named = {}
     for n in s.map().dat["colorNotes"]:
         named.setdefault((round(n["b"] * 16), n["c"]), IN.sound(n) or "?")

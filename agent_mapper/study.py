@@ -3,8 +3,10 @@
 
     python agent_mapper/study.py 32693 35-42 --diff ExpertPlus              # the song's rows with the human's notes
     python agent_mapper/study.py 32693 35-42 --diff ExpertPlus --arms       # arm-path picture + wrist rolls
+    python agent_mapper/session.py some_map.zip check 35-42 --diff Expert   # any map file: every reading view of the session
 
-The map comes from data/topmaps/<id>_*.zip, its song from songscore. In a blind test, seal your own map first.
+
+An id means data/topmaps/<id>_*.zip; the song is scored from the map's own audio. In a blind test, seal your own map first.
 """
 from __future__ import annotations
 
@@ -24,24 +26,50 @@ import tempomap as TM  # noqa: E402
 OUT = HERE.parent / "outputs" / "study"
 
 
+def find(spec: str) -> pathlib.Path:
+    """The map file: a zip, an installed map's folder (packed into outputs/study), or the id of a top map."""
+    p = pathlib.Path(spec)
+    if p.is_dir():
+        OUT.mkdir(parents=True, exist_ok=True)
+        z = OUT / f"{SS.map_name(p.with_suffix('.zip'))}.zip"
+        with zipfile.ZipFile(z, "w") as f:
+            for q in sorted(p.iterdir()):
+                if q.suffix.lower() in (".dat", ".ogg", ".egg", ".wav"):
+                    f.write(q, q.name)
+        return z
+    if p.is_file():
+        return p
+    hit = next((HERE.parent / "data" / "topmaps").glob(f"{spec}*.zip"), None)
+    if hit is None:
+        raise SystemExit(f"no map {spec!r}: give a zip, a map folder, or the id of a map in data/topmaps")
+    return hit
+
+
 class Study(SE.Session):
     def __init__(self, sid: str, diff: str):          # noqa: D107 — a read-only stand-in for a session
-        src = next((HERE.parent / "data" / "topmaps").glob(f"{sid}*.zip"))
+        src = find(sid)
+        path = pathlib.Path(sid).exists()
+        sid = SS.map_name(src) if path else sid
         self.id, self.dir = f"{sid}-{diff}-human", OUT
         OUT.mkdir(parents=True, exist_ok=True)
         self.src, self.diff = src, diff
-        self._sc = SS.load(sid)
+        self._sc = SS.load(str(src) if path else sid)
         z = zipfile.ZipFile(src)
-        info = json.loads(z.read(next(n for n in z.namelist() if n.lower() == "info.dat")).decode("utf-8-sig"))
+        info = json.loads(z.read(next(n for n in z.namelist() if n.lower().split("/")[-1] == "info.dat")).decode("utf-8-sig"))
         bpm = info["_beatsPerMinute"]
         g = self._sc["grid"]
         # everything below is in SCORE beats: the mapper's BPM may be double or half the score's (28240: 184 v 92)
         self.k = g["bpm"] / bpm
-        self.meta = {"bpm": g["bpm"], "map_bpm": bpm, "song": sid}
+        self.meta = {"bpm": g["bpm"], "map_bpm": bpm, "song": sid, "phase": g["phase"]}
         self.spb = 60 / g["bpm"]
         self.off = self._sc["grid"]["phase"] / self.spb
         sets = {s["_beatmapCharacteristicName"]: s for s in info["_difficultyBeatmapSets"]}
-        f = next(b["_beatmapFilename"] for b in sets["Standard"]["_difficultyBeatmaps"] if b["_difficulty"] == diff)
+        have = {b["_difficulty"]: b["_beatmapFilename"] for b in sets["Standard"]["_difficultyBeatmaps"]}
+        diff = diff or max(have, key=SE.DIFF_ORDER.index)
+        if diff not in have:
+            raise SystemExit(f"{src.name} has no Standard {diff}; it has {', '.join(have)}")
+        f = have[diff]
+        self.id, self.diff, self.meta["difficulty"], self.step = f"{sid}-{diff}" + ("" if path else "-human"), diff, diff, None
         d = json.loads(z.read(f).decode("utf-8-sig"))
         off = info.get("_songTimeOffset", 0) or 0
         if off:
@@ -60,8 +88,15 @@ class Study(SE.Session):
                 q["tb"] = self.clock(q["tb"])
         self._m = type("M", (), {})()
         self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), g["bpm"]
-        self._m.dat = {"sliders": [{"c": 0, "b": 0, "tb": 0, **a} for a in arcs],
-                       "burstSliders": [{"c": 0, "b": 0, **a} for a in chains], "bombNotes": [], "obstacles": []}
+        self._m.dat = {"colorNotes": self._m.notes, "sliders": [{"c": 0, "b": 0, "tb": 0, **a} for a in arcs],
+                       "burstSliders": [{"c": 0, "b": 0, **a} for a in chains], "bombNotes": [], "obstacles": [],
+                       "basicBeatmapEvents": []}
+
+    def addr(self, b: float) -> str:
+        """A published map sits a few ms off the score's grid: name the 16th or triplet it means."""
+        rel = b - self.off
+        q = min((round(rel * d) / d for d in (4, 3, 8, 12)), key=lambda x: abs(x - rel) > .045)
+        return super().addr(self.off + q if abs(q - rel) <= .045 else b)
 
     def map(self):
         return self._m
