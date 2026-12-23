@@ -235,3 +235,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **`motion`: the hands between the notes, at last.** Kyle's idea of 2026-12-21, done without Robo-Saber: the analyzer's entry and exit points joined by a curve that keeps its speed, as stills on every eighth and as two moving sabers in `preview`. It is a model of the path the cuts ask for, not a recorded player.
 - **It showed what every list had missed.** The old intro is full of little curls, a top map is long straight lines. Measured as *hooks* (S17): 33 % in the intro rated 1.5, 0 % in the median top map, 0 % in the remade maps. This is the first number here that separates that intro from human maps outright.
 - **SO TIRED Expert+ 42-55:** the arms cross the body (crossing .08 to .15 in 42-49, .10 to .18 in 50-56), rhythm unchanged. One blind judge: preferred, "slight"; its one complaint (both arms reaching in 51 and 55) fixed, not judged again.
+
+- One suite run on 2026-12-23 08:30 EST reported a single failure that four further runs did not repeat; which test is unknown. The local runner now prints details.
+- **Bar 57 solved (S18).** The three stomps were three downs in a row. One sway instead, same rhythm: preferred, "slight". Also changed in Expert and Hard, not judged there. `check` now lists every hand that cuts the same way twice.

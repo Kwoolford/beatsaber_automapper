@@ -162,6 +162,8 @@ below it), the hand has to go past the note and come back. In the median top map
 map 30 %; the remade one has none. `check` lists them, `motion` shows them as little curls where a good passage shows long straight lines. *See:* `session.py data/topmaps/32693_*.zip motion 35-37`.
 *The other ditch:* in the remade maps every single swing is a full-length one (mean 1.9 cells); only one top map in ten is that uniform, and about 9 % of human swings barely travel or stay on one height. A short return
 is allowed where the music is small. Observation, not a target.
+**S18. Never bring an arm back up empty.** Measured, 2026-12-23: in the median top map no hand ever cuts the same way twice in a row, from Expert+ to Easy; at the 90th percentile it is 0.7 % of swings in Expert+ and 36 % in Easy.
+Repeated, it is stiff: the hands land from almost no height. SO TIRED bar 57 had three downs in a row as a "stomp"; judges kept calling it stiff, `motion` showed why, and one sway with the same rhythm was preferred ("slight", one judge). `check` lists them.
 
 **M22. A lower difficulty is the same song, thinned and redrawn.** Measured, 90 human pairs of neighbouring difficulties. About 97 % of the moments cut in the lower map are also cut in the one above, at 0.80 (Expert from
 Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.
