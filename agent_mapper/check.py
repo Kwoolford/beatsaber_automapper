@@ -15,7 +15,8 @@ import strokes as ST
 
 GROUP = {0: "back", 1: "ring", 2: "left", 3: "right", 4: "center"}
 ROLL = 50.0          # degrees the wrist turns between two cuts
-IDLE = 2.0           # seconds one hand rests while the other keeps cutting
+# seconds one hand rests while the other keeps cutting; the median top map has 1-2 waits this long a minute, or fewer
+IDLE = {"ExpertPlus": 1.25, "Expert": 1.5, "Hard": 1.5, "Normal": 2.0, "Easy": 2.0}
 
 
 # top maps, every 8-bar passage, p10 / p50 / p90 (2026-12-23: 510 passages of Expert+ down to 126 of Easy)
@@ -25,6 +26,7 @@ TRUE = {"ExpertPlus": (.39, .53, .65), "Expert": (.40, .48, .59), "Hard": (.37, 
 SAME = {"ExpertPlus": (.38, .52, .65), "Expert": (.46, .61, .85), "Hard": (.57, .66, .75), "Normal": (.53, .86, 1.0), "Easy": (.44, .73, 1.0)}
 INNER = {"ExpertPlus": (.22, .31, .56), "Expert": (.35, .48, .63), "Hard": (.33, .58, .72), "Normal": (.45, .60, .76), "Easy": (.53, .72, .91)}
 SNARE = {"ExpertPlus": (0, .06, .22), "Expert": (.02, .11, .34), "Hard": (.04, .13, .36), "Normal": (.09, .15, .39), "Easy": (.17, .33, .51)}
+PAIRED = {"ExpertPlus": (.19, .35, .57), "Expert": (.13, .26, .46), "Hard": (.06, .27, .44), "Normal": (.13, .28, .42), "Easy": (.10, .29, .33)}
 CUTS = {"ExpertPlus": (16, 23, 33), "Expert": (14, 19, 26), "Hard": (10, 15, 21), "Normal": (8, 12, 17), "Easy": (6, 9, 14)}
 
 
@@ -49,13 +51,13 @@ def bare_snares(notes: list[dict], off: float, sc: dict, b0: int = 1, b1: int = 
     return len(sn), [x for x in sn if x not in cut]
 
 
-def idle(sw: list[dict], spb: float) -> list[tuple[float, float, int]]:
-    """(from, to, hand) where a hand waits IDLE seconds or more while the other cuts at least four times."""
+def idle(sw: list[dict], spb: float, wait: float = 2.0) -> list[tuple[float, float, int]]:
+    """(from, to, hand) where a hand waits `wait` seconds or more while the other cuts at least four times."""
     out = []
     for c in (0, 1):
         t = [x["b"] for x in sw if x["c"] == c]
         o = [x["b"] for x in sw if x["c"] != c]
-        out += [(a, b, c) for a, b in zip(t, t[1:]) if (b - a) * spb >= IDLE and sum(a < x < b for x in o) >= 4]
+        out += [(a, b, c) for a, b in zip(t, t[1:]) if (b - a) * spb >= wait and sum(a < x < b for x in o) >= 4]
     return sorted(out)
 
 
@@ -71,7 +73,8 @@ def report(s, bars: str | None = None) -> str:
     rows.append(("sabers in each other's way", [f"{A(b)} {w}" for b, w in HD.clashes(sw, s.spb) if here(b)]))
     rows.append(("cut inside the same hand's arc", [f"{A(b)} {H[c]}" for b, c in HD.cut_while_holding(m.dat) if here(b)]))
     rows.append((f"wrist turns {ROLL:.0f}° or more", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in sorted(sw, key=lambda x: x["b"]) if x["rot"] >= ROLL and here(x["b"])]))
-    rows.append((f"one hand waits {IDLE:.0f} s or more", [f"{H[c]} {A(a)} to {A(b)}" for a, b, c in idle(sw, s.spb) if here(a) or here(b)]))
+    wait = IDLE[s.meta["difficulty"]]
+    rows.append((f"one hand waits {wait:g} s or more (a rest you meant, or an arm stranded in a riff?)", [f"{H[c]} {A(a)} to {A(b)}" for a, b, c in idle(sw, s.spb, wait) if here(a) or here(b)]))
     rows.append(("flash with no note", [f"{A(b)} {'+'.join(v)}" for b, v in sorted(dark_flashes(m).items()) if here(b)]))
     rows.append(("HOOK: the note lies behind its own cut, so the hand goes past it and back (look at `motion`)",
                  [f"{A(x['b'])} {H[x['c']]}" for v, x in sorted(ST.along(sw, s.spb), key=lambda q: q[1]["b"]) if v < -.5 and here(x["b"])]))
@@ -113,6 +116,10 @@ def report(s, bars: str | None = None) -> str:
             same = both[0] / sum(both)
             out.append(f"doubles with both arms up or both down {same:.2f}, one up one down {both[1] / sum(both):.2f} (same way in whole top maps {of(SAME)})"
                        + (" <- if every double is a slam, none is an accent: shift one hand by a cut (S7)" if same > SAME[s.meta["difficulty"]][2] else ""))
+        t = [{round((x["b"] - s.off) * 4) for x in part if x["c"] == c} for c in (0, 1)]
+        pair = 2 * len(t[0] & t[1]) / (len(t[0]) + len(t[1]))
+        out.append(f"cuts that sit in doubles {pair:.2f} (whole top maps {of(PAIRED)})"
+                   + (" <- both arms do the same job: pair, answer, double (M64)" if pair > PAIRED[s.meta["difficulty"]][2] else ""))
         n, bare = bare_snares(m.notes, s.off, s.score, b0, b1)
         if n >= 6:
             out.append(f"loud snares on 2 and 4 with no cut {len(bare)} of {n} (share in whole top maps {of(SNARE)})"

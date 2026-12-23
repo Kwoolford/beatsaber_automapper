@@ -209,6 +209,40 @@ the hook's own gaps, so the rhythm everyone knows is all you play.
 Between 115 and 135 BPM the 90th percentile is lower: Hard 3.4, Expert 5.0, Expert+ 6.3. After three days of judged edits all five SO TIRED maps sat near or above that line (Hard 3.9, Expert 5.1, Expert+ 6.0, where its player had asked for about 5). Every single
 edit had won or been harmless; judges lean to the busier version, so the wins added up. Not a target to map to: a scale to stand on before you hand a map over, and a reason to ask for the *thinner* version of a passage as often as the fuller one.
 
+**M62. When you thin, thin the arm that ticks, not the arm that answers.** SO TIRED Hard 42-49, from 66 cuts to 52: lost "clear".
+Taking pairs out of the hand with the guitar replies stranded it for 2.5-3.5 beats while the other "plods alone" on every beat; the
+judge would have cut the metronome hand instead. A waiting arm is no fault in itself (the median top Hard has 2.5 waits of 1.25 s or
+more a minute, Expert+ 1): it is one when the riff goes on at full volume and nobody plays its answer. All three thinning tries (this,
+Expert+ 47-55 and Expert 42-49) lost the passage AND the whole song to the fuller map, though the judges liked parts of the contrast (Expert+ 27 and
+67; Hard 10-16, 51, 55, 68). So choose whole *bars* to lighten, and keep the phrase inside each of them complete. How far a map
+should come down is still open: judges lean to the busier side (M51), and no player has compared them.
+
+**M63. A light bar rests both arms together, and an ordinary bar is one line passed between the arms.** Measured in bars where the drums
+stay loud, median of the top maps against my SO TIRED (2026-12-23):
+
+| | cuts | share of cuts in doubles | longest hole | beats 1-4 covered |
+|---|---|---|---|---|
+| Hard, light bar | 3.8 | 0.15 (mine 0.44) | 1.9 beats (mine 1.1) | 0.55 (mine 0.88) |
+| Hard, other bars | 6.6 | 0.28 (mine 0.61) | 1.1 | 0.84 (mine 0.98) |
+| Expert, light bar | 4.6 | 0.22 | 1.75 beats | 0.65 |
+| Expert, other bars | 8.1 | 0.29 (mine 0.55) | 1.0 | 0.87 |
+| Expert+, light bar | 6.2 | 0.29 (mine 0.40) | 1.45 beats (mine 1.1) | 0.71 (mine 0.94) |
+| Expert+, other bars | 10.7 | 0.46 (mine 0.49) | 0.8 | 0.91 |
+
+So my extra density was doubles: both arms stomping every beat. Read `study.py 39624 4-9 --diff Expert` (left two, right two, or one arm for the
+whole bar) and `study.py 2561d 34-39 --diff Expert` (a bar of `1.0 .. 3.2 4.0`, then a full one, then the light one again). To thin,
+**turn doubles into singles handed from arm to arm by phrase, and let whole beats go by for both arms**; taking a pair out of one arm
+leaves the other ticking alone, which lost three pairs out of three (M62). Keep the double for the hit you want felt.
+
+**M64. Pair, answer, double.** The first lighter version to win: SO TIRED Hard 42-49, 56 cuts and 9 doubles against 60 and 13, "nearer clear" in the passage, slight in
+the song. One arm plays a quick pair, the other answers with a pair, and a double closes the bar: "you can feel that phrase in your arms". The version it beat "keeps the
+right hand ticking on nearly every beat and drops the left in wherever there is room", with doubles on beats 2, 3 and 4 "so none of them stands out". What made the
+difference to my first try (same idea, 52 cuts, lost): a double on every arrival (section start, riff restart, phrase end), slants that reverse exactly, and no
+bar emptied where the music does not drop. A lone cut on a loud downbeat still sags. The human original does the same (39624 Hard 16-23, see the control in CRITIC.md).
+Confirmed twice more on Hard, at the same number of cuts: the chorus 25-32 (17 doubles against 24) won "clear", the first drop 9-16 (20 against 26) "slight". In a chorus, **set a bar
+of slams beside a bar of 8ths traded between the arms** (39624 Hard 42-43 does exactly that) and swap the arms' roles when the idea returns. `check` now prints the share
+of cuts in doubles: whole top maps 0.26-0.29 (Expert+ 0.35), 90th percentile about 0.45 (Expert+ 0.57); mine were 0.55 and no judge had ever named it.
+
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 
 **M51. Decide density on the whole song, never on a passage.** My second verse (SO TIRED 57-63) had 13 swings a bar, as many as the peak after it, though the first verse has 8. Nobody noticed in a dozen eight-bar pairs. Thinned to 9, it lost the passage "clear" and won the song "slight", from the same judge minutes apart: the busier bars are better bars, the lighter ones make a better song. Read `pace` before and after any change of density. The same kind of section gets a similar weight each time it comes back, and a peak needs something lower in front of it. Thin by letting one hand carry the lead and the other mark; a kick left empty in the middle of a line sounds like a missing note, not a rest.

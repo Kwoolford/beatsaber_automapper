@@ -116,3 +116,8 @@ can be a 16th off. Same choice, same size. So the lean did not decide that pair,
 human map's raw note times and ask what tune they spell.
 
 **The tool counts and asks (2026-12-23).** With two passages of the same bars, `critic.py OUT spec spec` now writes `ASK.md` too, puts cuts and doubles into the key, and warns when one side has over 20 % more cuts. Do not count by eye: I did for test 26 and was wrong on all four numbers.
+
+## Control: does the judge reward doubles? No (2026-12-23)
+Four thinner versions of my own map had lost in a row, so I tested the judge. Two versions of a loved human Hard map (39624, bars 16-23): as published (41 cuts, 5 doubles), and with 18 cuts added by hand so both arms play nearly every beat (59 cuts, 21 doubles).
+The judge took the published one, "slight", in the passage and in the whole song: "eight doubles carry no accent and the hands do the same job"; in the original "one arm takes beats 1-2, the other 3-4" and the double at the new section "sounds like an arrival".
+One vote, one song. It says a lost thinning is worth reading for its reasons, not to be waved away as the lean toward the busier side.
