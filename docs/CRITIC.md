@@ -103,3 +103,5 @@ to a number. Kyle's own ratings are the only real calibration, and there is one 
 9 of 11 votes went to the loved map: 7cdf 2-0, 2b874 1-1, 1a0b9 2-0, 1d742 2-0, b99e 1-1, 30560 1-0. Where the loved map had fewer notes (7cdf, 2b874, b99e) it took 4 of 6 votes; where it had more (1a0b9, 1d742, 30560) it took 5 of 5.
 So the judges do better than guessing on clearly good against clearly bad, with a possible lean to the fuller map. Eleven votes is a small sample, and it does not show that they can order two good maps.
 
+## Pairs lean toward the busier passage (2026-12-22)
+A reader with eight bars in front of them sees no reason for restraint. In one pair the judge took the busier version, "clear", then changed the verdict after seeing both whole-song sheets. In the validity test the loved map won 5 of 5 votes where it had more notes and 4 of 6 where it had fewer. When two versions differ in density, give the judge `session.py <id> pace` for both and ask two questions: which passage, and which serves the song. Earlier density verdicts in the log were made without it.

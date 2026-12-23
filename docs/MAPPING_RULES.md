@@ -170,6 +170,8 @@ Expert had two such pairs and Hard one bar three times. After any rewrite, compa
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 
+**M51. Decide density on the whole song, never on a passage.** My second verse (SO TIRED 57-63) had 13 swings a bar, as many as the peak after it, though the first verse has 8. Nobody noticed in a dozen eight-bar pairs. Thinned to 9, it lost the passage "clear" and won the song "slight", from the same judge minutes apart: the busier bars are better bars, the lighter ones make a better song. Read `pace` before and after any change of density. The same kind of section gets a similar weight each time it comes back, and a peak needs something lower in front of it. Thin by letting one hand carry the lead and the other mark; a kick left empty in the middle of a line sounds like a missing note, not a rest.
+
 ## Lights
 
 From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.

@@ -35,6 +35,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert lights 33-36|texture        # your light show on the song's grid (lightview.py reads human ones)
     session.py 1fa93-Expert intent 33-38               # what each note plays; prominent sounds with no note (intent.py)
     session.py 1fa93-Expert stage --palette synthwave --lights club --env BigMirrorEnvironment   (stage.py)
+    session.py 1fa93-Expert pace [17-24]               # the whole map, one line per bar: do its peaks and valleys follow the song?
     session.py 1fa93-Expert export [--install]
     session.py mapset 1fa93-Easy 1fa93-Expert ... [--install]   # one song folder holding every difficulty
 
@@ -1031,6 +1032,10 @@ def main(argv: list[str] | None = None) -> int:
         import armpath as AP
         import strokes as SK
         print(SK.texture(AP.swings(s.zip)))
+    elif cmd == "pace":
+        import pace as PC
+        ap.add_argument("bars", nargs="?")
+        print(PC.report(s, ap.parse_args(rest).bars))
     elif cmd == "rhythm":
         import armpath as AP
         import strokes as SK

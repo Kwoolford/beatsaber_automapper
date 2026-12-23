@@ -84,4 +84,5 @@ Eight such tests so far: 8 of 16 votes for ours (0, 1, 0, 1, 0, 2, 2, 2). A mind
 
 ## Two practical notes
 - `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out.
+- Read the whole song on one page with `session.py <id> pace` before you call a section done: do the peaks and valleys follow the song (M51)? Then ask one fresh reader the same question with only that sheet.
 - To find where to work next, give a fresh reader every section of the map and ask only for the three weakest and why (section ranking). Two readers in opposite orders agree on the bottom, not on the middle.
