@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))
 import session as SE  # noqa: E402
 import songscore as SS  # noqa: E402
+import tempomap as TM  # noqa: E402
 
 OUT = HERE.parent / "outputs" / "study"
 
@@ -52,10 +53,11 @@ class Study(SE.Session):
             notes = [{"b": n["_time"], "x": n["_lineIndex"], "y": n["_lineLayer"], "c": n["_type"], "d": n["_cutDirection"]}
                      for n in d["_notes"] if n["_type"] in (0, 1)]
             arcs, chains = [], []
+        self.clock = TM.beat_clock(d.get("bpmEvents") or [], bpm, g)
         for q in [*notes, *arcs, *chains]:
-            q["b"] = q.get("b", 0) * self.k
+            q["b"] = self.clock(q.get("b", 0))
             if "tb" in q:
-                q["tb"] *= self.k
+                q["tb"] = self.clock(q["tb"])
         self._m = type("M", (), {})()
         self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), g["bpm"]
         self._m.dat = {"sliders": [{"c": 0, "b": 0, "tb": 0, **a} for a in arcs],
@@ -66,7 +68,7 @@ class Study(SE.Session):
 
     def swings(self) -> list[dict]:
         import armpath as AP
-        return [{**x, "b": x["b"] * self.k} for x in AP.swings(self.src, self.diff)]
+        return [{**x, "b": self.clock(x["b"])} for x in AP.swings(self.src, self.diff)]
 
 
 def main() -> int:

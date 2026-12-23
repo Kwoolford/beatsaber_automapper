@@ -88,6 +88,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 import mapedit as ME  # noqa: E402
 import songscore as SS  # noqa: E402
+import tempomap as TM  # noqa: E402
 
 SESSIONS = REPO / "outputs" / "sessions"
 KINDS = ("colorNotes", "bombNotes", "obstacles", "sliders", "burstSliders")
@@ -231,7 +232,8 @@ def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = 
     info = build_info_dat(song_name=title, song_author=artist, bpm=g["bpm"], difficulties=[diff],
                           chroma=False)
     info["_levelAuthorName"] = "agent (beatsaber_automapper toolkit)"
-    dat = {"version": "3.3.0", "bpmEvents": [], "rotationEvents": [], "colorNotes": [], "bombNotes": [],
+    warp = g.get("warp") or []                            # a live band: the map carries its real tempo (tempomap.py)
+    dat = {"version": "3.3.0", "bpmEvents": TM.bpm_events(warp, g["bpm"]), "rotationEvents": [], "colorNotes": [], "bombNotes": [],
            "obstacles": [], "sliders": [], "burstSliders": [], "waypoints": [], "basicBeatmapEvents": [],
            "colorBoostBeatmapEvents": [], "lightColorEventBoxGroups": [], "lightRotationEventBoxGroups": [],
            "lightTranslationEventBoxGroups": [], "basicEventTypesWithKeywords": {}, "useNormalEventsAsCompatibleEvents": True}
@@ -248,7 +250,7 @@ def new(song: str, diff: str = "Expert", name: str | None = None, force: bool = 
     meta = {"song": song, "audio": sc["audio"], "difficulty": diff, "bpm": g["bpm"], "phase": g["phase"],
             "njs": info["_difficultyBeatmapSets"][0]["_difficultyBeatmaps"][0]["_noteJumpMovementSpeed"],
             "offset": info["_difficultyBeatmapSets"][0]["_difficultyBeatmaps"][0]["_noteJumpStartBeatOffset"],
-            "created": now_est()}
+            "created": now_est(), **({"warp": warp} if warp else {})}
     (d / "meta.json").write_text(json.dumps(meta, indent=1))
     (d / "plan.md").write_text(f"# Plan: {audio.stem}, {diff}\n\n(the mapper writes its vision here)\n")
     s = Session(sid)

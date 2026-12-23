@@ -1,0 +1,44 @@
+"""A song on a click keeps its fixed grid; a band that wanders is followed, and the map file plays back in real time."""
+import pathlib
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "agent_mapper"))
+import tempomap as TM  # noqa: E402
+
+
+def _drums(tempo):
+    """Four minutes of kick, snare and eighth hats at `tempo(beat)`; returns hits, beat times."""
+    rng = np.random.default_rng(1)
+    t, beats = .4, []
+    while t < 200:
+        beats.append(t)
+        t += 60 / tempo(len(beats))
+    hits = []
+    for i, (a, b) in enumerate(zip(beats, beats[1:])):
+        hits += [[a + rng.normal(0, .005), "snare" if i % 2 else "kick", 1.0], [a, "hat", .5], [(a + b) / 2, "hat", .5]]
+        if i % 4 == 2:
+            hits.append([(a + b) / 2, "kick", .8])
+    return sorted(hits), np.array(beats)
+
+
+def _grid(bpm, phase=.4):
+    return {"bpm": bpm, "spb": 60 / bpm, "phase": phase, "bar_s": 240 / bpm}
+
+
+def test_a_click_track_is_left_alone():
+    hits, _ = _drums(lambda i: 128)
+    assert TM.track(hits, _grid(128), 200) == ([], 128)
+
+
+def test_a_wandering_band_is_followed_and_written_out():
+    hits, beats = _drums(lambda i: 124 + 5 * np.sin(i / 60))
+    warp, bpm = TM.track(hits, _grid(124), 200)
+    assert warp
+    s = TM.to_straight(warp, beats) * bpm / 60
+    r = s - s[0]
+    assert np.abs(r - np.arange(len(r))).max() < .06                       # every real beat is a whole beat
+    assert np.allclose(TM.to_real(warp, TM.to_straight(warp, beats)), beats, atol=1e-3)
+    back = TM.beat_clock(TM.bpm_events(warp, bpm), bpm, {"bpm": 60, "spb": 1.0, "warp": []})    # file beats to seconds
+    assert np.allclose([back(x) for x in s], beats, atol=2e-3)

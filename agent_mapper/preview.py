@@ -32,7 +32,7 @@ def payload(s) -> dict:
     hjd, jd = jump(float(s.meta["njs"]), float(s.meta["bpm"]), float(s.meta.get("offset", 0.0)))
     d = m.dat
     return {
-        "id": s.id, "bpm": s.meta["bpm"], "spb": spb, "off": s.off, "njs": s.meta["njs"], "hjd": hjd, "jd": jd,
+        "warp": s.meta.get("warp") or [], "id": s.id, "bpm": s.meta["bpm"], "spb": spb, "off": s.off, "njs": s.meta["njs"], "hjd": hjd, "jd": jd,
         "notes": [[n["b"] * spb, n["x"], n["y"], n["c"], n["d"]] for n in sorted(d["colorNotes"], key=lambda n: n["b"])],
         "bombs": [[o["b"] * spb, o["x"], o["y"]] for o in d["bombNotes"]],
         "walls": [[o["b"] * spb, o["d"] * spb, o["x"], o.get("y", 0), o.get("w", 1), o.get("h", 5)] for o in d["obstacles"]],
@@ -118,8 +118,11 @@ function stage(now){const W=cv.width,H=cv.height,hz=H*0.55;
  L=groupLight(4,now);if(L){const gr=g.createRadialGradient(W/2,H*0.85,0,W/2,H*0.85,W*0.45);gr.addColorStop(0,hexA(L[0],0.45*L[1]));gr.addColorStop(1,hexA(L[0],0));g.fillStyle=gr;g.fillRect(0,hz,W,H-hz);}}
 function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}
 addEventListener('resize',resize);resize();
+// the notes live on the song's even clock; a band that wanders has its own (tempomap.py): S = recording to even, R = back
+const bend=(t,a,b)=>{const w=D.warp;if(!w.length)return t;let i=1;while(i<w.length-1&&w[i][a]<t)i++;const p=w[i-1],q=w[i];return p[b]+(t-p[a])*(q[b]-p[b])/(q[a]-p[a]);};
+const S=t=>bend(t,0,1),R=t=>bend(t,1,0);
 const tBar=b=>(D.off+(b-1)*4)*D.spb, barOf=t=>(t/D.spb-D.off)/4+1;
-function seekBar(b){au.currentTime=Math.max(0,tBar(b)-D.hjd*D.spb);}   // the bar's first notes just spawning
+function seekBar(b){au.currentTime=Math.max(0,R(tBar(b)-D.hjd*D.spb));}   // the bar's first notes just spawning
 au.addEventListener('loadedmetadata',()=>seekBar(+document.getElementById('from').value));
 const q=new URLSearchParams(location.search);if(q.has('bar'))document.getElementById('from').value=q.get('bar');
 if(q.has('ahead'))au.addEventListener('loadedmetadata',()=>{au.currentTime+=+q.get('ahead');});   // for screenshots
@@ -129,8 +132,8 @@ const pb=document.getElementById('play');
 pb.onclick=()=>{au.paused?au.play():au.pause();};
 au.onplay=()=>pb.textContent='❚❚ pause'; au.onpause=()=>pb.textContent='▶ play';
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pb.click();}
- if(e.code==='ArrowRight')seekBar(Math.floor(barOf(au.currentTime))+1);
- if(e.code==='ArrowLeft')seekBar(Math.max(1,Math.floor(barOf(au.currentTime))-1));});
+ if(e.code==='ArrowRight')seekBar(Math.floor(barOf(S(au.currentTime)))+1);
+ if(e.code==='ArrowLeft')seekBar(Math.max(1,Math.floor(barOf(S(au.currentTime)))-1));});
 // world: x right, y up, z ahead of the player (m). Notes travel at constant speed: z = (t-now)*speed.
 const speed=()=> (D.jd/2)/(D.hjd*D.spb);
 function P(x,y,z){const W=cv.width,H=cv.height,f=H*0.5*ZOOM;const zz=z+BACK;if(zz<0.05)return null;
@@ -174,9 +177,9 @@ function draw(now){const sp=speed();g.clearRect(0,0,cv.width,cv.height);stage(no
  D.walls.forEach(o=>wall(o,now,sp));D.arcs.forEach(a=>arc(a,now,sp));
  const vis=D.notes.filter(n=>n[0]>lo&&n[0]<hi).sort((a,b)=>b[0]-a[0]);
  D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));}
-function frame(){const now=au.currentTime;draw(now);
+function frame(){const at=au.currentTime,now=S(at);draw(now);
  const b=barOf(now),bi=Math.floor(b),bt=Math.floor((b-bi)*4)+1;
- document.getElementById('pos').textContent=`bar ${bi}.${bt} · ${Math.floor(now/60)}:${(now%60).toFixed(1).padStart(4,'0')}`;
+ document.getElementById('pos').textContent=`bar ${bi}.${bt} · ${Math.floor(at/60)}:${(at%60).toFixed(1).padStart(4,'0')}`;
  requestAnimationFrame(frame);}
 // sheet mode (?sheet=a-b): one still per beat of bars a..b, a bar per row, zoomed on the grid and taken when
 // that beat's notes are 1.5 m from the player (the next beat or so shows behind them); the label is the beat. For reviewing a whole passage in 3D at once (session.py <id> sheet a-b).

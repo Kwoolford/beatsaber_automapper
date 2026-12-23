@@ -39,6 +39,7 @@ import json
 import math
 import pathlib
 import sys
+import zipfile
 
 import numpy as np
 
@@ -74,7 +75,23 @@ def resolve_audio(spec: str) -> pathlib.Path:
     hits = [h for h in hits if h.suffix.lower() in (".ogg", ".egg", ".mp3", ".wav", ".flac")]
     if hits:
         return hits[0]
-    raise FileNotFoundError(f"no audio for {spec!r} (give a path, or a name in data/eval_songset)")
+    zips = sorted((REPO / "data" / "topmaps").glob(f"{spec}_*.zip"))
+    if zips:
+        return _song_from_map(zips[0], spec)
+    raise FileNotFoundError(f"no audio for {spec!r} (give a path to an audio file, the name of a song in data/test_songs or "
+                            "data/eval_songset, or the id of a map in data/topmaps)")
+
+
+def _song_from_map(path: pathlib.Path, sid: str) -> pathlib.Path:
+    """Only the song out of a published map, into data/test_songs: nothing of its notes is read or shown."""
+    with zipfile.ZipFile(path) as z:
+        info = json.loads(z.read(next(n for n in z.namelist() if n.lower().split("/")[-1] == "info.dat")).decode("utf-8-sig"))
+        name = pathlib.PurePosixPath(info["_songFilename"]).name
+        src = next(n for n in z.namelist() if n.endswith(name))
+        out = REPO / "data" / "test_songs" / f"{sid}{pathlib.PurePosixPath(name).suffix.lower()}"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(z.read(src))
+    return out
 
 
 # ───────────────────────────────────────────────────────────── building
@@ -232,6 +249,25 @@ def refit_on_drums(g: dict, hits: list) -> tuple[dict, str]:
     return g, note
 
 
+def bar_levels(st: dict, m, bar_t: list, mix_db=None, fdb: dict | None = None) -> dict:
+    """Loudness per bar between the bar lines `bar_t` (seconds in the recording): each stem's level and the song's energy."""
+    # levels: each stem's loudness per bar, relative to the mix in that bar
+    from stemcache import SR
+    mix_db = _frame_db(m) if mix_db is None else mix_db
+    fdb = fdb or {k: _frame_db(v) for k, v in st.items()}
+    n_bars = len(bar_t) - 1
+    mix_bar = [_span_db(mix_db, max(bar_t[i], 0), bar_t[i + 1], SR) for i in range(n_bars)]
+    top = np.percentile(mix_bar, 98)
+    # In a near-silent bar "vs the mix" would compare noise with noise, so the reference never
+    # drops below 30 dB under the song's loud bars. (At 40 dB, 1f913's silent bar 1 showed an F1 hum
+    # ~70 dB down on all ten pitched stems as if it were playing.)
+    ref = [max(v, top - 30) for v in mix_bar]
+    levels = {k: [round(_span_db(fdb[k], max(bar_t[i], 0), bar_t[i + 1], SR) - ref[i], 1)
+                  for i in range(n_bars)] for k in st}
+    energy = [int(np.clip(round(9 * 10 ** ((v - top) / 20)), 0, 9)) for v in mix_bar]
+    return {"levels": levels, "energy": energy, "top": float(top)}
+
+
 def build(audio: pathlib.Path, force: bool = False) -> dict:
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / f"{audio.stem}.json"
@@ -261,19 +297,10 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
             "bar_s": g["bar_s"], "beats_per_bar": 4, "n_bars": n_bars,
             "source": "constant-tempo fit (brief.py" + refit + "); 4/4 assumed; no tempo changes tracked"}
 
-    # levels: each stem's loudness per bar, relative to the mix in that bar
     mix_db = _frame_db(m)
     fdb = {k: _frame_db(v) for k, v in st.items()}
-    bar_t = [g["phase"] + i * g["bar_s"] for i in range(n_bars + 1)]
-    mix_bar = [_span_db(mix_db, max(bar_t[i], 0), bar_t[i + 1], SR) for i in range(n_bars)]
-    top = np.percentile(mix_bar, 98)
-    # In a near-silent bar "vs the mix" would compare noise with noise, so the reference never
-    # drops below 30 dB under the song's loud bars. (At 40 dB, 1f913's silent bar 1 showed an F1 hum
-    # ~70 dB down on all ten pitched stems as if it were playing.)
-    ref = [max(v, top - 30) for v in mix_bar]
-    levels = {k: [round(_span_db(fdb[k], max(bar_t[i], 0), bar_t[i + 1], SR) - ref[i], 1)
-                  for i in range(n_bars)] for k in st}
-    energy = [int(np.clip(round(9 * 10 ** ((v - top) / 20)), 0, 9)) for v in mix_bar]
+    lv = bar_levels(st, m, [g["phase"] + i * g["bar_s"] for i in range(n_bars + 1)], mix_db, fdb)
+    levels, energy, top = lv["levels"], lv["energy"], lv["top"]
 
     stems_out: dict[str, dict] = {}
     stems_out["drums"] = {"kind": "drums", "fields": ["t", "piece", "vel"], "hits": drum_hits}
@@ -335,6 +362,8 @@ def load(spec: str, force: bool = False) -> dict:
         sc["stems"][k]["lead"] = v
     sc["heard"] = d["heard"]
     sc["grid"]["phase"] = round(sc["grid"]["phase"] + d["phase_fix"], 4)      # the fit runs 16-30 ms early
+    import tempomap
+    sc = tempomap.retime(sc, audio, CACHE)
     _seat_beat(sc)
     return sc
 
@@ -689,8 +718,9 @@ def listen(audio: pathlib.Path, sc: dict, stem: str, b0: int, b1: int) -> pathli
     import soundfile as sf
     from stemcache import SR, mix, stems_deformer
     y = mix(audio) if stem == "mix" else stems_deformer(audio)[stem]
-    t0 = max(bar_start(sc, b0), 0)
-    t1 = bar_start(sc, b1 + 1)
+    import tempomap
+    w = sc["grid"].get("warp") or []                    # the recording's own time
+    t0, t1 = (float(tempomap.to_real(w, x)) for x in (max(bar_start(sc, b0), 0), bar_start(sc, b1 + 1)))
     LISTEN.mkdir(parents=True, exist_ok=True)
     p = LISTEN / f"{audio.stem}_{stem}_bars{b0}-{b1}.wav"
     sf.write(str(p), y[int(t0 * SR):int(t1 * SR)], SR)

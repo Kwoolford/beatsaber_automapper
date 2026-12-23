@@ -61,7 +61,7 @@ def _pitches(y: np.ndarray, sr: int, on: np.ndarray) -> list[int]:
 HUMAN_LAG = 0.0025       # top mappers' notes sit 2-5 ms after the drum attack (1f8d6 1f913 1f767 1f333, 2026-12-22)
 
 
-def phase_fix(drums: np.ndarray, sr: int, grid: dict) -> float:
+def phase_fix(drums: np.ndarray, sr: int, grid: dict, clock=lambda t: t) -> float:
     """Seconds to add to the grid's phase so it sits where top mappers put it: on the drum attacks.
 
     brief.py's fit runs 16-30 ms early (it follows onset-strength peaks, which lead the attack), so every
@@ -76,13 +76,14 @@ def phase_fix(drums: np.ndarray, sr: int, grid: dict) -> float:
     t = np.array([q for j, q in enumerate(on) if j == 0 or q - on[j - 1] > 30]) * h / sr
     if len(t) < 20:
         return 0.0
+    t = clock(t)
     cell = grid["spb"] / 4
     r = (((t - grid["phase"]) / cell + .5) % 1 - .5) * cell
     fix = float(np.median(r))
     return round(fix + HUMAN_LAG, 4) if np.mean(np.abs(r - fix) < 0.012) > 0.7 else 0.0
 
 
-def heard(st: dict, sr: int, grid: dict) -> dict[str, list]:
+def heard(st: dict, sr: int, grid: dict, clock=lambda t: t) -> dict[str, list]:
     """Per bar, each stem's A-weighted level (dB, 0 = the song's loudest stem-bar): how loud it SOUNDS.
 
     Plain RMS calls drums and bass the loudest in nearly every bar, which says nothing about who leads."""
@@ -94,7 +95,7 @@ def heard(st: dict, sr: int, grid: dict) -> dict[str, list]:
         f2 = f ** 2
         ra = 12194 ** 2 * f2 ** 2 / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2))
         pw = (np.abs(Z) ** 2 * (ra ** 2)[:, None]).sum(0)
-        b = np.floor((t - grid["phase"]) / grid["bar_s"]).astype(int)
+        b = np.floor((clock(t) - grid["phase"]) / grid["bar_s"]).astype(int)
         out[k] = [float(10 * np.log10(pw[b == i].mean() + 1e-14)) if (b == i).any() else -140.0 for i in range(n)]
     top = max(map(max, out.values()))
     return {k: [round(max(v - top, -90), 1) for v in x] for k, x in out.items()}
