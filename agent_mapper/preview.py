@@ -216,7 +216,11 @@ function front(t0,t1){const W=cv.width,H=cv.height,k=W/3.5,XX=x=>W/2+x*k,YY=y=>H
  const box=(n,fill)=>{const s=0.2*k;g.save();g.translate(XX(X(n[1])),YY(LAYER[n[2]]));if(n[4]!==8)g.rotate(ANG[n[4]]*Math.PI/180);
   g.globalAlpha=fill?0.55:0.8;g.strokeStyle=g.fillStyle=COL[n[3]];g.lineWidth=1.5;fill?g.fillRect(-s,-s,2*s,2*s):g.strokeRect(-s,-s,2*s,2*s);
   g.fillStyle=fill?'#fff':COL[n[3]];g.beginPath();if(n[4]===8)g.arc(0,0,s*0.3,0,7);else{g.moveTo(-s*0.6,s*0.35);g.lineTo(s*0.6,s*0.35);g.lineTo(0,s*0.85);}g.fill();g.restore();};
- const e=0.03,st=t1-t0;D.notes.forEach(n=>{if(n[0]>t1+e&&n[0]<=t1+st+e)box(n,false);});D.notes.forEach(n=>{if(n[0]>t0+e&&n[0]<=t1+e)box(n,true);});
+ // a chain's links, from its head to the tail cell
+ const links=(o,fill)=>{const [t,x,y,tt,tx,ty,n,c]=o,s=0.13*k;g.globalAlpha=fill?0.9:0.7;g.strokeStyle=g.fillStyle=COL[c];g.lineWidth=1.5;const a=Math.atan2(YY(LAYER[ty])-YY(LAYER[y]),XX(X(tx))-XX(X(x)))+Math.PI/2;
+  for(let i=1;i<n;i++){const u=i/(n-1);g.save();g.translate(XX(X(x)+(X(tx)-X(x))*u),YY(LAYER[y]+(LAYER[ty]-LAYER[y])*u));g.rotate(a);fill?g.fillRect(-s,-s*0.22,2*s,s*0.44):g.strokeRect(-s,-s*0.22,2*s,s*0.44);g.restore();}g.globalAlpha=1;};
+ const e=0.03,st=t1-t0;D.notes.forEach(n=>{if(n[0]>t1+e&&n[0]<=t1+st+e)box(n,false);});
+ D.chains.forEach(o=>{if(o[0]>t0+e&&o[0]<=t1+e)links(o,true);else if(o[0]>t1+e&&o[0]<=t1+st+e)links(o,false);});D.notes.forEach(n=>{if(n[0]>t0+e&&n[0]<=t1+e)box(n,true);});
  for(const c of [0,1]){let last=null;const N=40;g.lineCap='round';for(let i=0;i<=N;i++){const a=tip(c,t0+e+(t1-t0)*i/N);if(!a)break;const p=[XX(a[0]),YY(a[1])];
    if(last){g.strokeStyle=hexA(COL[c],0.35+0.65*i/N);g.lineWidth=(a[2]?6:1.5)*W/230;g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();}last=p;}
   if(last){g.fillStyle='#fff';g.beginPath();g.arc(last[0],last[1],3.4*W/230,0,7);g.fill();g.fillStyle=COL[c];g.beginPath();g.arc(last[0],last[1],2.2*W/230,0,7);g.fill();}g.lineCap='butt';}}
