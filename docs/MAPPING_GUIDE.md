@@ -33,7 +33,10 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Sway | both arms as one body: down right, up right, down left, up left (M44) | runs of doubles, a loud riff in 8ths | `read 2144 28-33` |
 | Chase | both hands cut the same way across, one just behind the other, then both back (M54) | a groove, a loose bass line, pop and funk | `<zip of 3bcb2> motion 26-29` |
 | Stomp and throw | both arms down on 1, 2, 3, one lane further each time, thrown up on 4 (M43) | the bar where the band comes back; once per return | `read 246e1 27` |
-| See-saw | one arm up while the other goes down | driving 8ths, second time round | `read 1fe6d 94` |
+| See-saw | one arm up while the other goes down (S7) | a string of 8th slams, second time round, so the next slam lands; **not** a bar with a 16th run | `read 1fe6d 94` |
+| Tune over beat | one hand owns the tune, height following pitch; the other keeps 1 and 3 (M59) | a hook everyone knows over a steady beat | sealed note `docs/blind/8553.md` |
+| Beat and answer | one arm on the beat, the other a 16th behind it, same direction (M58) | a bass blast or stab that always comes late | sealed note `docs/blind/27e38.md` |
+| Blast | one cut with a tail of links, `chain A H x,y` (M57) | a short sharp sound with space after it; rare outside bass music | `<zip of 27e38> motion 66-69` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
 | Hook | a flat pair out and back, returned to | a sung or played catchphrase | `read 2b1bc 71-74` |
@@ -77,15 +80,16 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 Ask this at every step. When you do something twice by hand, keep a fact in your head, or are surprised by a human map, the toolkit has a gap: fix it, then log it in `TOOLKIT_LOG.md`.
 Known gaps now:
 - Fast or distorted runs have rough pitches.
-- Nothing plays the map: the feel of a passage in motion is inferred, never observed.
+- Nothing plays the map. `motion` models where both sabers travel between cuts; how it feels to a body is still inferred.
+- The drum detector stamps some songs' hits up to 25 ms early. The grid allows for it; do not move notes to follow it.
 - The critic reads notes, not sound, and rates some loved human maps low.
 
 ## How good is a map made this way?
 The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
-Nineteen such tests so far; in the last ten, 11 of 20 votes went to ours. A mindless control lost 0-4, so the question discriminates. But the judges lean toward the busier passage (`CRITIC.md`), and some of those votes may be that. Even on paper over short passages, by readers who cannot hear the song. Nobody has played or heard any of it. No other model has tried this guide yet.
+Twenty-six such tests so far (2026-12-23). Since test 10, 17 of 27 votes went to ours, one or two judges a test. A mindless control lost 0-4, so the question discriminates. But judges lean toward the busier passage and toward tidy, uncrossed arms, and they cannot hear (`CRITIC.md`), so some of those votes are worth less than they look. All of it is on paper, over eight bars at a time. Nobody has played or heard any of it. No other model has tried this guide yet.
 
-## Two practical notes
-- `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out.
+## Practical notes
+- `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out. If its bars feel like half bars or two bars, `--grid try` before you start.
 - Look at `session.py <id> motion a-b`, four bars at a time. Long straight lines from note to note flow. A little curl before a note is a hook: the hand goes past it and comes back (S17).
 - Read the whole song on one page with `session.py <id> pace` before you call a section done: do the peaks and valleys follow the song (M51)? Then ask one fresh reader the same question with only that sheet.
 - To find where to work next, give a fresh reader every section of the map and ask only for the three weakest and why (section ranking). Two readers in opposite orders agree on the bottom, not on the middle.
