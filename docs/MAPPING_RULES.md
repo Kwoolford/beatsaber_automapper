@@ -169,7 +169,7 @@ Repeated, it is stiff: the hands land from almost no height. SO TIRED bar 57 had
 Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.
 *Counter-example:* deleting notes from the harder map leaves hands with broken paths.
 
-**M48. Both arms swaying sideways needs quarter notes.** →→ ←← →→ on quarters is the most remembered movement in my SO TIRED Expert+ (bars 77-78, named by several readers). The same sway on 8ths, set between straight down cuts, lost 0-2:
+**M48. Both arms swaying sideways *together* needs about 0.3 s per hand** (quarters in SO TIRED; 3bcb2 does it on 8ths at 104 BPM, 0.29 s, with one hand chasing the other: M54). →→ ←← →→ on quarters is the most remembered movement in my SO TIRED Expert+ (bars 77-78, named by several readers). The same sway on 8ths, set between straight down cuts, lost 0-2:
 the left wrist gets no time to turn into →, and nothing in the music turned sideways there. Give it room, and a reason (a word, a held chord).
 
 **M49. Check for bars you have already written.** Two bars that sit four apart look different in a packet that holds only one of them. I replaced a copy of bar 26 with what turned out to be an exact copy of bar 28, and two judges praised it.
@@ -180,6 +180,11 @@ Mine went inside .64 of the time (`10↓` left, `20↓` right), out .16, across 
 other crosses in .37 of its cuts if the first is in its **outer** lane, .24 if it is itself across, .07 if it is inside. *What to do:* send the resting hand out (`00`, `30`) or across, and give the other the
 middle. "Only cross while the other hand is high" is **refuted**: top maps cross .30 then, .22 when it is low. Below Expert+ the inner lane is normal (.48 Expert, .58 Hard, .60 Normal, .72 Easy).
 *Human examples:* `session.py <zip of 1f8d6> view 33-40`, `39624 41-48`, `3bcb2 49-56`. A habit to notice, not a share to fill.
+
+**M54. A groove moves the whole body one way, then the other.** Blind test 22, lost ("clean but generic"). Both hands cut the *same* way across the field, one an 8th or a 16th behind the other, then both come back:
+`L10← R11← · R31→ L30→ · L10↖ R11↙`. Of neighbouring cuts by different hands, .12 go the same way across in the median top map (.04-.21), .27 in 3bcb2, the most of all 35. Use it where the song *grooves*
+(funk, pop, a loose bass line), a figure of about six cuts, varied in the next bar, repeated, then dropped. *Human examples:* `session.py <zip of 3bcb2> motion 26-29`, `1f8d6 33-40`, `246e1`.
+**M55. When an instrument leaves, take notes away first; keep the doubles for its return.** The bass drops out in 3bcb2 bar 29: the human goes to one hand. I stomped four doubles there and the return had no weight left. (Not the same as drums dropping out under a loud lead: there the lead keeps playing, and so do you.)
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 

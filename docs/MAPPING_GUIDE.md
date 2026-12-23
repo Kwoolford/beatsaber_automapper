@@ -31,6 +31,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Together | both arms the same way on 8ths or quarters | choruses, riffs, dance beats | `read 2144 28-33` |
 | Parallel sweep | L 2,0 ↘ with R 3,1 ↘, then both up and leaning back | riff accents, side-to-side groove | `read 2144 30-31` |
 | Sway | both arms as one body: down right, up right, down left, up left (M44) | runs of doubles, a loud riff in 8ths | `read 2144 28-33` |
+| Chase | both hands cut the same way across, one just behind the other, then both back (M54) | a groove, a loose bass line, pop and funk | `<zip of 3bcb2> motion 26-29` |
 | Stomp and throw | both arms down on 1, 2, 3, one lane further each time, thrown up on 4 (M43) | the bar where the band comes back; once per return | `read 246e1 27` |
 | See-saw | one arm up while the other goes down | driving 8ths, second time round | `read 1fe6d 94` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
