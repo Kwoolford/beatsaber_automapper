@@ -267,6 +267,10 @@ and let every bar of the payoff be bigger than the last. Keep the drum arm in it
 physical for a bar, then becomes a machine. The guitar changes and my arms don't." The one that won has a drummer arm on the pulse and a guitarist arm on the accents, which then trade. A callback works as one moment (a bar, a slam), not as a texture.
 Weight belongs at the end: a slam with both arms, a lift and a last slam on the held notes beat one arm swooping alone.
 
+**M70. The movement comes before the pitch.** Told to let the riff follow the guitar, I moved it up and to the outer lane while the notes were high. It lost, 6.5 against 7: "more wrist than shoulder". The older figure sweeps across the body and is worth more
+than an exact height. Follow the pitch inside a movement that uses the whole arm, never instead of it. In the same round one arm sawing steady eighths for three bars lost to two arms trading phrases ("on autopilot"): a clear job still has to be fun.
+What won: mirroring a returning bar (31 is 29 from the other side), and a slam with stacks into a hand-to-hand run that stops dead (32).
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing

@@ -293,3 +293,8 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - Next: 74-80 (bring back bar 9's slams and 29's opposing arms, larger), 88 as the sequel to the bar 8 shred, 83 (same staircase as 71), then 12, 14, 30. Then the same for the other four difficulties.
 - **Finale (73-89), blind with two players' films:** my heavier chorus lost (7 against 7.5) but its ending won (M69). Kept: the old 73-80 and the new 83 and 88-89. That mix has not been judged.
 - Next: a real climax at 83-84, then 12, 14 and 30; then a second whole-song critique; then the other four difficulties.
+- 12 and 14 now rhyme with the jobs swapped, 30 previews the section B riff, 84 is a slam, a hang and a wider slam. **Second whole-song critique: 6/10 again**, by a judge who did not know the first mark. Local wins have not moved the whole song. Weakest: 42-55 (one rhythm, one place), 26-32,
+  66-70 with 74-76 and 79-83 (hands a sixteenth apart in the same lanes, accents vanish), 33-36, 85-87 going slack before 88.
+- **25-32 and 41-55, blind:** my rewrites of 26-28 and 42-47 lost (M70); the mirrored 31 and the slam and run in 32 won. The mix is in the map and has not been judged.
+- `playthrough.py` can now run both players at once (they used to share a folder and collide).
+- Next: 66-70, 74-76 and 79-83 as two-bar sentences (a run, then both arms on the kick and snare; the full stream only in 71 and 83); wind 85-87 up into 88; break the 42-55 riff for a real guitar lick every fourth bar. Then the other four difficulties.

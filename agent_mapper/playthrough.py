@@ -38,7 +38,7 @@ def play(a) -> None:
     np.random.seed(a.player)
     torch.manual_seed(a.player)
     models = G.load_models(str(HOME / "models/pretrained.pkl"))
-    key = "LOCAL" + hashlib.sha1(zp.read_bytes()).hexdigest()[:20].upper()
+    key = "LOCAL" + hashlib.sha1(zp.read_bytes() + b"player%d" % a.player).hexdigest()[:20].upper()
     local = HOME / G.BEATSAVER_DIR / f"{key}.zip"
     local.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(zp, local)
