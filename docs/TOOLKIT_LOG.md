@@ -291,3 +291,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Whole-song critique with films: 6/10** (I had said 7.5). Weakest, worst first: 42-47 with 52-55, 74-80, 33-34, 83-84 with 87-88; also 12, 14, 30.
 - **42-55 rebuilt on one motif** (M68): blind, 7 against 5.5. Afterwards three hooked wrists, a repeated bar and the payoff's growth were fixed. **33-34** now hang in arcs until the drums return. Neither of those has been judged.
 - Next: 74-80 (bring back bar 9's slams and 29's opposing arms, larger), 88 as the sequel to the bar 8 shred, 83 (same staircase as 71), then 12, 14, 30. Then the same for the other four difficulties.
+- **Finale (73-89), blind with two players' films:** my heavier chorus lost (7 against 7.5) but its ending won (M69). Kept: the old 73-80 and the new 83 and 88-89. That mix has not been judged.
+- Next: a real climax at 83-84, then 12, 14 and 30; then a second whole-song critique; then the other four difficulties.

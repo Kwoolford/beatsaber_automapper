@@ -140,3 +140,6 @@ evidence either way. The older mixed rounds (r3-r14, t3-t6, cal1-2) were not run
 "Stay away from automated scripts testing and judge based on how you feel, or how the subagent feels." So: no edits to reach a count or a share, and no verdict from one. Give the judge both films (`playthrough.py film`, copied into the
 packet as `film_A.png` and `film_B.png`) and ask for the body: play each bar in your head, what do your arms do, power, flow, boredom, fatigue, surprise; can you name each arm's intent; best and worst moment; a mark out of 10 where 10 is the best mappers;
 what separates it from 9.5. The first judge asked this way gave 6.5 and the most useful notes so far: "the idea is good but undersold", "the solos ignore the guitar's accents", "68 fizzles".
+
+**Films: show both players.** The simulated player is repeatable, but a pattern can throw one player off for the rest of the song while the other copes. Play the map with `--player 0` and `--player 1`, put both films of both versions in the packet,
+and tell the judge that a miss is a hint, not a verdict. Never pick the player that flatters your version.

@@ -263,6 +263,10 @@ riff, and I had written fourteen different bars. Rewritten with one figure (1, 1
 7 against 5.5, "I know it by bar 43", "a payoff I saw coming". Find the bar the critics can already name and build the section from it. Limits it named: one rhythm for fourteen bars is about two too many, so change the ending every second bar,
 and let every bar of the payoff be bigger than the last. Keep the drum arm in its own outer lane, or its block hides the riff's when it crosses.
 
+**M69. Bigger is not both arms on everything.** For the last chorus of SO TIRED (74-76, 79-80) I brought back the slams of bar 9 and the opposing arms of bar 29 and ran them through every eighth. It lost to the older version, 7 against 7.5: "loud and
+physical for a bar, then becomes a machine. The guitar changes and my arms don't." The one that won has a drummer arm on the pulse and a guitarist arm on the accents, which then trade. A callback works as one moment (a bar, a slam), not as a texture.
+Weight belongs at the end: a slam with both arms, a lift and a last slam on the held notes beat one arm swooping alone.
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing
