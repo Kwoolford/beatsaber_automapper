@@ -33,7 +33,35 @@ def swings(path: pathlib.Path, diff: str | None = None) -> list[dict]:
     rows = [x for x in rows if diff in (None, x["diff"])]
     if not rows:
         raise RuntimeError(f"no swings for {diff or 'any difficulty'} in {path}: {r.stderr[-300:]}")
-    return rows[-1]["swings"]
+    sw = rows[-1]["swings"]
+    back = _file_beats(path, rows[-1]["diff"])
+    return [{**x, "b": back(x["b"])} for x in sw] if back else sw
+
+
+def _file_beats(path: pathlib.Path, diff: str):
+    """The analyzer gives a swing's time as seconds x the map's base BPM. With tempo events that is not the note's beat:
+    the function that turns it back into one, or None when the map has a single tempo."""
+    import zipfile
+
+    import numpy as np
+    z = zipfile.ZipFile(path)
+    names = {n.lower().rsplit("/", 1)[-1]: n for n in z.namelist()}
+    info = json.loads(z.read(names["info.dat"]).decode("utf-8-sig"))
+    f = next((b["_beatmapFilename"] for s in info.get("_difficultyBeatmapSets", []) if s["_beatmapCharacteristicName"] == "Standard"
+              for b in s["_difficultyBeatmaps"] if b["_difficulty"] == diff), None)
+    ev = json.loads(z.read(names[f.lower()]).decode("utf-8-sig")).get("bpmEvents") if f else None
+    ev = sorted((e.get("b", 0.0), e["m"]) for e in ev or [] if e.get("m"))
+    base = info["_beatsPerMinute"]
+    if all(abs(m - base) < 1e-3 for _, m in ev):
+        return None
+    if ev[0][0] > 0:
+        ev.insert(0, (0.0, base))
+    ev.append((ev[-1][0] + 9000.0, ev[-1][1]))
+    beat, at = [ev[0][0]], [0.0]
+    for (b0, m), (b1, _) in zip(ev, ev[1:]):
+        beat.append(b1)
+        at.append(at[-1] + (b1 - b0) * base / m)
+    return lambda b: float(np.interp(b, at, beat))
 
 
 def text(sw: list[dict], off: float, addr, b0: int, b1: int) -> str:
