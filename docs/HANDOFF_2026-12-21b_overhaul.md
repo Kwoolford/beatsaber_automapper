@@ -1,5 +1,5 @@
-> **RESUME HERE (2026-12-23, evening).** Judge by feel, not by counts (`CRITIC.md`, "Judge by feel"). Robo-Saber is installed; watch every edit with `playthrough.py`. Expert+ is about 6-6.5/10 by a critic who saw all of it; the work list is
-> the last "Next" line of `TOOLKIT_LOG.md`. Nothing is installed in the game or shown to Kyle.
+> **RESUME HERE (2026-12-23, 16:55 EST).** Judge by feel, not by counts (`CRITIC.md`, "Judge by feel"); watch every edit with `playthrough.py`, both players. Rules are at M70. The critic's mark is not a gate: it gave our Expert+ and a loved human map the same 6/10.
+> Use it for where, why, and old against new. Work list: the last "Next" line of `TOOLKIT_LOG.md` (66-70, 74-76, 79-83 as sentences, with sideways travel; 85-87 winding up; a riff break every fourth bar), then the other four difficulties. Nothing is installed in the game or shown to Kyle.
 
 > **Older note (2026-12-23, 16:10 EST).** Nothing is installed or shown to Kyle; not at 9.5 (about 7.5 for Expert+, lower for the rest). Rules are at M67. Start with `docs/MAPPING_GUIDE.md`.
 > 1. **Judge the whole Expert+ again** (pair, with pace sheets): 48-51 are new (stacks, won "clear"), and 26, 28, 53-54, 83 and the walls have not been judged. Then lighten 67 and 71, and raise 82.

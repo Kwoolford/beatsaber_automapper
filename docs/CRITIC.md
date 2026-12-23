@@ -143,3 +143,7 @@ what separates it from 9.5. The first judge asked this way gave 6.5 and the most
 
 **Films: show both players.** The simulated player is repeatable, but a pattern can throw one player off for the rest of the song while the other copes. Play the map with `--player 0` and `--player 1`, put both films of both versions in the packet,
 and tell the judge that a miss is a hint, not a verdict. Never pick the player that flatters your version.
+
+**A mark out of 10 is not a gate (2026-12-23).** The whole-song critique gave SO TIRED Expert+ 6/10 twice. The same prompt then gave **6/10** to 2ab5b (Handclap, Expert+), a curated map that 98% of players liked, and called two of its choruses boring. One control is a small
+sample, and the songs differ, but it is enough to say that this critic does not separate our map from a loved one, in either direction: it does not prove ours is as good, and a low mark does not prove it is poor. Use the critic for *where* and *why*, and for old against
+new. Never quote its mark as the map's quality, and never wait for a 9.5 from it. Only a person playing the map can say that.

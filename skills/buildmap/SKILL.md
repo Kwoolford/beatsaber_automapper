@@ -46,6 +46,7 @@ Read your own map first, bar by bar, as the player who will complain about it. W
 Then ask a reader who has not seen your reasons, if you are allowed to start one. One at a time is enough.
 - **Old against new:** `critic.py pair OUT ID@112 ID 33-41`, and hand over `OUT/ASK.md`.
 - **Where to work next:** give them only the `pace` sheet and ask what should be thinner and what bigger.
+- **Watch it played:** `agent_mapper/playthrough.py`, both players. Give the reader both films. Judge by feel, not by counts. The reader's mark out of 10 is not a gate: a loved human map got the same 6 as ours (`docs/CRITIC.md`).
 - **Against the best:** a blind pair with the human map of a song you have not opened (`docs/CRITIC.md`).
 
 A reader finds places to look. You decide. They favour the busier passage, so let them see the whole song before they choose between densities.

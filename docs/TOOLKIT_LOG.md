@@ -298,3 +298,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **25-32 and 41-55, blind:** my rewrites of 26-28 and 42-47 lost (M70); the mirrored 31 and the slam and run in 32 won. The mix is in the map and has not been judged.
 - `playthrough.py` can now run both players at once (they used to share a folder and collide).
 - Next: 66-70, 74-76 and 79-83 as two-bar sentences (a run, then both arms on the kick and snare; the full stream only in 71 and 83); wind 85-87 up into 88; break the 42-55 riff for a real guitar lick every fourth bar. Then the other four difficulties.
+- **Control for the whole-song critique:** 2ab5b (curated, 98%) also got 6/10 (`CRITIC.md`, last section). What I saw in its film and not in ours: flat sideways sweeps through the middle row as ordinary travel, in many bars. Ours travels mostly down and up, and keeps sideways cuts for 58, 60 and 77. Seen by eye in one map; worth trying in 66-70 and 79-83.

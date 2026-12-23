@@ -42,6 +42,7 @@ python agent_mapper/session.py <id> pace               # the whole map on one pa
 python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33
 python agent_mapper/session.py <id> motion 33-36        # PNG: both sabers BETWEEN the notes, a still per eighth. Best single view for smoothness
+$PY agent_mapper/playthrough.py play <map.zip> ExpertPlus --out DIR --player 0|1   # a simulated player plays it (needs Robo-Saber and its own Python, see the file), then: film DIR/p0.npz 33-36 --bpm B --phase P
 python agent_mapper/session.py <id> sheet 33-38         # PNG: the player's view, one still per beat (review in 3D)
 python agent_mapper/session.py <id> stage --palette synthwave --lights club --env BigMirrorEnvironment
 python agent_mapper/session.py <id> export --install       # one difficulty as its own song folder
