@@ -27,7 +27,7 @@ Work from the repository this file lives in (`dirname "$(readlink -f SKILL.md)"`
 |---|---|---|
 | Listen | read the bars; say what the most important sound is in each | `songscore.py SONG --bars 17-20` |
 | Borrow an eye | read one human passage that moves the way you want | `strokes.py read 2144 28-33`, the table in the guide |
-| Type | 2-4 bars, each cut with its sound: `33.1.0 L10↓ R20↓ kick` | `session.py ID do --file f.txt --why "the idea"` |
+| Type | 2-4 bars, each cut with its sound: `33.1.0 L10↓ R20↓ kick`; `R20+21↓` is a one-arm stack, an accent (M66) | `session.py ID do --file f.txt --why "the idea"` |
 | Read back | bar by bar against the instruments: what is heard here, does a hand play it, where does the arm come from? Look at `motion`: long straight lines flow, little curls are hooks | `view`, `motion 17-20`, `sheet` |
 | Second look | go through every line; decide, don't obey | `check 17-20`, `intent 17-20`, `hands 17-20` |
 | Light | on the notes, with the section's colour | `@17.1.0 left+back fL cut2`, then `lights 17-20` |
