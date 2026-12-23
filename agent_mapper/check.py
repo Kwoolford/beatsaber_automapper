@@ -24,6 +24,7 @@ WRIST = {"ExpertPlus": (.03, .09, .17), "Expert": (.05, .12, .20), "Hard": (.08,
 TRUE = {"ExpertPlus": (.39, .53, .65), "Expert": (.40, .48, .59), "Hard": (.37, .45, .57), "Normal": (.25, .48, .70), "Easy": (.21, .35, .52)}
 SAME = {"ExpertPlus": (.38, .52, .65), "Expert": (.46, .61, .85), "Hard": (.57, .66, .75), "Normal": (.53, .86, 1.0), "Easy": (.44, .73, 1.0)}
 INNER = {"ExpertPlus": (.22, .31, .56), "Expert": (.35, .48, .63), "Hard": (.33, .58, .72), "Normal": (.45, .60, .76), "Easy": (.53, .72, .91)}
+SNARE = {"ExpertPlus": (0, .06, .22), "Expert": (.02, .11, .34), "Hard": (.04, .13, .36), "Normal": (.09, .15, .39), "Easy": (.17, .33, .51)}
 CUTS = {"ExpertPlus": (16, 23, 33), "Expert": (14, 19, 26), "Hard": (10, 15, 21), "Normal": (8, 12, 17), "Easy": (6, 9, 14)}
 
 
@@ -35,6 +36,17 @@ def dark_flashes(m) -> dict[float, list[str]]:
         if e["et"] in GROUP and e["i"] in (2, 3, 6, 7, 10, 11) and not any(round(e["b"] * 16) + k in at for k in range(-4, 5)):
             out.setdefault(e["b"], []).append(GROUP[e["et"]])
     return out
+
+
+def bare_snares(notes: list[dict], off: float, sc: dict, b0: int = 1, b1: int = 10**6) -> tuple[int, list[int]]:
+    """(loud snares on 2 and 4, the 16ths of those nobody cuts), counting only bars the map plays in."""
+    g, q = sc["grid"], [round((n["b"] - off) * 4) for n in notes]
+    cut, per = set(q), {}
+    for x in q:
+        per[x // 16] = per.get(x // 16, 0) + 1
+    sn = {round((h[0] - g["phase"]) / g["spb"] * 4) for h in sc["stems"].get("drums", {}).get("hits", []) if h[1] == "snare" and h[2] > .6}
+    sn = sorted(x for x in sn if x % 16 in (4, 12) and per.get(x // 16, 0) >= 4 and b0 <= x // 16 + 1 <= b1)
+    return len(sn), [x for x in sn if x not in cut]
 
 
 def idle(sw: list[dict], spb: float) -> list[tuple[float, float, int]]:
@@ -101,6 +113,10 @@ def report(s, bars: str | None = None) -> str:
             same = both[0] / sum(both)
             out.append(f"doubles with both arms up or both down {same:.2f}, one up one down {both[1] / sum(both):.2f} (same way in whole top maps {of(SAME)})"
                        + (" <- if every double is a slam, none is an accent: shift one hand by a cut (S7)" if same > SAME[s.meta["difficulty"]][2] else ""))
+        n, bare = bare_snares(m.notes, s.off, s.score, b0, b1)
+        if n >= 6:
+            out.append(f"loud snares on 2 and 4 with no cut {len(bare)} of {n} (share in whole top maps {of(SNARE)})"
+                       + (": " + ", ".join(f"{x // 16 + 1}.{x % 16 // 4 + 1}.0" for x in bare[:14]) + ("; a choice, or a hole with an arm idle?" if bare else "") if bare else ""))
         out.append(f"exact reversals {ST.reversals(part):.2f} (whole top maps {of(TRUE)})")
         out.append(f"wrist turns of 50° or more {sum(x['rot'] >= 50 for x in part) / len(part):.2f} of swings (whole top maps {of(WRIST)}): some are normal")
     return "\n".join(out)

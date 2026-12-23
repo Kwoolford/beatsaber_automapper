@@ -43,3 +43,10 @@ def test_sections_keep_their_times_on_the_new_grid():
 def test_nonsense_is_refused(bad):
     with pytest.raises(SystemExit):
         H.parse(bad)
+
+
+def test_a_snare_nobody_cuts_is_listed():
+    import check as C
+    sc = {"grid": {"phase": 0.0, "spb": .5}, "stems": {"drums": {"hits": [[.5, "snare", 1.0], [1.5, "snare", 1.0], [2.5, "snare", 1.0]]}}}
+    notes = [{"b": b} for b in (0, 1, 2, 2.5)]              # bar 1 plays, cuts 2 but not 4; bar 2 is empty, so its snare does not count
+    assert C.bare_snares(notes, 0.0, sc) == (2, [12])
