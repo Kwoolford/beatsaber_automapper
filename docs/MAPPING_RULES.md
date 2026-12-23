@@ -172,6 +172,11 @@ Expert had two such pairs and Hard one bar three times. After any rewrite, compa
 
 **M51. Decide density on the whole song, never on a passage.** My second verse (SO TIRED 57-63) had 13 swings a bar, as many as the peak after it, though the first verse has 8. Nobody noticed in a dozen eight-bar pairs. Thinned to 9, it lost the passage "clear" and won the song "slight", from the same judge minutes apart: the busier bars are better bars, the lighter ones make a better song. Read `pace` before and after any change of density. The same kind of section gets a similar weight each time it comes back, and a peak needs something lower in front of it. Thin by letting one hand carry the lead and the other mark; a kick left empty in the middle of a line sounds like a missing note, not a rest.
 
+**M52. A build adds notes; it does not reach further.** In 73 places where a song climbs over four bars, the best mappers add about 2.5 swings a bar between the first two bars and the last two, and they add in 82% of them (40% where the loudness is level). Reach, outer lanes and arcs barely move, doubles and top-row cuts only a little. Read `strokes.py read 246e1 1-5`: one lone cut a bar, then two, then both hands in 8ths as the band arrives. So a crescendo is one hand that keeps thickening while the other joins, not a louder-looking version of the same bar.
+The other way to do it, in about one build in five, is to **take notes away just before the hit**: The Phoenix, `study.py 32693 69-70 --diff ExpertPlus`, hammers doubles for a bar, then holds one long sweep while the voice hangs alone. Use it once.
+
+**M53. Hands do not trace the tune.** When the lead melody rises, the next same-way cut lands higher 52% of the time (55% in clear runs of four or more notes) against 50% by chance, over 22 top maps. A climbing line up the grid is a device for one moment you want seen, never a way to choose cells. The pitch reading is rough, so the true figure may be a little higher; it is not a rule either way.
+
 ## Lights
 
 From 32 top maps with classic light events (`lightview.py`), measured, plus passages read in 1f913, 1f333, 32693, 47764 and 3dbbe.

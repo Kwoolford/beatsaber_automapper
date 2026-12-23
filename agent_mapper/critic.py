@@ -2,7 +2,11 @@
 """CRITIC PACKETS — anonymous passages for a separate critique agent (docs/CRITIC.md).
 
     python agent_mapper/critic.py OUT spec [spec ...]       spec = kind:id:diff:bars[:title words]
-        kind = session (outputs/sessions/<id>) or human (data/topmaps/<id>_*)
+        kind = session (outputs/sessions/<id>, or <id>@112 for the map after step 112) or human (data/topmaps/<id>_*)
+    python agent_mapper/critic.py pair OUT ID@112 ID 33-41 [--flip OTHER]
+        two versions of one session as a blind pair: A and B in random order, the whole-song pace sheet of each, and
+        ASK.md, the question to hand to the judge. --flip OTHER makes the second judge's copy, with the slots of the
+        pair in folder OTHER swapped.
 
 Writes OUT/<letter>.txt (song rows + notes, wrist rolls) and OUT/<letter>.png (arm path), in shuffled order, with no
 names, sources or reasons in them. The key goes to OUT.key.json beside the folder: never show it to the critic.
@@ -34,7 +38,65 @@ def packet(kind: str, sid: str, diff: str, bars: str):
     return view + "\n\nWRIST ROLLS\n" + roll, (sw, s.off, b0, b1)
 
 
+ASK = """# Judge one blind pair
+Two versions, A and B, of bars {bars} of the same {diff} Beat Saber map for the same song. The letters carry no meaning.
+Open only the files in this folder. Do not look for a key, and do not change any file.
+
+How to read `A.txt` and `B.txt`: each bar has 16 columns (16ths). The instrument rows show what sounds. The `L map` and
+`R map` rows show the cuts: column 0-3, row 0 (bottom) to 2 (top), arrow, then F or B for forehand or backhand; `(` and `)`
+start and end an arc. Addresses are bar.beat.sub, sub 0-3. The PNGs show each arm's path.
+
+1. **The passage.** Imagine playing both to the music, as someone who plays {diff} well. Which is more enjoyable, which
+   expresses the music better, which is more comfortable? Choose one, and say how large the difference is: negligible,
+   slight, clear or large. Name the two or three moments that decided it.
+2. **The song.** Only then read `pace_A.txt` and `pace_B.txt`: the whole map, one line per bar. Which version serves the
+   whole song better, and how large is that difference? Does it change your choice?
+3. The worst moment in each version, with its address, and what you would do there instead.
+
+Be blunt. Under 350 words.
+"""
+
+
+def pair(argv: list[str]) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(prog="critic.py pair")
+    ap.add_argument("out")
+    ap.add_argument("old")
+    ap.add_argument("new")
+    ap.add_argument("bars")
+    ap.add_argument("--flip", help="folder of the pair whose slots to swap")
+    a = ap.parse_args(argv)
+    import pace as PC
+    out = pathlib.Path(a.out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} already holds something; choose a new folder")
+    out.mkdir(parents=True, exist_ok=True)
+    order = [a.old, a.new]
+    if a.flip:
+        was = json.loads(pathlib.Path(a.flip.rstrip("/") + ".key.json").read_text())
+        order = [was["B"], was["A"]]
+        if set(order) != {a.old, a.new}:
+            raise SystemExit(f"{a.flip} is a pair of {was['A']} and {was['B']}, not of these two")
+    else:
+        random.SystemRandom().shuffle(order)
+    diff = SE.Session(a.new).meta["difficulty"]
+    for L, sid in zip("AB", order):
+        s = SE.Session(sid)
+        txt, d = packet("session", sid, diff, a.bars)
+        (out / f"{L}.txt").write_text(f"VERSION {L} · {diff}\n\n{txt}\n")
+        AP.draw(*d, out / f"{L}.png", f"version {L}")
+        (out / f"pace_{L}.txt").write_text(PC.report(s) + "\n")
+    if (out / "A.txt").read_text().replace("VERSION A", "") == (out / "B.txt").read_text().replace("VERSION B", ""):
+        print(f"⚠ the two versions are identical in bars {a.bars}")
+    (out / "ASK.md").write_text(ASK.format(bars=a.bars, diff=diff))
+    pathlib.Path(str(out).rstrip("/") + ".key.json").write_text(json.dumps(dict(zip("AB", order)), indent=1))
+    print(f"pair in {out}: give the judge {out}/ASK.md. The key is {out}.key.json; read it after the verdict.")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "pair":
+        return pair(argv[1:])
     if not argv or argv[0].startswith("-"):
         print(__doc__)
         return 0

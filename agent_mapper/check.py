@@ -1,0 +1,68 @@
+#!/usr/bin/env python
+"""CHECK: everything worth a second look, on one page, every line with its addresses.
+
+    session.py <id> check [33-36]
+
+Run it after each phrase you type. It lists, it never vetoes: a line here is a question ("did you mean this?"), and an
+empty page is NOT a review. It cannot hear whether the notes play the song; for that read `view` bar by bar, then
+`intent`, then `pace`. The first map checked clean on every line and its player gave it 1.5 out of 10.
+"""
+from __future__ import annotations
+
+import armpath as AP
+import hands as HD
+import session as SE
+import strokes as ST
+
+GROUP = {0: "back", 1: "ring", 2: "left", 3: "right", 4: "center"}
+ROLL = 50.0          # degrees the wrist turns between two cuts
+IDLE = 2.0           # seconds one hand rests while the other keeps cutting
+
+
+def dark_flashes(m) -> dict[float, list[str]]:
+    """Light flashes and fades with no note within a 16th: usually a light left behind when its note moved."""
+    at = {round(n["b"] * 16) for n in m.notes}
+    out: dict[float, list[str]] = {}
+    for e in m.dat.get("basicBeatmapEvents", []):
+        if e["et"] in GROUP and e["i"] in (2, 3, 6, 7, 10, 11) and not any(round(e["b"] * 16) + k in at for k in range(-4, 5)):
+            out.setdefault(e["b"], []).append(GROUP[e["et"]])
+    return out
+
+
+def idle(sw: list[dict], spb: float) -> list[tuple[float, float, int]]:
+    """(from, to, hand) where a hand waits IDLE seconds or more while the other cuts at least four times."""
+    out = []
+    for c in (0, 1):
+        t = [x["b"] for x in sw if x["c"] == c]
+        o = [x["b"] for x in sw if x["c"] != c]
+        out += [(a, b, c) for a, b in zip(t, t[1:]) if (b - a) * spb >= IDLE and sum(a < x < b for x in o) >= 4]
+    return sorted(out)
+
+
+def report(s, bars: str | None = None) -> str:
+    m, sw = s.map(), AP.swings(s.zip)
+    lo, hi = s.bar_beats(*s.bar_range(bars)) if bars else (-1e9, 1e9)
+    here = lambda b: lo - .02 <= b < hi - .02
+    A, H = s.addr, "LR"
+    rows: list[tuple[str, list[str]]] = []
+    for k, v in SE._facts(m).items():
+        rows.append((SE.FACT_LABEL[k], [f"{A(b)} {H[c]}" for b, c in sorted(v) if here(b)]))
+    rows.append(("same direction twice within 0.3 s", [f"{A(b)} {H[c]}" for b, c, _ in SE.quick_resets(m, s.spb) if here(b)]))
+    rows.append(("sabers in each other's way", [f"{A(b)} {w}" for b, w in HD.clashes(sw, s.spb) if here(b)]))
+    rows.append(("cut inside the same hand's arc", [f"{A(b)} {H[c]}" for b, c in HD.cut_while_holding(m.dat) if here(b)]))
+    rows.append((f"wrist turns {ROLL:.0f}° or more", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in sorted(sw, key=lambda x: x["b"]) if x["rot"] >= ROLL and here(x["b"])]))
+    rows.append((f"one hand waits {IDLE:.0f} s or more", [f"{H[c]} {A(a)} to {A(b)}" for a, b, c in idle(sw, s.spb) if here(a) or here(b)]))
+    rows.append(("flash with no note", [f"{A(b)} {'+'.join(v)}" for b, v in sorted(dark_flashes(m).items()) if here(b)]))
+    b0, b1 = s.bar_range(bars) if bars else (1, 10**6)
+    rows.append(("bars with exactly the same cuts", ["=".join(map(str, g)) for g in SE.same_bars(s, m) if any(b0 <= b <= b1 for b in g)]))
+    silent = [n for n in m.notes if here(n["b"]) and not (n.get("customData") or {}).get("snd")]
+    rows.append(("note that names no sound", [f"{A(n['b'])} {H[n['c']]}" for n in silent]))
+    out = [f"# {s.id} {'bars ' + bars if bars else 'whole map'}: questions, not errors. Clean here says nothing about how good it is."]
+    for name, v in rows:
+        if v:
+            out.append(f"{name} ({len(v)}): " + ", ".join(v[:14]) + (" …" if len(v) > 14 else ""))
+    out.append("nothing on: " + (", ".join(name for name, v in rows if not v) or "-"))
+    part = [x for x in sw if here(x["b"])]
+    if len(part) >= 12:
+        out.append(f"exact reversals {ST.reversals(part):.2f} (top Expert+ passages 0.39 / 0.53 / 0.66, p10 / p50 / p90)")
+    return "\n".join(out)

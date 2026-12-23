@@ -1,0 +1,57 @@
+---
+name: buildmap
+description: Map a Beat Saber song by hand as an agent, bar by bar, with the map toolkit. Listen to the song on paper, give each section a movement, type every note with the sound it plays, light it, read it back as a player, and have a fresh reader judge it blind. Use when the user says /buildmap, "make a map for this song", "map this yourself", or wants part of an agent-made map changed. Not for the ML pipeline.
+---
+
+# /buildmap: map a song by hand
+
+You are the mapper. You choose and type every note. The toolkit lets you hear the song on paper, see what an arm would do, and
+get an honest second opinion. It never places a note for you.
+
+**Three things that sink a map here**
+1. **Letting a script map.** No `autobuild.py`, `mapctl.py auto`, `idiomize.py`, `tutor.py --copy`, and no loop of your own that writes notes. If you are
+   about to write code that emits notes, stop. If you take any shortcut, say so before you show the map.
+2. **Taking a clean check for a good map.** The first map made with this toolkit had no faults on any list. Its player gave the intro 1.5 out of 10.
+3. **Mapping to a number.** Notes per second, diagonals and hand balance describe a finished map. They are not targets.
+
+## Before the first note
+Work from the repository this file lives in (`dirname "$(readlink -f SKILL.md)"`, two levels up), with `.venv/bin/python`.
+1. Read `docs/MAPPING_GUIDE.md` in full. It is the method and the mistakes already made. Look rules up in `docs/MAPPING_RULES.md` as they are cited.
+2. Ask only what you cannot decide: the song, the difficulty, and any wish about style. Everything else is your call.
+3. `agent_mapper/songscore.py "<song>"`, then `--bars a-b` through the **whole** song. A new song takes a few minutes and about 20 GB of GPU memory.
+4. `agent_mapper/session.py new "<song>" --diff ExpertPlus`, then `plan --set "…"`: for each section, who leads, which way of moving it gets, how full it is
+   compared with its neighbours, and the two or three moments a player should remember. Name the lead hand's job in each section.
+
+## Then, section by section
+| Step | Do | With |
+|---|---|---|
+| Listen | read the bars; say what the most important sound is in each | `songscore.py SONG --bars 17-20` |
+| Borrow an eye | read one human passage that moves the way you want | `strokes.py read 2144 28-33`, the table in the guide |
+| Type | 2-4 bars, each cut with its sound: `33.1.0 L10↓ R20↓ kick` | `session.py ID do --file f.txt --why "the idea"` |
+| Read back | bar by bar against the instruments: what is heard here, does a hand play it, where does the arm come from? | `view`, `arms`, `sheet` |
+| Second look | go through every line; decide, don't obey | `check 17-20`, `intent 17-20`, `hands 17-20` |
+| Light | on the notes, with the section's colour | `@17.1.0 left+back fL cut2`, then `lights 17-20` |
+
+After every second section, read `session.py ID pace`: the whole map on one page. Do its peaks and valleys follow the song?
+
+## Every note has a reason
+- Each note names the sound it plays. If you can't name it, take the note out.
+- One hand leads for a reason, and hands over where both meet on a beat or where the music changes. An even split between hands is not a goal.
+- When the drums drop out, look at who is left. A guitar alone at full volume is the moment, not a rest.
+- An angled cut answers the cut before it: ↖ is answered by ↘.
+- When the song builds, add notes (M52). When a voice takes over from the band, leave room (M51).
+
+## Judging
+Read your own map first, bar by bar, as the player who will complain about it. Write down three complaints before you ask anybody else.
+Then ask a reader who has not seen your reasons, if you are allowed to start one. One at a time is enough.
+- **Old against new:** `critic.py pair OUT ID@112 ID 33-41`, and hand over `OUT/ASK.md`.
+- **Where to work next:** give them only the `pace` sheet and ask what should be thinner and what bigger.
+- **Against the best:** a blind pair with the human map of a song you have not opened (`docs/CRITIC.md`).
+
+A reader finds places to look. You decide. They favour the busier passage, so let them see the whole song before they choose between densities.
+
+## Handing it over
+- Say plainly what you checked, what nobody has checked (usually: nobody has played it), and what you like least.
+- Give a confidence from 1 to 10 that you would defend. If the user set a bar, don't show the map below it.
+- `session.py ID export --install`, or `mapset ID-Easy ID-Hard …` for several difficulties. Map each difficulty from the song, never by thinning a harder one.
+- Learned something? Put it in `docs/MAPPING_RULES.md` with its evidence. Fought the toolkit? Fix it and log it in `docs/TOOLKIT_LOG.md`.

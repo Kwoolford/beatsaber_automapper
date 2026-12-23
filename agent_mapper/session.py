@@ -21,6 +21,8 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert do --file seg3.txt --why "chorus 1, hands follow the keys line"
     session.py 1fa93-Expert view 33-36                 # the song's rows with the map on the same cells
     session.py 1fa93-Expert stats                      # notes, NPS by section, swing shape, facts
+    session.py 1fa93-Expert check [33-36]              # everything worth a second look, one page, with addresses (check.py)
+    session.py 1fa93-Expert@112 view 33-36             # the map as it stood after step 112, read only (any view, any critic packet)
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
@@ -42,6 +44,7 @@ beside it; acting on that is the mapper's choice.
 Ops (one per line in a file; `#` comments):
     note A H x,y CUT [SOUND]   a note, and the sound it plays (e.gtr kick vocals … free)   del A [H]   remove a hand's note (or both)
     33.1.0 L10↓ R20↓ kick      the same, compact: every hand at that moment on one line, one sound
+    name A [H] SOUND           say what a note plays, cut unchanged (one address at a time)
     cut A H CUT                change its cut            cell A H x,y     move it to another cell
     move A H A2 [x,y] [CUT]    move it in time
     bomb A x,y                 a bomb                    unbomb A [x,y]
@@ -51,6 +54,7 @@ Ops (one per line in a file; `#` comments):
     unarc A H                  remove the arc that starts at A, keep both notes (retyping a note keeps its arc)
     chain A H x,y A2 [slices]  a chain from this hand's note at A to tail cell x,y at A2 (slices default 4)
     copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
+    blank a-b [H]              take out the notes and arcs of bars a..b (or one hand's), keep the lights: then retype them
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
     light A GROUP VALUE [f]    a light event (GROUP back ring left right center spin zoom lspeed rspeed;
                                VALUE off | onL onR flashL flashR fadeL fadeR | a number for speeds)
@@ -73,6 +77,7 @@ import math
 import pathlib
 import shlex
 import shutil
+import tempfile
 import sys
 import zipfile
 
@@ -102,6 +107,7 @@ def now_est() -> str:
 # ───────────────────────────────────────────────────────────── the session
 class Session:
     def __init__(self, sid: str):
+        sid, _, step = sid.partition("@")
         self.id = sid
         self.dir = SESSIONS / sid
         if not (self.dir / "meta.json").exists():
@@ -111,6 +117,26 @@ class Session:
         self.spb = 60.0 / self.meta["bpm"]
         self.off = self.meta["phase"] / self.spb          # map beat of bar 1 beat 1
         self._sc = None
+        self.step = int(step) if step else None           # "ID@114": the map as it stood after step 114, read only
+        if self.step is not None:
+            self.zip = self._old_zip(self.step)
+
+    def _old_zip(self, step: int) -> pathlib.Path:
+        """A temporary copy of the map after `step`: each later step stored the map it started from."""
+        h = self._hist()
+        if not any(r["n"] == step for r in h):
+            raise OpError(f"{self.id} has no step {step} (see history)")
+        later = next((r for r in h if r["n"] > step and (r.get("snap") or "undoes" in r)), None)
+        if later is not None and "undoes" in later:
+            raise OpError(f"step {step} was undone by step {later['n']}; name a step after it")
+        self._tmp = tempfile.TemporaryDirectory(prefix="mapstep_")
+        out = pathlib.Path(self._tmp.name) / "map.zip"
+        shutil.copy(self.dir / "map.zip", out)
+        if later is not None:
+            m = ME.Map(out)
+            m.dat = json.loads((self.dir / "snap" / f"{later['snap']:05d}.json").read_text())
+            m.write()
+        return out
 
     @property
     def score(self) -> dict:
@@ -357,6 +383,17 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 new_n["customData"] = {"snd": IN.parse(args[4])}
             dat["colorNotes"].append(new_n)
             return f"{'LR'[c]} {x},{y}{ME.ARROW[d]} at {args[0]}" + (f" = {args[4]}" if len(args) > 4 else "") + (" (replaced)" if old else ""), [b]
+        if op == "name":                                        # one address at a time: naming a note means reading it
+            import intent as IN
+            b = s.beat(args[0])
+            cs = [ME.parse_hand(args[1])] if len(args) > 2 else [0, 1]
+            hit = [n for n in m.at(b) if n["c"] in cs]
+            if not hit:
+                raise OpError(f"no note at {args[0]}")
+            snd = IN.parse(args[-1])
+            for n in hit:
+                n.setdefault("customData", {})["snd"] = snd
+            return f"{args[0]} plays {snd}", [b]
         if op == "del":
             b = s.beat(args[0])
             cs = [ME.parse_hand(args[1])] if len(args) > 1 else [0, 1]
@@ -509,6 +546,16 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 dat[k].sort(key=lambda e: e["b"])
                 n += len(src)
             return f"copied {n} light events from bars {a0}-{a1} to {int(args[2])}-", [lo + db, hi + db - 1e-3]
+        if op == "blank":                                       # notes only: the lights, walls and bombs stay
+            a0, a1 = s.bar_range(args[0])
+            lo, hi = s.bar_beats(a0, a1)
+            cs = [ME.parse_hand(args[1])] if len(args) > 1 else [0, 1]
+            n = 0
+            for k in ("colorNotes", "sliders", "burstSliders"):
+                keep = [o for o in dat[k] if o["c"] not in cs or not (_in_range(o, lo, hi) or lo - 1e-3 <= o.get("tb", -9) < hi - 1e-3)]
+                n += len(dat[k]) - len(keep)
+                dat[k] = keep
+            return f"blanked bars {a0}-{a1} ({n} notes and arcs)", [lo, hi - 1e-3]
         if op in ("clear", "copy", "mirror"):
             a0, a1 = s.bar_range(args[0])
             lo, hi = s.bar_beats(a0, a1)
@@ -555,6 +602,8 @@ def do(s: Session, lines: list[str], why: str) -> str:
     lines = [ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("#")]
     if not lines:
         return "nothing to do"
+    if s.step is not None:
+        raise OpError(f"{s.id}@{s.step} is a past step, read only")
     m = s.map()
     before = _facts(m)
     had = {(round(n["b"], 3), n["c"]) for n in m.notes}
@@ -982,6 +1031,10 @@ def main(argv: list[str] | None = None) -> int:
         print(view(s, a.bars, a.sub, not a.map_only))
     elif cmd == "stats":
         print(stats(s))
+    elif cmd == "check":
+        import check as CK
+        ap.add_argument("bars", nargs="?")
+        print(CK.report(s, ap.parse_args(rest).bars))
     elif cmd == "undo":
         print(undo(s))
     elif cmd == "history":

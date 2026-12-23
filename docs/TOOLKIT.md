@@ -1,5 +1,7 @@
 # The map toolkit: start here
 
+**Agents: the skill is `skills/buildmap/SKILL.md`** (link or copy it into your harness's skills folder).
+
 **New here? Read `MAPPING_GUIDE.md` first:** how to map by hand with these tools, and the mistakes already made.
 
 An AI agent maps a Beat Saber song by hand, and a person steers it from a web page. The plan is in
@@ -30,6 +32,9 @@ python agent_mapper/session.py new <song> --diff Expert
 python agent_mapper/session.py <id> plan --set "…"     # your vision and section plan, first
 python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segment by segment
 python agent_mapper/session.py <id> view 33-36         # the map on the song's cells
+python agent_mapper/session.py <id> check 33-36        # everything worth a second look, with addresses
+python agent_mapper/session.py <id> pace               # the whole map on one page
+python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33
 python agent_mapper/session.py <id> sheet 33-38         # PNG: the player's view, one still per beat (review in 3D)
 python agent_mapper/session.py <id> stage --palette synthwave --lights club --env BigMirrorEnvironment

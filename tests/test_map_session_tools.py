@@ -1,0 +1,93 @@
+"""The map session's own tools: past steps, blanking bars, the check page and blind pairs' building blocks."""
+import json
+import pathlib
+import sys
+import zipfile
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "agent_mapper"))
+import check as CK  # noqa: E402
+import session as SE  # noqa: E402
+
+
+@pytest.fixture
+def sess(tmp_path, monkeypatch):
+    monkeypatch.setattr(SE, "SESSIONS", tmp_path)
+    d = tmp_path / "t-Expert"
+    (d / "snap").mkdir(parents=True)
+    (d / "meta.json").write_text(json.dumps({"song": "t", "difficulty": "Expert", "bpm": 120.0, "phase": 0.0, "njs": 16}))
+    info = {"_beatsPerMinute": 120.0, "_difficultyBeatmapSets": []}
+    with zipfile.ZipFile(d / "map.zip", "w") as z:
+        z.writestr("Info.dat", json.dumps(info))
+        z.writestr("ExpertStandard.dat", json.dumps({"version": "3.3.0", "basicBeatmapEvents": [], "colorBoostBeatmapEvents": []}))
+    return SE.Session("t-Expert")
+
+
+def do(s, lines, why):
+    out = SE.do(s, [x for ln in lines for x in SE.expand(ln)], why)
+    assert "✗" not in out, out
+
+
+def cuts(s):
+    return [(s.addr(n["b"]), "LR"[n["c"]]) for n in s.map().notes]
+
+
+def test_past_step_is_the_map_after_that_step(sess):
+    do(sess, ["1.1.0 L10↓ kick"], "a")
+    do(sess, ["1.2.0 R20↓ snare"], "b")
+    do(sess, ["2.1.0 L01↖ kick"], "c")
+    n = [r["n"] for r in sess._hist() if r["why"] in "abc"]
+    assert cuts(SE.Session(f"t-Expert@{n[0]}")) == [("1.1.0", "L")]
+    assert cuts(SE.Session(f"t-Expert@{n[1]}")) == [("1.1.0", "L"), ("1.2.0", "R")]
+    assert cuts(SE.Session(f"t-Expert@{n[2]}")) == cuts(sess)
+
+
+def test_past_step_is_read_only_and_must_exist(sess):
+    do(sess, ["1.1.0 L10↓ kick"], "a")
+    n = sess._hist()[-1]["n"]
+    with pytest.raises(SE.OpError, match="read only"):
+        SE.do(SE.Session(f"t-Expert@{n}"), ["1.2.0 R20↓ snare"], "no")
+    with pytest.raises(SE.OpError, match="no step"):
+        SE.Session("t-Expert@999")
+
+
+def test_an_undone_step_is_refused(sess):
+    do(sess, ["1.1.0 L10↓ kick"], "a")
+    do(sess, ["1.2.0 R20↓ snare"], "b")
+    n = sess._hist()[-1]["n"]
+    SE.undo(sess)
+    with pytest.raises(SE.OpError, match="undone"):
+        SE.Session(f"t-Expert@{n}")
+
+
+def test_blank_takes_notes_and_arcs_and_keeps_lights(sess):
+    do(sess, ["1.1.0 L10↓ kick", "2.1.0 L01↖ vocals", "2.2.0 R20↓ snare", "3.1.0 L10↓ kick",
+                 "arc 1.1.0 L 2.1.0", "light 2.1.0 left fL"], "a")
+    do(sess, ["blank 2-2"], "retype")
+    m = sess.map()
+    assert cuts(sess) == [("1.1.0", "L"), ("3.1.0", "L")]
+    assert m.dat["sliders"] == [] and len(m.dat["basicBeatmapEvents"]) == 1
+    assert list(CK.dark_flashes(m).values()) == [["left"]]
+
+
+def test_blank_one_hand(sess):
+    do(sess, ["2.1.0 L01↖ R31↗ kick"], "a")
+    do(sess, ["blank 2 L"], "left only")
+    assert cuts(sess) == [("2.1.0", "R")]
+
+
+def test_idle_hand_needs_the_other_one_busy():
+    sw = [{"b": b, "c": 0} for b in (0, 8)] + [{"b": b, "c": 1} for b in (1, 2, 3, 4)]
+    assert CK.idle(sw, .5) == [(0, 8, 0)]
+    assert CK.idle(sw[:2] + sw[2:4], .5) == []
+
+
+def test_name_changes_the_sound_and_nothing_else(sess):
+    do(sess, ["1.1.0 L10↓ R20↓ kick"], "a")
+    was = [{k: n[k] for k in "bxycd"} for n in sess.map().notes]
+    do(sess, ["name 1.1.0 R e.gtr"], "read again")
+    now = sess.map().notes
+    assert [{k: n[k] for k in "bxycd"} for n in now] == was
+    assert [n["customData"]["snd"] for n in now] == ["kick", "e.gtr"]
+    assert "✗" in SE.do(sess, ["name 1.3.0 kick"], "nothing there")

@@ -11,6 +11,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 1. **Listen on paper.** `songscore.py SONG --bars a-b`. Per bar: who leads as heard, what the drums do, where something stops, climbs or plays alone (`★ SOLO`).
 2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
+   **Rewriting bars you already have?** `blank 58-60` takes the notes out and leaves the lights. Then run `check 58-60`: it lists tangles, silent notes, stray flashes and copied bars with their addresses. Clean means nothing is broken, not that it is good.
+   **A build** gets more notes, not bigger ones (M52).
    **Write the loop, then answer it.** When the music's loop comes round again, bring the rhythm back with the hands swapped or new cuts (`rhythm`, rule M21). New rhythms in every bar feel random.
    **Read `session.py ID hands [BARS]`** (M2): which hand plays which sound, and lines passed L-R-L-R without a reason.
    **Read `session.py ID pushes` and the grid line of `songscore.py SONG` before writing** (M35): where the melody lands early, and whether the beat jumps somewhere in the song.
@@ -18,7 +20,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it?
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
-   **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair (`CRITIC.md`).
+   **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair: `critic.py pair OUT ID@112 ID 33-41` sets step 112 against now, blind, with the whole-song sheets and the question (`CRITIC.md`).
 6. **Light it by hand on the notes**: `@65.3.0 ring,center,left,right fL cut`, then `lights 65-66` and `lights texture`. Read a human show first: `lightview.py 1f333 188-190` (rules L1-L7).
 7. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
 
@@ -73,14 +75,13 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 ## Is the toolkit helping?
 Ask this at every step. When you do something twice by hand, keep a fact in your head, or are surprised by a human map, the toolkit has a gap: fix it, then log it in `TOOLKIT_LOG.md`.
 Known gaps now:
-- No view of the lead line's pitch against the lead hand's height.
 - Fast or distorted runs have rough pitches.
 - Nothing plays the map: the feel of a passage in motion is inferred, never observed.
 - The critic reads notes, not sound, and rates some loved human maps low.
 
 ## How good is a map made this way?
 The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
-Eight such tests so far: 8 of 16 votes for ours (0, 1, 0, 1, 0, 2, 2, 2). A mindless control lost 0-4, so the question discriminates. Even on paper over eight short passages, by readers who cannot hear the song; judges still call our plain bars "safe". Nobody has played or heard any of it. No other model has tried this guide yet.
+Nineteen such tests so far; in the last ten, 11 of 20 votes went to ours. A mindless control lost 0-4, so the question discriminates. But the judges lean toward the busier passage (`CRITIC.md`), and some of those votes may be that. Even on paper over short passages, by readers who cannot hear the song. Nobody has played or heard any of it. No other model has tried this guide yet.
 
 ## Two practical notes
 - `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out.
