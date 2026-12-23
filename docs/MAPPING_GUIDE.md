@@ -42,7 +42,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 - Down cuts low, up cuts high. The hand should already be where the next cut starts.
 - Each cut reverses the last one. A roll of 45° or more needs time or a reason.
 - Lead into a sweep from the inside: R 2,2 ↑ then R 3,1 ↘, not from R 3,1 ↗.
-- Cross the centre on down cuts when the other hand is out of the way; about a quarter of human swings do. After L ↖ the long way back is 2,0 ↘, not always 1,0 ↓ (M42).
+- Cross the centre on down cuts; about a quarter of human swings do. Make room first: the other hand goes to its **outer** lane or across too, not beside you in the inner one (S19, Expert+). After L ↖ the long way back is 2,0 ↘, not always 1,0 ↓ (M42).
 - **Don't sweep into a cell the other hand needs a 16th later.** R 1,0 ↙ then L 0,0 ↓ or L 2,0 ↘ a 16th apart tangles. Same beat, neighbouring lanes, one hand sweeping inward: also tight.
 - A run of doubles lifts on the side where it landed. Ups that always return to the same cell look stamped out.
 - Downbeats have three shapes, not one: home, sweep left, sweep right (M38).

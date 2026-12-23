@@ -106,6 +106,18 @@ def nxt(s, addr: str, hand: str) -> str:
     return "\n".join(out)
 
 
+def low_alone(sw: list[dict]) -> list[int]:
+    """Lane of every low cut one hand makes alone, seen from that hand: 0 its outer lane, 1 its inner lane, 2 across the centre."""
+    t = {c: np.array([x["b"] for x in sw if x["c"] == c]) for c in (0, 1)}
+    out = []
+    for x in sw:
+        col, row = np.mean(np.array(x["cells"], float), 0)
+        other = t[1 - x["c"]]
+        if row < .75 and not (len(other) and np.abs(other - x["b"]).min() < .03):
+            out.append(int(np.clip(round(3 - col if x["c"] else col), 0, 2)))
+    return out
+
+
 def along(sw: list[dict], spb: float, within: float = .8) -> list[tuple[float, dict]]:
     """Per swing (at most `within` s after the same hand's last): how many cells the hand moves in the direction it then cuts.
     Below zero the note lies behind its own cut: the hand must go past it and come back, a HOOK. Top Expert+ maps: 0 % of

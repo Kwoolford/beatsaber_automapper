@@ -243,3 +243,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Two warnings instead of one.** A Thousand Miles (23571) got the same alarm as the overture, wrongly: its 95.00 is right (drums on the 16ths, .76-.97 in every 20 s), the drums are only syncopated. The score now tells "the tempo fits, check where the beat is" from "THE GRID IS WRONG".
 - **Blind test 21 (3dbbe, RATATATA) won 1-0**, "clear", at equal density. Tests 10-21: 13 of 22 votes. First passage read back with `motion` before sealing.
 - **The judges lean towards home-lane maps.** Test 21's judge called the human's crossed cuts tangled. My maps cross half as often as top maps, so part of my wins may be this lean (as with density, M51).
+- **SO TIRED Expert+ 30-37, longer reaches:** preferred, "slight" (one judge, told that crossing is neither good nor bad). It named two cramped reaches; both undone.
+- **Why my arms stay home (S19).** Asked when top mappers cross, not how often. My share of doubles is normal (.46 against .41). My single low cuts are not: .64 in the inner lane against .31, above 9 in 10 top maps. My rule "cross only when the other hand is high" was wrong. New row in `check`.
+- I also play hand to hand within 130 ms of the other hand in .31 of cuts, against .09 in the middle top map (p90 .35). Part of that is this song's 16ths; not a rule yet.
