@@ -166,9 +166,9 @@ Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two 
 the left wrist gets no time to turn into →, and nothing in the music turned sideways there. Give it room, and a reason (a word, a held chord).
 
 **M49. Check for bars you have already written.** Two bars that sit four apart look different in a packet that holds only one of them. I replaced a copy of bar 26 with what turned out to be an exact copy of bar 28, and two judges praised it.
+Expert had two such pairs and Hard one bar three times. After any rewrite, compare the bar with its whole section, not just its neighbours. A deliberate return (M46) is fine; an accidental one is filler.
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
-Expert had two such pairs and Hard one bar three times. After any rewrite, compare the bar with its whole section, not just its neighbours. A deliberate return (M46) is fine; an accidental one is filler.
 
 ## Lights
 
