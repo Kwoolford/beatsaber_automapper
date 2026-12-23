@@ -14,6 +14,7 @@ Works on any map: a session, a zip, an installed map's folder, or the id of a to
 | notes under the instruments | `agent_mapper/session.py MAP.zip view 33-36 --diff Expert` |
 | what each note plays, and loud sounds with no note | `agent_mapper/session.py MAP.zip intent 33-36` |
 | every question the toolkit can ask, on one page | `agent_mapper/session.py MAP.zip check 33-40` |
+| where both sabers travel between the notes, as stills | `agent_mapper/session.py MAP.zip motion 33-36` |
 | each arm's path as a picture | `agent_mapper/session.py MAP.zip arms 33-40` |
 | who plays what; riffs that return; hurried reaches | `hands`, `figures`, `travel` |
 | variety next to top maps | `shape 33-40`, `texture`, `rhythm` |

@@ -106,6 +106,21 @@ def nxt(s, addr: str, hand: str) -> str:
     return "\n".join(out)
 
 
+def along(sw: list[dict], spb: float, within: float = .8) -> list[tuple[float, dict]]:
+    """Per swing (at most `within` s after the same hand's last): how many cells the hand moves in the direction it then cuts.
+    Below zero the note lies behind its own cut: the hand must go past it and come back, a HOOK. Top Expert+ maps: 0 % of
+    swings under -0.5 in the median map, 2 % at the 90th percentile. The intro its player rated 1.5 of 10 had 33 %."""
+    out = []
+    for c in (0, 1):
+        h = sorted((x for x in sw if x["c"] == c), key=lambda x: x["b"])
+        for a, b in zip(h, h[1:]):
+            if (b["b"] - a["b"]) * spb <= within:
+                d = np.subtract(b["exit"], b["entry"])
+                step = np.mean(b["cells"], 0) - np.mean(a["cells"], 0)
+                out.append((float(np.dot(step, d / (np.hypot(*d) + 1e-9))), b))
+    return out
+
+
 def reversals(sw: list[dict]) -> float:
     """Share of cuts that are the exact opposite of the same hand's cut before (within 1.5 beats). A straight
     down between two slants is 45 degrees off twice, and feels like a twist instead of a swing back."""

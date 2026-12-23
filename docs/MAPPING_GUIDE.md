@@ -85,5 +85,6 @@ Nineteen such tests so far; in the last ten, 11 of 20 votes went to ours. A mind
 
 ## Two practical notes
 - `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out.
+- Look at `session.py <id> motion a-b`, four bars at a time. Long straight lines from note to note flow. A little curl before a note is a hook: the hand goes past it and comes back (S17).
 - Read the whole song on one page with `session.py <id> pace` before you call a section done: do the peaks and valleys follow the song (M51)? Then ask one fresh reader the same question with only that sheet.
 - To find where to work next, give a fresh reader every section of the map and ask only for the three weakest and why (section ranking). Two readers in opposite orders agree on the bottom, not on the middle.

@@ -157,6 +157,11 @@ Normal were this one pair; changing the neighbour to ↑ removed every one.
 **S15. On Easy, no hand cuts twice within half a second or so.** Easy's fastest same-hand gaps sit near 0.54 s (5th percentile, median map). The trap is the bar line: a pickup on 4.2 followed by the same hand on 1.0.
 **S16. Never the same way twice in a hurry.** One hand cutting down, then down again within 0.3 s: none in at least 9 of 10 top maps, at every difficulty. The simulator calls it a timed reset, not a break, so it used to pass silently; two judges heard it as a hiccup at once. `stats` prints any case. After adding a note to a phrase, check the cut before it and the cut after it.
 *Found by* `travel`: five of these in my first Easy, invisible in a bar-by-bar read.
+**S17. No hooks: the hand must travel in the direction it cuts.** Measured, 35 Expert+ and 31 Hard maps, 2026-12-23. When the next note lies *behind* its own cut (a down cut above the last cut, an up cut
+below it), the hand has to go past the note and come back. In the median top map 0 % of swings do that, 2 % at the 90th percentile. The intro its player rated 1.5 of 10 and called "not smooth" had 33 %, the whole old
+map 30 %; the remade one has none. `check` lists them, `motion` shows them as little curls where a good passage shows long straight lines. *See:* `session.py data/topmaps/32693_*.zip motion 35-37`.
+*The other ditch:* in the remade maps every single swing is a full-length one (mean 1.9 cells); only one top map in ten is that uniform, and about 9 % of human swings barely travel or stay on one height. A short return
+is allowed where the music is small. Observation, not a target.
 
 **M22. A lower difficulty is the same song, thinned and redrawn.** Measured, 90 human pairs of neighbouring difficulties. About 97 % of the moments cut in the lower map are also cut in the one above, at 0.80 (Expert from
 Expert+), 0.77 (Hard), 0.67 (Normal) and 0.70 (Easy) of its notes. But only two thirds of those are cut by the same hand and a third in the same cell. So keep the rhythm that matters and choose the movement again.

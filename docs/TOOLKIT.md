@@ -39,6 +39,7 @@ python agent_mapper/session.py <id> check 33-36        # everything worth a seco
 python agent_mapper/session.py <id> pace               # the whole map on one page
 python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33
+python agent_mapper/session.py <id> motion 33-36        # PNG: both sabers BETWEEN the notes, a still per eighth. Best single view for smoothness
 python agent_mapper/session.py <id> sheet 33-38         # PNG: the player's view, one still per beat (review in 3D)
 python agent_mapper/session.py <id> stage --palette synthwave --lights club --env BigMirrorEnvironment
 python agent_mapper/session.py <id> export --install       # one difficulty as its own song folder

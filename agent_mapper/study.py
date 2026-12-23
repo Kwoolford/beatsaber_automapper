@@ -64,11 +64,13 @@ class Study(SE.Session):
         self.spb = 60 / g["bpm"]
         self.off = self._sc["grid"]["phase"] / self.spb
         sets = {s["_beatmapCharacteristicName"]: s for s in info["_difficultyBeatmapSets"]}
+        row = {b["_difficulty"]: b for b in sets["Standard"]["_difficultyBeatmaps"]}
         have = {b["_difficulty"]: b["_beatmapFilename"] for b in sets["Standard"]["_difficultyBeatmaps"]}
         diff = diff or max(have, key=SE.DIFF_ORDER.index)
         if diff not in have:
             raise SystemExit(f"{src.name} has no Standard {diff}; it has {', '.join(have)}")
         f = have[diff]
+        self.meta |= {"njs": row[diff]["_noteJumpMovementSpeed"], "offset": row[diff].get("_noteJumpStartBeatOffset", 0)}
         self.id, self.diff, self.meta["difficulty"], self.step = f"{sid}-{diff}" + ("" if path else "-human"), diff, diff, None
         d = json.loads(z.read(f).decode("utf-8-sig"))
         off = info.get("_songTimeOffset", 0) or 0
@@ -88,8 +90,8 @@ class Study(SE.Session):
                 q["tb"] = self.clock(q["tb"])
         self._m = type("M", (), {})()
         self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), g["bpm"]
-        self._m.dat = {"colorNotes": self._m.notes, "sliders": [{"c": 0, "b": 0, "tb": 0, **a} for a in arcs],
-                       "burstSliders": [{"c": 0, "b": 0, **a} for a in chains], "bombNotes": [], "obstacles": [],
+        self._m.dat = {"colorNotes": self._m.notes, "sliders": [{**dict.fromkeys(("c", "b", "x", "y", "d", "tb", "tx", "ty", "tc"), 0), **a} for a in arcs],
+                       "burstSliders": [{**dict.fromkeys(("c", "b", "x", "y", "d", "tb", "tx", "ty", "sc"), 0), **a} for a in chains], "bombNotes": [], "obstacles": [],
                        "basicBeatmapEvents": []}
 
     def addr(self, b: float) -> str:

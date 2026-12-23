@@ -31,6 +31,10 @@ def payload(s) -> dict:
     spb = s.spb
     hjd, jd = jump(float(s.meta["njs"]), float(s.meta["bpm"]), float(s.meta.get("offset", 0.0)))
     d = m.dat
+    try:
+        sw = s.swings()
+    except (FileNotFoundError, RuntimeError):       # the analyzer isn't built, or there is no note yet: no sabers
+        sw = []
     return {
         "warp": s.meta.get("warp") or [], "id": s.id, "bpm": s.meta["bpm"], "spb": spb, "off": s.off, "njs": s.meta["njs"], "hjd": hjd, "jd": jd,
         "notes": [[n["b"] * spb, n["x"], n["y"], n["c"], n["d"]] for n in sorted(d["colorNotes"], key=lambda n: n["b"])],
@@ -41,6 +45,7 @@ def payload(s) -> dict:
         "chains": [[c["b"] * spb, c["x"], c["y"], c["tb"] * spb, c["tx"], c["ty"], c["sc"], c["c"]] for c in d["burstSliders"]],
         "lights": [[e["b"] * spb, e["et"], e["i"], e.get("f", 1.0)] for e in d.get("basicBeatmapEvents", [])
                    if e["et"] in (0, 1, 2, 3, 4)],
+        "swings": [[[x["b"] * spb, *x["entry"], *x["exit"]] for x in sorted(sw, key=lambda x: x["b"]) if x["c"] == c] for c in (0, 1)],
         "boost": [[e["b"] * spb, bool(e["o"])] for e in d.get("colorBoostBeatmapEvents", [])],
         "pal": s.meta.get("palette") or {"left": "#ff3b3b", "right": "#3b8bff", "env_left": "#c81414",
                                          "env_right": "#288ed2", "walls": "#ff3030",
@@ -49,24 +54,29 @@ def payload(s) -> dict:
     }
 
 
-def sheet(s, a: int, b: int, tw: int = 400) -> str:
-    """A PNG of the player's view, zoomed on the grid, one still per beat of bars a..b (a bar per row), via headless Chrome."""
+def sheet(s, a: int, b: int, tw: int = 400, motion: bool = False) -> str:
+    """A PNG of the player's view, zoomed on the grid, one still per beat of bars a..b (a bar per row), via headless Chrome.
+    motion: eight stills a bar with both sabers and the path they travelled since the still before."""
     import shutil
     import subprocess
     write(s, a)
     chrome = next((c for c in ("google-chrome", "chromium", "chromium-browser") if shutil.which(c)), None)
     if not chrome:
         return "no Chrome/Chromium found: open preview.html?sheet=a-b in a browser instead"
-    out = s.dir / "sheets" / f"bars_{a:03d}-{b:03d}.png"
+    out = s.dir / "sheets" / f"{'motion' if motion else 'bars'}_{a:03d}-{b:03d}.png"
+    if hasattr(s, "src"):
+        out = out.with_name(f"{s.id}_{out.name}")            # other people's maps share one folder
     out.parent.mkdir(exist_ok=True)
-    th = round(tw * 0.62)
-    url = (s.dir / "preview.html").resolve().as_uri() + f"?sheet={a}-{b}&tw={tw}"
+    n, th = (8, round(tw * 0.8)) if motion else (4, round(tw * 0.62))
+    url = (s.dir / "preview.html").resolve().as_uri() + f"?sheet={a}-{b}&tw={tw}" + ("&motion=1" if motion else "")
     r = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                        "--autoplay-policy=no-user-gesture-required", f"--window-size={tw * 4},{th * (b - a + 1)}",
+                        "--autoplay-policy=no-user-gesture-required", f"--window-size={tw * n},{th * (b - a + 1)}",
                         f"--screenshot={out}", "--virtual-time-budget=4000", url],
                        capture_output=True, text=True, timeout=120)
     if not out.exists():
         return f"sheet failed: {(r.stderr or r.stdout)[-400:]}"
+    if motion:
+        return f"{out}  (bars {a}-{b}: a still on every eighth; dot = saber tip now, line = its path since the last still, thick where it cuts; solid = just cut, outline = next)"
     return f"{out}  (bars {a}-{b}: one still per beat, taken when that beat's notes are 1.5 m away)"
 
 
@@ -172,25 +182,53 @@ function arc(a,now,sp){const [t,x,y,d,tt,tx,ty,tc,c,mu]=a;if((tt-now)*sp<0||(t-n
 function chain(o,now,sp){const [t,x,y,tt,tx,ty,n,c]=o;for(let i=1;i<n;i++){const u=i/(n-1),tm=t+(tt-t)*u,z=(tm-now)*sp;if(z<-0.3||z>VIEW)continue;
  const p=P(X(x)+(X(tx)-X(x))*u,LAYER[y]+(LAYER[ty]-LAYER[y])*u,z);if(!p)continue;const s=0.14*p[2]/2;
  g.fillStyle=COL[c];g.fillRect(p[0]-s*1.6,p[1]-s*0.5,s*3.2,s);}}
+// the sabers: each tip runs entry to exit through its cut and flows on into the next one (a curve that keeps its speed, so it
+// follows through and comes back). A model of the path the cuts ask for, not a recording of a player.
+function tip(c,t){const w=D.swings[c];if(!w.length)return null;let i=lastIdx(w,t);
+ const half=k=>Math.min(0.06,0.3*Math.min(k>0?w[k][0]-w[k-1][0]:1,k<w.length-1?w[k+1][0]-w[k][0]:1));
+ const seg=k=>{const h=half(k),s=w[k];return{a:s[0]-h,b:s[0]+h,p:[s[1],s[2]],q:[s[3],s[4]],v:[(s[3]-s[1])/(2*h),(s[4]-s[2])/(2*h)]};};
+ if(i>=0&&t<=seg(i).b||i+1<w.length&&t>=seg(i+1).a){const s=seg(i>=0&&t<=seg(i).b?i:i+1),u=(t-s.a)/(s.b-s.a);return[s.p[0]+(s.q[0]-s.p[0])*u,s.p[1]+(s.q[1]-s.p[1])*u+LAYER[0],1];}
+ const rest=[c?0.3:-0.3,0.6];const A=i>=0?seg(i):null,B=i+1<w.length?seg(i+1):null;
+ const t0=A?A.b:B.a-0.5,t1=B?B.a:A.b+0.5,p0=A?A.q:rest,p1=B?B.p:rest,T=t1-t0,k=Math.min(T,0.22),u=Math.max(0,Math.min(1,(t-t0)/T));
+ const m0=A?A.v.map(x=>x*k):[0,0],m1=B?B.v.map(x=>x*k):[0,0],a=2*u**3-3*u**2+1,b=u**3-2*u**2+u,e=-2*u**3+3*u**2,f=u**3-u**2;
+ return[0,1].map(j=>a*p0[j]+b*m0[j]+e*p1[j]+f*m1[j]+(j?LAYER[0]:0)).concat(0);}
+function lastIdx(w,t){let lo=0,hi=w.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(w[m][0]<=t){r=m;lo=m+1;}else hi=m-1;}return r;}
+let TRAIL=0.14, SABERS=true;
+function sabers(now){for(const c of [0,1]){const q=tip(c,now);if(!q)continue;
+  let last=null;for(let i=16;i>=0;i--){const a=tip(c,now-TRAIL*i/16),p=P(a[0],a[1],0);if(last&&p){g.strokeStyle=hexA(COL[c],(a[2]?0.95:0.45)*(1-i/22));g.lineWidth=(a[2]?7:3)*devicePixelRatio;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();}last=p;}
+  const hx=(c?0.28:-0.28)*0.6+q[0]*0.4,hy=0.95*0.6+q[1]*0.4,h=P(hx,hy,-0.55),p=P(q[0],q[1],0.1);
+  if(h&&p){g.lineCap='round';g.strokeStyle=COL[c];g.lineWidth=9*devicePixelRatio;g.beginPath();g.moveTo(h[0],h[1]);g.lineTo(p[0],p[1]);g.stroke();
+   g.strokeStyle='#ffffffcc';g.lineWidth=3*devicePixelRatio;g.stroke();g.lineCap='butt';}}}
 function draw(now){const sp=speed();g.clearRect(0,0,cv.width,cv.height);stage(now);floor(now);
  const lo=now-0.4,hi=now+VIEW/sp;
  D.walls.forEach(o=>wall(o,now,sp));D.arcs.forEach(a=>arc(a,now,sp));
  const vis=D.notes.filter(n=>n[0]>lo&&n[0]<hi).sort((a,b)=>b[0]-a[0]);
- D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));}
+ D.bombs.filter(o=>o[0]>lo&&o[0]<hi).forEach(o=>bomb(o,now,sp));D.chains.forEach(o=>chain(o,now,sp));vis.forEach(n=>note(n,now,sp));if(SABERS)sabers(now);}
 function frame(){const at=au.currentTime,now=S(at);draw(now);
  const b=barOf(now),bi=Math.floor(b),bt=Math.floor((b-bi)*4)+1;
  document.getElementById('pos').textContent=`bar ${bi}.${bt} · ${Math.floor(at/60)}:${(at%60).toFixed(1).padStart(4,'0')}`;
  requestAnimationFrame(frame);}
 // sheet mode (?sheet=a-b): one still per beat of bars a..b, a bar per row, zoomed on the grid and taken when
 // that beat's notes are 1.5 m from the player (the next beat or so shows behind them); the label is the beat. For reviewing a whole passage in 3D at once (session.py <id> sheet a-b).
-if(q.has('sheet')){const [a,b]=q.get('sheet').split('-').map(Number),TW=+(q.get('tw')||400),TH=Math.round(TW*0.62);
- removeEventListener('resize',resize);document.getElementById('bar').style.display='none';const main=cv,mg=g;main.width=TW*4;main.height=TH*(b-a+1);
+// the grid seen straight on: notes cut since the last still (solid) and the next ones (outline), both tips' paths since then
+function front(t0,t1){const W=cv.width,H=cv.height,k=W/3.5,XX=x=>W/2+x*k,YY=y=>H*0.93-y*k*1.0;
+ g.strokeStyle='#2a3346';g.lineWidth=1;for(let i=0;i<4;i++)for(let j=0;j<3;j++)g.strokeRect(XX(X(i)-0.3),YY(LAYER[j]+0.3),0.6*k,0.6*k);
+ const box=(n,fill)=>{const s=0.2*k;g.save();g.translate(XX(X(n[1])),YY(LAYER[n[2]]));if(n[4]!==8)g.rotate(ANG[n[4]]*Math.PI/180);
+  g.globalAlpha=fill?0.55:0.8;g.strokeStyle=g.fillStyle=COL[n[3]];g.lineWidth=1.5;fill?g.fillRect(-s,-s,2*s,2*s):g.strokeRect(-s,-s,2*s,2*s);
+  g.fillStyle=fill?'#fff':COL[n[3]];g.beginPath();if(n[4]===8)g.arc(0,0,s*0.3,0,7);else{g.moveTo(-s*0.6,s*0.35);g.lineTo(s*0.6,s*0.35);g.lineTo(0,s*0.85);}g.fill();g.restore();};
+ const e=0.03,st=t1-t0;D.notes.forEach(n=>{if(n[0]>t1+e&&n[0]<=t1+st+e)box(n,false);});D.notes.forEach(n=>{if(n[0]>t0+e&&n[0]<=t1+e)box(n,true);});
+ for(const c of [0,1]){let last=null;const N=40;g.lineCap='round';for(let i=0;i<=N;i++){const a=tip(c,t0+e+(t1-t0)*i/N);if(!a)break;const p=[XX(a[0]),YY(a[1])];
+   if(last){g.strokeStyle=hexA(COL[c],0.35+0.65*i/N);g.lineWidth=(a[2]?6:1.5)*W/230;g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();}last=p;}
+  if(last){g.fillStyle='#fff';g.beginPath();g.arc(last[0],last[1],3.4*W/230,0,7);g.fill();g.fillStyle=COL[c];g.beginPath();g.arc(last[0],last[1],2.2*W/230,0,7);g.fill();}g.lineCap='butt';}}
+// &motion=1: eight stills a bar, taken just after each eighth
+if(q.has('sheet')){const MO=q.has('motion'),N=MO?8:4,[a,b]=q.get('sheet').split('-').map(Number),TW=+(q.get('tw')||400),TH=Math.round(TW*(MO?0.8:0.62));SABERS=MO;TRAIL=D.spb/2;
+ removeEventListener('resize',resize);document.getElementById('bar').style.display='none';const main=cv,mg=g;main.width=TW*N;main.height=TH*(b-a+1);
  main.style.width=main.width+'px';main.style.height=main.height+'px';mg.fillStyle='#0b0d12';mg.fillRect(0,0,main.width,main.height);
  const off=document.createElement('canvas');off.width=TW;off.height=TH;
- for(let bar=a;bar<=b;bar++)for(let bt=0;bt<4;bt++){const t=(D.off+(bar-1)*4+bt)*D.spb-1.5/speed();
-  cv=off;g=off.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,TW,TH);ZOOM=2.4;CY=0.3;draw(t);ZOOM=1;CY=0.55;cv=main;g=mg;
+ for(let bar=a;bar<=b;bar++)for(let bt=0;bt<N;bt++){const t=(D.off+(bar-1)*4+bt*4/N)*D.spb-(MO?0:1.5/speed());
+  cv=off;g=off.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,TW,TH);if(MO)front(t-D.spb/2,t);else{ZOOM=2.4;CY=0.3;draw(t);ZOOM=1;CY=0.55;}cv=main;g=mg;
   const x=bt*TW,y=(bar-a)*TH;mg.drawImage(off,x,y);mg.strokeStyle='#333b4c';mg.strokeRect(x+0.5,y+0.5,TW-1,TH-1);
-  mg.fillStyle='#e6ebf5';mg.font='bold 22px system-ui';mg.fillText(`${bar}.${bt+1}`,x+10,y+28);}
+  mg.fillStyle='#e6ebf5';mg.font='bold 22px system-ui';mg.fillText(MO?`${bar}.${(bt>>1)+1}.${bt%2*2}`:`${bar}.${bt+1}`,x+10,y+28);}
  document.title='sheet-ready';}
 else frame();
 </script></body></html>

@@ -57,6 +57,8 @@ def report(s, bars: str | None = None) -> str:
     rows.append((f"wrist turns {ROLL:.0f}° or more", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in sorted(sw, key=lambda x: x["b"]) if x["rot"] >= ROLL and here(x["b"])]))
     rows.append((f"one hand waits {IDLE:.0f} s or more", [f"{H[c]} {A(a)} to {A(b)}" for a, b, c in idle(sw, s.spb) if here(a) or here(b)]))
     rows.append(("flash with no note", [f"{A(b)} {'+'.join(v)}" for b, v in sorted(dark_flashes(m).items()) if here(b)]))
+    rows.append(("HOOK: the note lies behind its own cut, so the hand goes past it and back (look at `motion`)",
+                 [f"{A(x['b'])} {H[x['c']]}" for v, x in sorted(ST.along(sw, s.spb), key=lambda q: q[1]["b"]) if v < -.5 and here(x["b"])]))
     b0, b1 = s.bar_range(bars) if bars else (1, 10**6)
     rows.append(("bars with exactly the same cuts", ["=".join(map(str, g)) for g in SE.same_bars(s, m) if any(b0 <= b <= b1 for b in g)]))
     silent = [n for n in m.notes if here(n["b"]) and not (n.get("customData") or {}).get("snd")]

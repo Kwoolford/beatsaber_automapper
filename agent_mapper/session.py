@@ -27,6 +27,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
     session.py 1fa93-Expert preview 33                 # a 3D preview page from bar 33, with the song
     session.py 1fa93-Expert sheet 33-36                # a PNG of the player's view, one still per beat
+    session.py 1fa93-Expert motion 33-36               # where both sabers travel BETWEEN the notes: a still on every eighth, with trails
     session.py 1fa93-Expert arms 33-38                 # each hand's path as a picture, wrist rolls in red (armpath.py)
     session.py 1fa93-Expert next 33.1.0 R              # where that hand is, and what top mappers cut from there (strokes.py)
     session.py 1fa93-Expert shape 33-40                # your variety, crossing, arcs against human passages of that length
@@ -101,7 +102,7 @@ class OpError(Exception):
     pass
 
 
-READS = ("view", "check", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms")
+READS = ("view", "check", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms", "motion")
 
 
 def now_est() -> str:
@@ -1082,6 +1083,12 @@ def main(argv: list[str] | None = None) -> int:
     elif cmd == "preview":
         ap.add_argument("bar", type=int, nargs="?", default=1)
         print(preview(s, ap.parse_args(rest).bar))
+    elif cmd == "motion":
+        import preview
+        ap.add_argument("bars")
+        ap.add_argument("--width", type=int, default=230, help="pixels per still")
+        a = ap.parse_args(rest)
+        print(preview.sheet(s, *s.bar_range(a.bars), a.width, motion=True))
     elif cmd == "sheet":
         ap.add_argument("bars")
         ap.add_argument("--width", type=int, default=400, help="pixels per still")

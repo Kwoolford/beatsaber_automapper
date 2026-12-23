@@ -54,7 +54,7 @@ def test_a_map_file_is_read_with_the_session_views(tmp_path, monkeypatch):
     import study
     z = tmp_path / "some map.zip"
     info = {"_beatsPerMinute": 120, "_songFilename": "song.ogg", "_difficultyBeatmapSets": [{"_beatmapCharacteristicName": "Standard",
-            "_difficultyBeatmaps": [{"_difficulty": d, "_beatmapFilename": f"{d}.dat"} for d in ("Easy", "Hard")]}]}
+            "_difficultyBeatmaps": [{"_difficulty": d, "_noteJumpMovementSpeed": 16, "_beatmapFilename": f"{d}.dat"} for d in ("Easy", "Hard")]}]}
     dat = {"version": "3.3.0", "colorNotes": [{"b": 8.01, "x": 2, "y": 0, "c": 1, "d": 1}]}
     with zipfile.ZipFile(z, "w") as f:
         f.writestr("Info.dat", json.dumps(info))
@@ -67,3 +67,10 @@ def test_a_map_file_is_read_with_the_session_views(tmp_path, monkeypatch):
     assert s.addr(s.map().notes[0]["b"]) == "2.1.0"                  # beat 8 at 120 BPM = second 4, a few ms late
     with pytest.raises(SE.OpError):
         SE.main([str(z), "undo"])
+
+
+def test_a_note_behind_its_own_cut_is_a_hook():
+    import strokes
+    sw = lambda b, y, up: {"c": 1, "b": b, "cells": [[2, y]], "entry": [.3, 0 if up else 1], "exit": [.3, 1 if up else 0]}  # noqa: E731
+    assert strokes.along([sw(0, 0, False), sw(1, 2, True)], .3)[0][0] > 1.99          # down low, up high: the arm travels with the cut
+    assert strokes.along([sw(0, 2, False), sw(1, 0, True)], .3)[0][0] < -1.99         # down high, up low: past the note and back
