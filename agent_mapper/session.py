@@ -52,7 +52,9 @@ Ops (one per line in a file; `#` comments):
     move A H A2 [x,y] [CUT]    move it in time
     bomb A x,y                 a bomb                    unbomb A [x,y]
     wall A0 A1 x [w] [full|crouch|y,h]     an obstacle from A0 to A1 (default full height, width 1)
-    unwall A                   remove walls starting at A
+    wall A 16ms x [..]         a thin wall: a flash beside the player, on a hit (M67)
+    walls A0 A1 x [every N]    a roll of thin high walls from A0 up to A1 in lane x, N a 16th (default 2 = 32nds): a drum roll you can see
+    unwall A [A1]              remove walls starting at A (or from A up to A1)
     arc A H A2 [mid]           an arc between this hand's notes at A and A2 (mid = control 0-1, default 1)
     unarc A H                  remove the arc that starts at A, keep both notes (retyping a note keeps its arc)
     chain A H x,y [A2] [links]  a burst from this hand's note at A to tail cell x,y, along the cut (default 18 ms, 5 links; M57)
@@ -497,7 +499,8 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 dat["bombNotes"].remove(o)
             return f"removed {len(gone)} bomb(s) at {args[0]}", [b]
         if op == "wall":
-            b0, b1, x = s.beat(args[0]), s.beat(args[1]), int(args[2])
+            b0, x = s.beat(args[0]), int(args[2])
+            b1 = b0 + float(args[1][:-2]) / 1000 / s.spb if args[1].endswith("ms") else s.beat(args[1])
             w, y, h = 1, 0, 5
             for t in args[3:]:
                 if t == "full":
@@ -512,9 +515,18 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 raise OpError("wall end must be after its start")
             dat["obstacles"].append({"b": b0, "d": round(b1 - b0, 4), "x": x, "y": y, "w": w, "h": h})
             return f"wall x={x} w={w} {'crouch' if y == 2 else 'full' if (y, h) == (0, 5) else f'y={y} h={h}'} {args[0]}→{args[1]}", [b0, b1]
+        if op == "walls":
+            b0, b1, x = s.beat(args[0]), s.beat(args[1]), int(args[2])
+            step = .25 / int(args[-1] if len(args) > 3 else 2)
+            k = round((b1 - b0) / step)
+            if not 0 < k <= 64:
+                raise OpError("a roll runs from A0 up to a later A1, at most 64 walls")
+            dat["obstacles"] += [{"b": b0 + i * step, "d": round(.016 / s.spb, 4), "x": x, "y": 2, "w": 1, "h": 3} for i in range(k)]
+            return f"{k} thin walls in lane {x}, {args[0]} up to {args[1]}", [b0, b1]
         if op == "unwall":
             b = s.beat(args[0])
-            gone = [o for o in dat["obstacles"] if ME._near(o["b"], b)]
+            end = s.beat(args[1]) if len(args) > 1 else None
+            gone = [o for o in dat["obstacles"] if ME._near(o["b"], b) or (end is not None and b < o["b"] < end - 1e-3)]
             for o in gone:
                 dat["obstacles"].remove(o)
             return f"removed {len(gone)} wall(s) at {args[0]}", [b]

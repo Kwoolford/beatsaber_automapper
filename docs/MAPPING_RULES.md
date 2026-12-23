@@ -255,7 +255,13 @@ Expert .11/.25/.46, Expert+ .05/.20/.44; SO TIRED .21, .12, .17: in range, on th
 beat .80 (singles .53), on one of the song's loudest-fifth drum hits .39 (.23), with the other hand .19 (.34), then a gap of .33 s (.24). Two thirds stand upright. A median top map puts 2 % of its
 swings through one, a tenth of them 7 % or more. I had none, because no view showed them and the session tool replaced the second block without saying so; every accent I wrote was therefore a double, which is
 one reason my doubles share is high (M64). Before writing a double, ask whether the hit belongs to both arms or to the arm that is already leading. Read `strokes.py read 28240 65-72`, `study.py 1f8d6 22-29`.
-These numbers say where stacks sit, not that adding them makes a passage better: that is untested.
+First test (SO TIRED Expert+ 48-51, one judge): one arm stomps the four beats with stacks on 1 and 3, the other plays the riff in one fixed rhythm (M65), and they swap after two bars. It beat the version with
+traded cuts "clear", with fewer cuts (99 against 103): "the best music in either version". Lift straight up before a stack; a 60° turn into the heaviest hit was its worst moment.
+
+**M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
+start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
+3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing
+follows for a beat. Write `walls 72.2.0 72.3.0 0` (a roll) and `wall 9.1.0 16ms 0` (a flash), keep them clear of your own cuts in that lane, and choose three or four moments in a song. Blind packets leave a human map's walls out.
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 

@@ -1,4 +1,11 @@
-> **Resume here (2026-12-22, late evening EST, paced session).** Nothing is installed or shown to Kyle; not at 9.5.
+> **RESUME HERE (2026-12-23, 16:10 EST).** Nothing is installed or shown to Kyle; not at 9.5 (about 7.5 for Expert+, lower for the rest). Rules are at M67. Start with `docs/MAPPING_GUIDE.md`.
+> 1. **Judge the whole Expert+ again** (pair, with pace sheets): 48-51 are new (stacks, won "clear"), and 26, 28, 53-54, 83 and the walls have not been judged. Then lighten 67 and 71, and raise 82.
+> 2. **Use stacks where one arm already leads** in Expert and Hard; half their cuts sit in doubles (.51, top maps' p90 is about .45). Leave 77-78 alone, the sweep is an idea. `outputs/tools/census.py` lists every device against ours.
+> 3. Blind test 30 with stacks in the vocabulary from the first note. The tally is 17 of 29 votes since test 10, after four corrections (`CRITIC.md`, "Correction").
+> 4. Walls are in Expert+, Expert and Hard at a few moments; nobody has seen them in the game. Normal and Easy have none.
+> 5. Robo-Saber still needs Kyle's yes. No other model has tried the guide (that needs his OK too).
+
+> **Older note (2026-12-22, late evening EST, paced session).** Nothing is installed or shown to Kyle; not at 9.5.
 > Done since: Expert intro, Easy 17-24/42-56 (see the log). Next:
 > 1. Left from the four-difficulty pacing read: Expert thin 62-64 and 46-49, raise 74-76; Hard thin bar 12 (12 swings, its busiest) and maybe 77-78; Normal thin 62-64, raise 74-76; Easy thin 17-20 and 57-59, raise 75. The climax 81-84 is done in all.
 > 2. Expert+ 42-56 is still level (11.5): shape it. Judge 81, 38 and 62-63 as they are now. 3. Widen the cuts in use (11 against a median of 17).

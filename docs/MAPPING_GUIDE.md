@@ -23,6 +23,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it? Then look at `motion` and write down the weakest thing in the passage, in one sentence. **Fix that before you show it to anyone.** I once sealed "the same dive five times in eight bars" as my own weakest point; the judge said the same and I lost. Next time I fixed it first, and won.
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
    **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair: `critic.py pair OUT ID@112 ID 33-41` sets step 112 against now, blind, with the whole-song sheets and the question (`CRITIC.md`).
+   **Walls belong to the show** (M67): a flash beside the biggest slam, a roll on a drum fill, at a few moments that return. Nearly every top map has some.
 6. **Light it by hand on the notes**: `@65.3.0 ring,center,left,right fL cut`, then `lights 65-66` and `lights texture`. Read a human show first: `lightview.py 1f333 188-190` (rules L1-L7).
 7. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
 
@@ -81,6 +82,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Thinning to break a run | deleted notes to stop long even 8ths; the holes were worse | change the movement, keep the notes (M40) |
 | The return played like any other bar | the band slams back and the map does what it did before | one event found nowhere else, and pay it off in the next bar (M43) |
 | Copying a rhythm to a bar whose music lacks it | syncopated doubles from a syncopated riff pasted onto a plain chug | check that the guitar or voice attacks there |
+| Two devices I never looked for | no stacks and no walls in five maps, after 28 blind tests, because I compared only what my views showed | count every element in the raw files of the top maps against yours; an exact zero across all of them is a fault in the tool, not a fact |
 | A device no view shows | top mappers accent with one-arm stacks; my rows hid them, so I neither used them nor credited them, and two blind wins rested on that | when a human passage looks odd or thin, print its raw notes before judging it |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 

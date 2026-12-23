@@ -122,3 +122,12 @@ def test_a_stack_off_the_cut_or_the_grid_is_reported(sess):
     assert "leave the grid" in SE.do(sess, ["cell 1.1.0 R 2,2"], "too high")
     assert "not in line" in SE.do(sess, SE.expand("1.2.0 L10+20↓ kick"), "sideways")
     assert "is taken" in SE.do(sess, ["stack 1.1.0 R 2,1"], "again")
+
+
+def test_thin_walls_and_a_roll(sess):
+    do(sess, ["wall 1.1.0 16ms 0 2,3", "walls 1.3.0 1.4.0 3"], "scenery")
+    w = sess.map().dat["obstacles"]
+    assert len(w) == 9 and all(o["d"] * sess.spb < .02 for o in w)
+    assert [o["b"] for o in w if o["x"] == 3] == [2 + i / 8 for i in range(8)]
+    do(sess, ["unwall 1.3.0 1.4.0"], "gone")
+    assert len(sess.map().dat["obstacles"]) == 1

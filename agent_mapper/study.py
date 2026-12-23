@@ -79,19 +79,29 @@ class Study(SE.Session):
         if "colorNotes" in d:
             notes = [{k: n.get(k, 0) for k in "bxycd"} for n in d["colorNotes"]]
             arcs, chains = d.get("sliders", []), d.get("burstSliders", [])
+            bombs = [{k: n.get(k, 0) for k in "bxy"} for n in d.get("bombNotes", [])]
+            walls = [{**{k: o.get(k, 0) for k in "bdxywh"}, "fancy": bool(o.get("customData"))} for o in d.get("obstacles", [])]
         else:
             notes = [{"b": n["_time"], "x": n["_lineIndex"], "y": n["_lineLayer"], "c": n["_type"], "d": n["_cutDirection"]}
                      for n in d["_notes"] if n["_type"] in (0, 1)]
             arcs, chains = [], []
+            bombs = [{"b": n["_time"], "x": n["_lineIndex"], "y": n["_lineLayer"]} for n in d["_notes"] if n["_type"] == 3]
+            walls = [{"b": o["_time"], "d": o["_duration"], "x": o["_lineIndex"], "w": o["_width"], "fancy": bool(o.get("_customData")),
+                      "y": o.get("_lineLayer", 0) if o["_type"] == 2 else 2 * (o["_type"] == 1),
+                      "h": o.get("_height", 5) if o["_type"] == 2 else 3 if o["_type"] == 1 else 5} for o in d.get("_obstacles", [])]
+        # walls placed by mods, or outside the four lanes, are scenery: nobody dodges them
+        walls = [o for o in walls if not o.pop("fancy") and 0 <= o["x"] <= 3 and 1 <= o["w"] <= 4 and o["d"] > 0]
         self.clock = TM.beat_clock(d.get("bpmEvents") or [], bpm, g)
-        for q in [*notes, *arcs, *chains]:
+        for q in walls:
+            q["d"] = self.clock(q["b"] + q["d"]) - self.clock(q["b"])
+        for q in [*notes, *arcs, *chains, *bombs, *walls]:
             q["b"] = self.clock(q.get("b", 0))
             if "tb" in q:
                 q["tb"] = self.clock(q["tb"])
         self._m = type("M", (), {})()
         self._m.notes, self._m.bpm = sorted(notes, key=lambda n: (n["b"], n["c"])), g["bpm"]
         self._m.dat = {"colorNotes": self._m.notes, "sliders": [{**dict.fromkeys(("c", "b", "x", "y", "d", "tb", "tx", "ty", "tc"), 0), **a} for a in arcs],
-                       "burstSliders": [{**dict.fromkeys(("c", "b", "x", "y", "d", "tb", "tx", "ty", "sc"), 0), **a} for a in chains], "bombNotes": [], "obstacles": [],
+                       "burstSliders": [{**dict.fromkeys(("c", "b", "x", "y", "d", "tb", "tx", "ty", "sc"), 0), **a} for a in chains], "bombNotes": bombs, "obstacles": walls,
                        "basicBeatmapEvents": []}
 
     def addr(self, b: float) -> str:

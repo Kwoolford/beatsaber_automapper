@@ -34,6 +34,8 @@ def packet(kind: str, sid: str, diff: str, bars: str):
     # the same grid for all: a session made before the timing fix is read on its own grid
     view = SE.view(s, bars)
     view = "\n".join(re.sub(r"~(?=\s|$)", "", ln) if ln.startswith(("L map", "R map")) else ln for ln in view.splitlines())
+    if kind == "human":            # a blind pair is about the cuts; walls would tell the judge which side is human
+        view = "\n".join(ln for ln in view.splitlines() if not ln.startswith(("walls", "bombs")))
     roll = re.sub(r"\+0\.\d+", "", AP.text(sw, s.off, s.addr, b0, b1))
     return view + "\n\nWRIST ROLLS\n" + roll, (sw, s.off, b0, b1)
 
