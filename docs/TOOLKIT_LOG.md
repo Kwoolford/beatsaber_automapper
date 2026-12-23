@@ -211,3 +211,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert:** 30, 32 won 2-0. Intro 2-7, bar 46 and bar 64 rewritten, NOT judged yet.
 - **Hard:** 25-32 won 2-0, 10-16 won 2-0, 42-47 won 2-0. **Normal:** 69-78 won 2-0; 25-32 1-1, then 2-0 after a fix; 29 and 71.4 changed again since (unjudged).
 - **Easy:** 61 and 84 changed. Section ranking done; its three weakest (50-56, 17-24, 42-49) not reworked.
+- **Paced round (one judge per question):** Expert intro 2-7 preferred, "clear"; bar 46 kept in one place and bar 64 on the voice's 16ths both lost, reverted. Easy 17-24, 42-49 and 50-56 reworked, preferred in all three (beat 2 and the downbeats are played, both hands share the work, offbeats gone).
