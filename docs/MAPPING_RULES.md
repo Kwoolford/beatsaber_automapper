@@ -242,6 +242,9 @@ bar emptied where the music does not drop. A lone cut on a loud downbeat still s
 Confirmed twice more on Hard, at the same number of cuts: the chorus 25-32 (17 doubles against 24) won "clear", the first drop 9-16 (20 against 26) "slight". In a chorus, **set a bar
 of slams beside a bar of 8ths traded between the arms** (39624 Hard 42-43 does exactly that) and swap the arms' roles when the idea returns. `check` now prints the share
 of cuts in doubles: whole top maps 0.26-0.29 (Expert+ 0.35), 90th percentile about 0.45 (Expert+ 0.57); mine were 0.55 and no judge had ever named it.
+**Where it does not apply: a role that already lasts.** On Expert the chorus won ("slight-to-clear", 26 doubles against 31), but the same treatment of 42-48 lost "clear" (76 cuts against 82). The old
+bars gave the left the beat and the right the riff for four bars, then swapped them for two: "clear roles", a job "you can feel". Handing the line over every half bar has less intent than a role held
+for a phrase (M59). So ask first who does what for the next four bars. Trade in pairs where the honest answer is "both arms, everything".
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 

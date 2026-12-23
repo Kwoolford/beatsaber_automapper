@@ -38,6 +38,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Beat and answer | one arm on the beat, the other a 16th behind it, same direction (M58) | a bass blast or stab that always comes late | sealed note `docs/blind/27e38.md` |
 | Blast | one cut with a tail of links, `chain A H x,y` (M57) | a short sharp sound with space after it; rare outside bass music | `<zip of 27e38> motion 66-69` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
+| Pair, answer, double | one arm plays a quick pair, the other answers, both land together to close the bar; swap roles when it returns (M64) | the ordinary bar of a loud riff, on every difficulty | `study.py 39624 16-23 --diff Hard` |
+| Slams beside trades | a bar of doubles on the beat, then a bar of 8ths traded between the arms (M64) | choruses, first drops | `study.py 39624 42-43 --diff Hard` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
 | Hook | a flat pair out and back, returned to | a sung or played catchphrase | `read 2b1bc 71-74` |
 | Hold and air | one big double under arcs, then nothing | the loudest entry, a last chord | 28240, map bar 89 |
@@ -59,6 +61,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Reading quiet drums as a rest | the loudest guitar solo in the song had no notes | trust `★ SOLO`, not loudness |
 | Filling every detected attack | 90 swings where the human used 36 | pick the line that matters |
 | Loud section = many notes | six doubles where the human held one | weight comes from size, hold and the gap after |
+| Both arms on every beat | over half my cuts sat in doubles (top maps about 0.27), so no double was an accent; no judge named it, a count did | `check` prints the share; hand the line from arm to arm (M64) |
+| Thinning by silencing one arm | the other arm ticked on alone: a hole at full volume, lost three pairs of three | rest both arms together, or turn doubles into singles (M62, M63) |
 | Every note justified, no idea in the section | a chorus split syllable by syllable between hands | choose the movement first |
 | Living on ten cuts | shapes that are clean and dull | `next`, `shape` |
 | Mapping to a statistic | diagonals added to reach a share, and it zigzagged | numbers describe, never aim |
