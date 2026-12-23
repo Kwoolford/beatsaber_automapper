@@ -266,3 +266,13 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 67 as a weave: lost**, "slight, close to clear". Both hands swung into cells the other had just left, and taking the right hand off the 66.4 snare "makes the accent limp". Put back, with a wider ending; not judged. So arms split won 4 times (Expert and Hard 29-30, Expert+ 29/31, 39) and lost twice (Expert 69, Expert+ 67). Both losses were in bars with a running 16th figure; the wins were in strings of 8th-note slams.
 - **Blind test 27 (2c785 Let's Groove, first test on Hard) won 1-0**, "slight", 43 cuts against 34. My first version had 60: an Expert in a Hard's clothes; the tool's warning caught it before a judge did. M60. Tests 10-27: 18 of 28 votes.
 - **All SO TIRED maps are too dense** (M61). Judged edits ratcheted the density up. Next: thin them by hand, verses and the middle first, peaks last.
+
+### Thinning, and what it taught (2026-12-23, 10:00-10:25 EST; one judge per pair)
+- **Taking a down-up pair out of one arm loses.** Expert+ 47-55, Hard 42-49, Expert 42-49: 0 of 3, all "clear" on the passage (M62). The named holes were put back.
+- **What top maps do instead, measured** (M63): in a light bar both arms rest together; in an ordinary Hard or Expert bar about 27 % of the cuts sit in doubles. Mine: 55 %.
+- **Pair, answer, double** (M64): Hard 42-49 first try lost (lightest bar in a random place, 72-77° wrist turns), second try won; Hard chorus 25-32 won "clear"; Hard drop 9-16 won "slight"; Expert chorus 26-28 won, bar 31 put back to six slams on the judge's word.
+  **Expert 42-48 lost "clear"**: the old bars held a role for four bars, which beats trading every half bar. Undone.
+- **Control on the judge:** a loved human Hard passage beat the same passage with doubles stuffed in (CRITIC.md). One vote.
+- **Expert+ as a whole song**, this morning's map against the thinned one: thinned preferred, "slight", for its shape; the fuller one preferred on 25-32 alone. Fixed after: 26, 28 filled again, 53-54 ramp restored, a double on 83.1. Not judged since.
+- **Density now** (notes a second): Easy 1.82, Normal 2.51, Hard 3.72 (was 3.86), Expert 4.85 (5.06), Expert+ 5.83 (6.0). Still above the median top map; Kyle asked for about 5 on Expert+. The thinning changed the shape more than the total.
+- New in `check`: share of cuts in doubles, loud backbeats nobody cuts, and one-arm waits with a limit per difficulty.
