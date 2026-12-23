@@ -106,6 +106,17 @@ def nxt(s, addr: str, hand: str) -> str:
     return "\n".join(out)
 
 
+def reversals(sw: list[dict]) -> float:
+    """Share of cuts that are the exact opposite of the same hand's cut before (within 1.5 beats). A straight
+    down between two slants is 45 degrees off twice, and feels like a twist instead of a swing back."""
+    hit = []
+    for c in (0, 1):
+        h = [(s["b"], key(s)[2]) for s in sw if s["c"] == c]
+        hit += [(ARW.index(a) + 4) % 8 == ARW.index(b) for (t, a), (u, b) in zip(h, h[1:])
+                if u - t < 1.5 and a in ARW and b in ARW]
+    return float(np.mean(hit)) if hit else np.nan
+
+
 def feats(sw: list[dict], arcs: int | None = None) -> dict[str, float]:
     K = [[key(s) for s in sw if s["c"] == c] for c in (0, 1)]
     allk = K[0] + K[1]
@@ -120,6 +131,7 @@ def feats(sw: list[dict], arcs: int | None = None) -> dict[str, float]:
          "top row": np.mean([k[1] == 2 for k in allk]),
          "swings in doubles": 2 * len(both) / max(len(sw), 1),
          "opposite doubles": np.mean([T[0][t]["fore"] != T[1][t]["fore"] for t in both]) if both else np.nan,
+         "exact reversals": reversals(sw),
          "mean wrist roll (deg)": np.mean([s["rot"] for s in sw])}
     if len(allk) >= 100:
         w = [len(set(allk[i:i + 100])) for i in range(0, len(allk) - 99, 50)]
