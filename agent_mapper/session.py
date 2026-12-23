@@ -54,7 +54,7 @@ Ops (one per line in a file; `#` comments):
     unwall A                   remove walls starting at A
     arc A H A2 [mid]           an arc between this hand's notes at A and A2 (mid = control 0-1, default 1)
     unarc A H                  remove the arc that starts at A, keep both notes (retyping a note keeps its arc)
-    chain A H x,y A2 [slices]  a chain from this hand's note at A to tail cell x,y at A2 (slices default 4)
+    chain A H x,y [A2] [links]  a burst from this hand's note at A to tail cell x,y, along the cut (default 18 ms, 5 links; M57)
     copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
     blank a-b [H]              take out the notes and arcs of bars a..b (or one hand's), keep the lights: then retype them
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
@@ -488,12 +488,17 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 dat["sliders"].remove(a)
             return f"removed {len(gone)} arc(s) {'LR'[c]} at {args[0]}", [b]
         if op == "chain":
-            b, c, (tx, ty), b2 = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2]), s.beat(args[3])
+            b, c, (tx, ty) = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2])
+            rest = args[3:]
+            b2 = s.beat(rest.pop(0)) if rest and "." in rest[0] else b + .018 / s.spb       # top mappers: 0.016-0.054 s, 5 links
             h = _find(m, b, c)
-            sc = int(args[4]) if len(args) > 4 else 4
+            sc = int(rest[0]) if rest else 5
             dat["burstSliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "tb": b2,
                                         "tx": tx, "ty": ty, "sc": sc, "s": 1.0})
-            return f"chain {'LR'[c]} {args[0]} → {tx},{ty} at {args[3]} ({sc} links)", [b, b2]
+            way = {0: (0, 1), 1: (0, -1), 2: (-1, 0), 3: (1, 0), 4: (-1, 1), 5: (1, 1), 6: (-1, -1), 7: (1, -1)}.get(int(h["d"]))
+            off = way and way[0] * (tx - h["x"]) + way[1] * (ty - h["y"]) <= 0
+            return (f"chain {'LR'[c]} {args[0]} → {tx},{ty} ({sc} links, {(b2 - b) * s.spb * 1000:.0f} ms)"
+                    + (" ← the tail does not lie along the cut" if off else "")), [b, b2]
         if op == "light":
             import stage as ST
             b, grp = s.beat(args[0]), args[1].lower()

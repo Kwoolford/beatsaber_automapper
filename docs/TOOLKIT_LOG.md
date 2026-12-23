@@ -254,3 +254,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **A written rule is not a habit.** S7 (doubles may go opposite ways) was in the rules from blind test 1 and in the guide, yet .75 of my doubles are slams, above 9 in 10 top maps. A number in `check` with "you do this" found it in a minute. New row there; Expert+ and Hard are outside, the others not. First repair (29 and 31): preferred, "slight".
 - Looked at and dropped: correlation of the two arms' sideways paths. Mine are in the human range, so it finds nothing here.
 - **Blind test 24 (21c3a, Friday Night, a song in none of my notes) won 1-0**, "clear", but 80 cuts against 49 and the judge says that counted. The chase carried over; the drum break did not (M56). Tests 10-24: 15 of 25 votes.
+- **Blind test 25 (27e38, BREAKSH!T, heavy electronic, a style new to me) won 1-0**, "clear", 62 swings against 52. Tests 10-25: 16 of 26 votes; the last five: 4 of 5.
+- **Chains.** I had never used one, and the `chain` command could not make a normal one (it put the tail on a 16th; real ones last 18 ms). Command fixed, shape measured (M57). Not in any SO TIRED map yet.
