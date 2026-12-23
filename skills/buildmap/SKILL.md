@@ -18,7 +18,7 @@ get an honest second opinion. It never places a note for you.
 Work from the repository this file lives in (`dirname "$(readlink -f SKILL.md)"`, two levels up), with `.venv/bin/python`.
 1. Read `docs/MAPPING_GUIDE.md` in full. It is the method and the mistakes already made. Look rules up in `docs/MAPPING_RULES.md` as they are cited.
 2. Ask only what you cannot decide: the song, the difficulty, and any wish about style. Everything else is your call.
-3. `agent_mapper/songscore.py "<song>"`, then `--bars a-b` through the **whole** song. A new song takes a few minutes and about 20 GB of GPU memory. Read its grid line: `beat followed through the drums` means a live band whose tempo wanders. Work as usual, bars and 16ths hold; the map file carries the real tempo.
+3. `agent_mapper/songscore.py "<song>"`, then `--bars a-b` through the **whole** song. A new song takes a few minutes and about 20 GB of GPU memory. Read its grid line: `beat followed through the drums` means a live band whose tempo wanders. Work as usual, bars and 16ths hold; the map file carries the real tempo. If it says `ONLY n% OF KICKS AND SNARES ARE ON THE BEAT`, the grid is wrong and nothing here can fix it yet (free tempo, orchestras): say so and offer another song.
 4. `agent_mapper/session.py new "<song>" --diff ExpertPlus`, then `plan --set "…"`: for each section, who leads, which way of moving it gets, how full it is
    compared with its neighbours, and the two or three moments a player should remember. Name the lead hand's job in each section.
 

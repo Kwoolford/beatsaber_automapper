@@ -238,3 +238,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 
 - One suite run on 2026-12-23 08:30 EST reported a single failure that four further runs did not repeat; which test is unknown. The local runner now prints details.
 - **Bar 57 solved (S18).** The three stomps were three downs in a row. One sway instead, same rhythm: preferred, "slight". Also changed in Expert and Hard, not judged there. `check` now lists every hand that cuts the same way twice.
+- **Known limit: free tempo.** The William Tell Overture (47764) wanders between about 150 and 172 BPM without steady drums. Neither the fixed fit nor `tempomap.py` finds its beat, with drums or with every instrument, at any stiffness tried. The score warns; the skill now says to stop there. The published map does not follow the beat either (one fixed 169).
+- **SO TIRED Expert 62-64 thinned and 74-75 raised:** preferred, "clear" on the passage, "slight" on the song (one judge). Its complaint about 64 followed. Easy 75 and Normal 76 filled (not judged).

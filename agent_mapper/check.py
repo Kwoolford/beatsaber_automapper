@@ -20,6 +20,8 @@ IDLE = 2.0           # seconds one hand rests while the other keeps cutting
 
 # top maps, every 8-bar passage, p10 / p50 / p90 (2026-12-23: 510 passages of Expert+ down to 126 of Easy)
 CROSS = {"ExpertPlus": (.10, .23, .36), "Expert": (.07, .18, .32), "Hard": (0, .13, .27), "Normal": (0, .09, .26), "Easy": (0, .06, .20)}
+WRIST = {"ExpertPlus": (.03, .09, .17), "Expert": (.05, .12, .20), "Hard": (.08, .18, .30), "Normal": (.10, .20, .40), "Easy": (.11, .23, .43)}
+TRUE = {"ExpertPlus": (.39, .53, .65), "Expert": (.40, .48, .59), "Hard": (.37, .45, .57), "Normal": (.25, .48, .70), "Easy": (.21, .35, .52)}
 CUTS = {"ExpertPlus": (16, 23, 33), "Expert": (14, 19, 26), "Hard": (10, 15, 21), "Normal": (8, 12, 17), "Easy": (6, 9, 14)}
 
 
@@ -85,5 +87,7 @@ def report(s, bars: str | None = None) -> str:
         if bars and 6 <= b1 - b0 + 1 <= 10:
             lo, mid, hi = CUTS[s.meta["difficulty"]]
             out.append(f"different cuts {len(set(k))} (8-bar human passages {lo} / {mid} / {hi})" + (" <- few" if len(set(k)) < lo else ""))
-        out.append(f"exact reversals {ST.reversals(part):.2f} (top Expert+ passages 0.39 / 0.53 / 0.66, p10 / p50 / p90)")
+        of = lambda t: " / ".join(f"{q:.2f}" for q in t[s.meta["difficulty"]])  # noqa: E731
+        out.append(f"exact reversals {ST.reversals(part):.2f} (whole top maps {of(TRUE)})")
+        out.append(f"wrist turns of 50° or more {sum(x['rot'] >= 50 for x in part) / len(part):.2f} of swings (whole top maps {of(WRIST)}): some are normal")
     return "\n".join(out)
