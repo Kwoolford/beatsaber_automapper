@@ -14,3 +14,12 @@ Sealed before the human map was opened. One judge. First test made with the `mot
 
 Expectations: (a) the human also thins out in 23-24; (b) theirs plays the double-time drums in 26-28 more fully than mine; (c) theirs repeats a figure for the repeated line; (d) more stacks and crossed cuts than mine.
 What I like least: 26 has three ideas in one bar.
+
+## Result: one blind judge
+**Won 1-0** ("clear"). 78 cuts against the human's 76, so density did not decide it. What did: both arms landing on the drop, the build, and one arm holding while the other sings, with the same figure coming back on the same words.
+Worst bar of mine: 28.4, "the left saws alone".
+
+## Comparison (after the verdict)
+- (a) half right: theirs keeps moving in 23-24, single cuts with short arcs on held words. (b) wrong: 26-28 are as sparse as mine. (c) no repeated figure that I can see. (d) right about crossing: left in lane 3 and right in lane 2 again and again, few doubles.
+- **What theirs has that mine lacks:** almost every cut is single and crosses the body, so the whole passage dances from side to side. Their drop is one crossed left cut, not a slam.
+- **A warning about the judge:** it counted the human's crossing as discomfort ("arms are tangled"). About a quarter of cuts in maps players love cross the centre. So the judges lean towards tidy, home-lane maps, which is also my own habit. Do not use a judge's "too much crossing" to take crossing out.

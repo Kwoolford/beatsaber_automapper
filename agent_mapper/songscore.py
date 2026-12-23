@@ -444,8 +444,15 @@ def _seat_beat(sc: dict) -> None:
         g["phase"] = round(g["phase"] + (k if k < 3 else -1) * slot, 4)
         g["source"] += f"; beat moved by {k if k < 3 else -1} 16th ({share[k]:.0%} of kicks and snares were there)"
     elif share[0] < .35:
-        g["source"] += (f"; ONLY {share[0]:.0%} OF KICKS AND SNARES ARE ON THE BEAT (16ths of the beat: "
-                        + " ".join(f"{x:.0%}" for x in share) + "): check the tempo before trusting addresses")
+        where = "16ths of the beat: " + " ".join(f"{x:.0%}" for x in share)
+        t = np.array(hits)
+        fits = max(np.mean([abs(np.exp(2j * np.pi * w / cell).mean()) for i in range(0, len(t) - 23, 24) for w in [t[i:i + 24]]])
+                   for cell in (slot, slot / 2, slot * 2 / 3))       # 16ths, 32nds (a fast song read at half tempo), triplets
+        if fits > .6:                                    # the drums keep to the 16ths, only not to the beat: syncopated playing
+            g["source"] += (f"; the tempo fits (the drums keep to its cells), but only {share[0]:.0%} of kicks and snares are on the beat ({where}): "
+                            "is x.1.0 really where you would tap? Compare the bass and the words")
+        else:
+            g["source"] += f"; THE GRID IS WRONG: kicks and snares are nowhere near its 16ths ({where}). Do not map on these addresses"
 
 
 def spotlight(sc: dict, bar: int) -> str:

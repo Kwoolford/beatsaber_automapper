@@ -105,3 +105,7 @@ So the judges do better than guessing on clearly good against clearly bad, with 
 
 ## Pairs lean toward the busier passage (2026-12-22)
 A reader with eight bars in front of them sees no reason for restraint. In one pair the judge took the busier version, "clear", then changed the verdict after seeing both whole-song sheets. In the validity test the loved map won 5 of 5 votes where it had more notes and 4 of 6 where it had fewer. When two versions differ in density, give the judge `session.py <id> pace` for both and ask two questions: which passage, and which serves the song. Earlier density verdicts in the log were made without it.
+
+## A second lean: tidy, uncrossed arms (2026-12-23)
+In blind test 21 the judge counted the human map's crossed cuts against it. Top Expert+ maps have a hand over the centre in about 23 % of cuts, and players rate those maps highly. A judge reading text sees a tangle where a player feels a reach.
+Take a named collision seriously (check it in `motion`). Ignore "too much crossing" as a general complaint.
