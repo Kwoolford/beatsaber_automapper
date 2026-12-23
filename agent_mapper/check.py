@@ -54,7 +54,7 @@ def report(s, bars: str | None = None) -> str:
     rows: list[tuple[str, list[str]]] = []
     for k, v in SE._facts(m).items():
         rows.append((SE.FACT_LABEL[k], [f"{A(b)} {H[c]}" for b, c in sorted(v) if here(b)]))
-    rows.append(("same direction twice within 0.3 s", [f"{A(b)} {H[c]}" for b, c, _ in SE.quick_resets(m, s.spb) if here(b)]))
+    rows.append(("same direction twice within 0.3 s", [f"{A(b)} {H[c]}" for b, c, _ in SE.quick_resets(SE.swing_tags(s, m), s.spb) if here(b)]))
     rows.append(("sabers in each other's way", [f"{A(b)} {w}" for b, w in HD.clashes(sw, s.spb) if here(b)]))
     rows.append(("cut inside the same hand's arc", [f"{A(b)} {H[c]}" for b, c in HD.cut_while_holding(m.dat) if here(b)]))
     rows.append((f"wrist turns {ROLL:.0f}° or more", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in sorted(sw, key=lambda x: x["b"]) if x["rot"] >= ROLL and here(x["b"])]))

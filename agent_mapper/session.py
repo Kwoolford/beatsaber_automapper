@@ -88,6 +88,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
 
+import numpy as np  # noqa: E402
 import mapedit as ME  # noqa: E402
 import songscore as SS  # noqa: E402
 import tempomap as TM  # noqa: E402
@@ -739,6 +740,29 @@ def _map_rows(s: Session, m: ME.Map, parity: dict):
     return rows
 
 
+def swing_tags(s: Session, m: ME.Map) -> dict:
+    """(beat, color) -> 'F'/'B' per swing: 'r' added when the hand cuts the same way as before, '!' when it had under 0.2 s to go back.
+
+    From BeatLeader's analyzer. Our own simulator guesses sideways cuts wrong about half the time (175 of 387 in seven human
+    maps, 2026-12-23; under 1 % on every other cut), so it is only the stand-in when the analyzer is not built."""
+    if not m.notes:
+        return {}
+    try:
+        sw = s.swings()
+    except (OSError, RuntimeError):
+        return _parity_tags(m)
+    out: dict = {}
+    for c in (0, 1):
+        beats = np.array(sorted({float(n["b"]) for n in m.notes if int(n["c"]) == c}))
+        last = None
+        for x in sorted((x for x in sw if x["c"] == c), key=lambda x: x["b"]):
+            b = float(beats[np.abs(beats - x["b"]).argmin()])
+            same = last is not None and last["fore"] == x["fore"]
+            out[(round(b, 3), c)] = ("F" if x["fore"] else "B") + (("!" if (x["b"] - last["b"]) * s.spb < .2 else "r") if same else "")
+            last = x
+    return out
+
+
 def _parity_tags(m: ME.Map) -> dict:
     """(beat, color) -> 'F'/'B' per swing start, '!' added on a parity break (swing_sim)."""
     from beatsaber_automapper.evaluation import swing_sim as ss
@@ -769,11 +793,11 @@ def _parity_tags(m: ME.Map) -> dict:
     return tags
 
 
-def quick_resets(m: ME.Map, spb: float, under: float = .3) -> list[tuple[float, int, float]]:
+def quick_resets(tags: dict, spb: float, under: float = .3) -> list[tuple[float, int, float]]:
     """(beat, hand, seconds since that hand's last cut) where a hand repeats its direction with too little time to re-swing."""
     last: dict = {}
     out = []
-    for (b, c), v in sorted(_parity_tags(m).items()):
+    for (b, c), v in sorted(tags.items()):
         if v.endswith("r") and c in last and (b - last[c]) * spb < under:
             out.append((b, c, (b - last[c]) * spb))
         last[c] = b
@@ -795,7 +819,7 @@ def same_bars(s: Session, m: ME.Map) -> list[list[int]]:
 def view(s: Session, bars: str, sub: int = 4, song_rows: bool = True) -> str:
     b0, b1 = s.bar_range(bars)
     m = s.map()
-    rows = _map_rows(s, m, _parity_tags(m))
+    rows = _map_rows(s, m, swing_tags(s, m))
     txt = SS.bars_text(s.score, b0, b1, sub=sub, extra_rows=rows, legend=False)
     if not song_rows:
         keep = [ln for ln in txt.splitlines() if ln.startswith(("──", "L map", "R map", "bombs", "walls"))
@@ -811,7 +835,7 @@ def stats(s: Session) -> str:
     sc = s.score
     g = sc["grid"]
     notes = m.notes
-    tags = _parity_tags(m)
+    tags = swing_tags(s, m)
     breaks = sum(1 for v in tags.values() if v.endswith("!"))
     facts = _facts(m)
     out = [f"# {s.id}: {len(notes)} notes (L {sum(n['c'] == 0 for n in notes)} / R {sum(n['c'] == 1 for n in notes)}), "
@@ -819,7 +843,7 @@ def stats(s: Session) -> str:
            f"{len(m.dat['burstSliders'])} chains · {g['bpm']:.2f} BPM · NJS {s.meta['njs']}",
            "# stage: " + _stage_line(s, m),
            "# facts: " + ", ".join(f"{len(v)} {FACT_LABEL[k]}" for k, v in facts.items()) + f" ({breaks} swings tagged !)"]
-    quick = quick_resets(m, s.spb)
+    quick = quick_resets(tags, s.spb)
     out.append("# same way twice within 0.3 s (a hitch; in 9 of 10 top maps it never happens): "
                + (", ".join(f"{s.addr(b)} {'LR'[c]} {g:.2f} s" for b, c, g in quick) or "none"))
     out.append("# bars with exactly the same cuts (did you mean each return?): "
