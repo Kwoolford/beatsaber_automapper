@@ -31,6 +31,8 @@ python agent_mapper/session.py MAP.zip check 33-40 --diff Hard   # read ANY map 
 python agent_mapper/songscore.py <song> --bars 33-36   #       every instrument on 1/16 cells
                                                        #       <song> = a file, a name in data/test_songs, or a published map's id (its audio only)
                                                        #       a band that wanders in tempo is followed (tempomap.py); the grid line says so
+python agent_mapper/songscore.py <song> --grid try      #       the beat reads half, double or shifted? candidates; then --grid BPM@SECONDS,
+                                                       #       or --grid auto to undo (handgrid.py). Before `session.py new`
 python agent_mapper/session.py new <song> --diff Expert
 python agent_mapper/session.py <id> plan --set "…"     # your vision and section plan, first
 python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segment by segment

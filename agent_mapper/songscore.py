@@ -414,7 +414,8 @@ def load(spec: str, force: bool = False) -> dict:
         return _load(audio, force)
 
 
-def _load(audio: pathlib.Path, force: bool) -> dict:
+def _load(audio: pathlib.Path, force: bool, by_hand: bool = True) -> dict:
+    import handgrid
     import leadline
     sc = build(audio, force=force)
     d = leadline.fill(sc, audio, CACHE, force=force)
@@ -425,7 +426,8 @@ def _load(audio: pathlib.Path, force: bool) -> dict:
     import tempomap
     sc = tempomap.retime(sc, audio, CACHE)
     _seat_beat(sc)
-    return sc
+    hand = handgrid.read(sc["song"], CACHE) if by_hand else None
+    return handgrid.apply(sc, hand) if hand else sc
 
 
 def _seat_beat(sc: dict) -> None:
@@ -450,7 +452,7 @@ def _seat_beat(sc: dict) -> None:
                    for cell in (slot, slot / 2, slot * 2 / 3))       # 16ths, 32nds (a fast song read at half tempo), triplets
         if fits > .6:                                    # the drums keep to the 16ths, only not to the beat: syncopated playing
             g["source"] += (f"; the tempo fits (the drums keep to its cells), but only {share[0]:.0%} of kicks and snares are on the beat ({where}): "
-                            "is x.1.0 really where you would tap? Compare the bass and the words")
+                            "is x.1.0 really where you would tap? See --grid try")
         else:
             g["source"] += f"; THE GRID IS WRONG: kicks and snares are nowhere near its 16ths ({where}). Do not map on these addresses"
 
@@ -808,8 +810,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--listen", metavar="STEM", help="write a clip of one stem (or 'mix') for --bars")
     ap.add_argument("--npz", type=pathlib.Path, help="write the arrays")
     ap.add_argument("--force", action="store_true", help="rebuild the cached score")
+    ap.add_argument("--grid", metavar="try|auto|BPM@SECONDS", help="put the song on the beat you would tap (handgrid.py)")
     a = ap.parse_args(argv)
     audio = resolve_audio(a.song)
+    if a.grid:
+        import handgrid
+        fitted = _load(audio, False, by_hand=False)
+        print(handgrid.try_text(fitted) if a.grid == "try" else handgrid.choose(fitted, audio, CACHE, a.grid))
+        return 0
     sc = load(str(audio), force=a.force)
     if a.listen:
         if not a.bars:
