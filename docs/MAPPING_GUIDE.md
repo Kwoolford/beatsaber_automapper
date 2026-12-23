@@ -37,11 +37,12 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Stomp and throw | both arms down on 1, 2, 3, one lane further each time, thrown up on 4 (M43) | the bar where the band comes back; once per return | `read 246e1 27` |
 | See-saw | one arm up while the other goes down (S7) | a string of 8th slams, second time round, so the next slam lands; **not** a bar with a 16th run | `read 1fe6d 94` |
 | Tune over beat | one hand owns the tune, height following pitch; the other keeps 1 and 3 (M59) | a hook everyone knows over a steady beat | sealed note `docs/blind/8553.md` |
-| Beat and answer | one arm on the beat, the other a 16th behind it, same direction (M58) | a bass blast or stab that always comes late | sealed note `docs/blind/27e38.md` |
+| Beat and answer | one arm on the beat, the other a 16th behind it, same direction (M58) | a bass blast or stab that always comes late; a bar or two, not a whole passage (judges split) | sealed note `docs/blind/27e38.md` |
 | Blast | one cut with a tail of links, `chain A H x,y` (M57) | a short sharp sound with space after it; rare outside bass music | `<zip of 27e38> motion 66-69` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
 | Pair, answer, double | one arm plays a quick pair, the other answers, both land together to close the bar; swap roles when it returns (M64) | the ordinary bar of a loud riff, on every difficulty | `study.py 39624 16-23 --diff Hard` |
 | Slams beside trades | a bar of doubles on the beat, then a bar of 8ths traded between the arms (M64) | choruses, first drops | `study.py 39624 42-43 --diff Hard` |
+| Stack | one arm cuts two blocks in line with one swing, `R20+21↓`, then a little space (M66) | a loud hit that belongs to the arm already leading | `strokes.py read 28240 65-72` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |
 | Hook | a flat pair out and back, returned to | a sung or played catchphrase | `read 2b1bc 71-74` |
 | Hold and air | one big double under arcs, then nothing | the loudest entry, a last chord | 28240, map bar 89 |
@@ -80,6 +81,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Thinning to break a run | deleted notes to stop long even 8ths; the holes were worse | change the movement, keep the notes (M40) |
 | The return played like any other bar | the band slams back and the map does what it did before | one event found nowhere else, and pay it off in the next bar (M43) |
 | Copying a rhythm to a bar whose music lacks it | syncopated doubles from a syncopated riff pasted onto a plain chug | check that the guitar or voice attacks there |
+| A device no view shows | top mappers accent with one-arm stacks; my rows hid them, so I neither used them nor credited them, and two blind wins rested on that | when a human passage looks odd or thin, print its raw notes before judging it |
 | Trusting a tool that looked right | a human map read from the wrong bars for three rounds | check a view against raw note times when tempos differ |
 
 ## Is the toolkit helping?
@@ -92,7 +94,7 @@ Known gaps now:
 
 ## How good is a map made this way?
 The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
-Twenty-eight such tests so far (2026-12-23). In tests 10-27, 18 of 28 votes went to ours, one or two judges a test; test 28 is a slight win I do not count, because the human hears the weight of the song on a beat I cannot check. A mindless control lost 0-4, so the question discriminates. But judges lean toward the busier passage and toward tidy, uncrossed arms, and they cannot hear (`CRITIC.md`), so some of those votes are worth less than they look. All of it is on paper, over eight bars at a time. Nobody has played or heard any of it. No other model has tried this guide yet.
+Twenty-nine such tests so far (2026-12-23). Since test 10, 17 of 29 votes went to ours, one or two judges a test (test 28 is not counted). That is after a correction: until test 29 the packets showed a human's stack of blocks as one plain dot. Four tests with many stacks were judged again with the stacks visible, and two of the four went over to the human, one of them from "clear" to "clear". A mindless control lost 0-4, so the question discriminates. But judges lean toward the busier passage and toward tidy, uncrossed arms, and they cannot hear (`CRITIC.md`), so some of those votes are worth less than they look. All of it is on paper, over eight bars at a time. Nobody has played or heard any of it. No other model has tried this guide yet.
 
 ## Practical notes
 - `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out. If its bars feel like half bars or two bars, `--grid try` before you start.

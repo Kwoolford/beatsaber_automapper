@@ -46,6 +46,7 @@ beside it; acting on that is the mapper's choice.
 Ops (one per line in a file; `#` comments):
     note A H x,y CUT [SOUND]   a note, and the sound it plays (e.gtr kick vocals … free)   del A [H]   remove a hand's note (or both)
     33.1.0 L10↓ R20↓ kick      the same, compact: every hand at that moment on one line, one sound
+    33.1.0 R20+21↓ snare       a stack: two blocks, one swing. An accent for one arm (M66); same as `stack A H x,y` on a note
     name A [H] SOUND           say what a note plays, cut unchanged (one address at a time)
     cut A H CUT                change its cut            cell A H x,y     move it to another cell
     move A H A2 [x,y] [CUT]    move it in time
@@ -76,6 +77,7 @@ import argparse
 import datetime as _dt
 import collections
 import json
+import re
 import math
 import pathlib
 import shlex
@@ -278,6 +280,24 @@ def _find(m: ME.Map, b: float, c: int) -> dict:
     return n
 
 
+WAY = {0: (0, 1), 1: (0, -1), 2: (-1, 0), 3: (1, 0), 4: (-1, 1), 5: (1, 1), 6: (-1, -1), 7: (1, -1)}
+
+
+def _blocks(m: ME.Map, b: float, c: int) -> list[dict]:
+    """Every block one hand cuts at this moment: one, or a stack taken in one swing."""
+    return [n for n in m.at(b) if n["c"] == c]
+
+
+def _recell(stack: list[dict], first: dict, cell: tuple[int, int]) -> None:
+    """Move a swing so its first block lands on `cell`; the rest of the stack keeps its shape."""
+    dx, dy = cell[0] - first["x"], cell[1] - first["y"]
+    for n in stack:
+        if not (0 <= n["x"] + dx <= 3 and 0 <= n["y"] + dy <= 2):
+            raise OpError("part of the stack would leave the grid")
+    for n in stack:
+        n["x"], n["y"] = n["x"] + dx, n["y"] + dy
+
+
 def _in_range(o: dict, b0: float, b1: float) -> bool:
     return b0 - 1e-4 <= o["b"] < b1 - 1e-4
 
@@ -371,11 +391,17 @@ def expand(line: str) -> list[str]:
         return _expand_light(line)
     if len(q) < 2 or not q[0][0].isdigit():
         return [line]
-    hands = [x for x in q[1:] if len(x) >= 4 and x[0] in "LR" and x[1:3].isdigit()]
+    hands = [x for x in q[1:] if re.fullmatch(r"[LR]\d\d(\+\d\d)*\D\S*", x)]
     snd = [x for x in q[1:] if x not in hands]
     if not hands or len(snd) > 1:
         raise OpError(f"compact line needs `bar.beat.sub L10↓ R20↓ [sound]`, got {line!r}")
-    return [f"note {q[0]} {x[0]} {x[1]},{x[2]} {x[3:]}" + (f" {snd[0]}" if snd else "") for x in hands]
+    out = []
+    for x in hands:
+        cells, cut = re.fullmatch(r"[LR]((?:\d\d)(?:\+\d\d)*)(.+)", x).groups()
+        first, *more = cells.split("+")
+        out.append(f"note {q[0]} {x[0]} {first[0]},{first[1]} {cut}" + (f" {snd[0]}" if snd else ""))
+        out += [f"stack {q[0]} {x[0]} {e[0]},{e[1]}" for e in more]
+    return out
 
 
 def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
@@ -388,15 +414,28 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
     try:
         if op in ("note", "place"):
             b, c, (x, y), d = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2]), ME.parse_cut(args[3])
-            old = m.find(b, c)
-            if old is not None:
-                dat["colorNotes"].remove(old)
+            old = _blocks(m, b, c)
+            for o in old:
+                dat["colorNotes"].remove(o)
             new_n = {"b": b, "x": x, "y": y, "c": c, "d": d, "a": 0}
             if len(args) > 4:
                 import intent as IN
                 new_n["customData"] = {"snd": IN.parse(args[4])}
             dat["colorNotes"].append(new_n)
             return f"{'LR'[c]} {x},{y}{ME.ARROW[d]} at {args[0]}" + (f" = {args[4]}" if len(args) > 4 else "") + (" (replaced)" if old else ""), [b]
+        if op == "stack":
+            b, c, (x, y) = s.beat(args[0]), ME.parse_hand(args[1]), ME.parse_cell(args[2])
+            h = _find(m, b, c)
+            if any((n["x"], n["y"]) == (x, y) for n in m.at(b)):
+                raise OpError(f"{x},{y} is taken at {args[0]}")
+            new_n = {**{k: v for k, v in h.items() if k != "customData"}, "x": x, "y": y}
+            if "customData" in h:
+                new_n["customData"] = dict(h["customData"])
+            dat["colorNotes"].append(new_n)
+            dx, dy = x - h["x"], y - h["y"]
+            way = WAY.get(int(h["d"]))
+            off = max(abs(dx), abs(dy)) > 1 or (way and way[0] * dy != way[1] * dx)
+            return f"{'LR'[c]} at {args[0]} also takes {x},{y}" + (" ← not in line with the cut: one swing will not take both" if off else ""), [b]
         if op == "name":                                        # one address at a time: naming a note means reading it
             import intent as IN
             b = s.beat(args[0])
@@ -420,17 +459,20 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
         if op == "cut":
             b, c = s.beat(args[0]), ME.parse_hand(args[1])
             n = _find(m, b, c)
-            n["d"] = ME.parse_cut(args[2])
+            for x in _blocks(m, b, c):
+                x["d"] = ME.parse_cut(args[2])
             return f"{'LR'[c]} at {args[0]} now {ME.ARROW[n['d']]}", [b]
         if op == "cell":
             b, c = s.beat(args[0]), ME.parse_hand(args[1])
             n = _find(m, b, c)
-            n["x"], n["y"] = ME.parse_cell(args[2])
+            _recell(_blocks(m, b, c), n, ME.parse_cell(args[2]))
             return f"{'LR'[c]} at {args[0]} now {n['x']},{n['y']}", [b]
         if op == "move":
             b, c, b2 = s.beat(args[0]), ME.parse_hand(args[1]), s.beat(args[2])
             n = _find(m, b, c)
-            n["b"] = b2
+            stack = _blocks(m, b, c)
+            for x in stack:
+                x["b"] = b2
             for arc in dat["sliders"]:               # an arc goes with its note
                 if arc["c"] == c:
                     for k in ("b", "tb"):
@@ -438,9 +480,10 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                             arc[k] = b2
             for t in args[3:]:
                 if "," in t:
-                    n["x"], n["y"] = ME.parse_cell(t)
+                    _recell(stack, n, ME.parse_cell(t))
                 else:
-                    n["d"] = ME.parse_cut(t)
+                    for x in stack:
+                        x["d"] = ME.parse_cut(t)
             return f"moved {'LR'[c]} {args[0]} → {args[2]}", [b, b2]
         if op == "bomb":
             b, (x, y) = s.beat(args[0]), ME.parse_cell(args[1])
@@ -496,7 +539,7 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
             sc = int(rest[0]) if rest else 5
             dat["burstSliders"].append({"c": c, "b": b, "x": h["x"], "y": h["y"], "d": h["d"], "tb": b2,
                                         "tx": tx, "ty": ty, "sc": sc, "s": 1.0})
-            way = {0: (0, 1), 1: (0, -1), 2: (-1, 0), 3: (1, 0), 4: (-1, 1), 5: (1, 1), 6: (-1, -1), 7: (1, -1)}.get(int(h["d"]))
+            way = WAY.get(int(h["d"]))
             off = way and way[0] * (tx - h["x"]) + way[1] * (ty - h["y"]) <= 0
             return (f"chain {'LR'[c]} {args[0]} → {tx},{ty} ({sc} links, {(b2 - b) * s.spb * 1000:.0f} ms)"
                     + (" ← the tail does not lie along the cut" if off else "")), [b, b2]

@@ -121,3 +121,17 @@ human map's raw note times and ask what tune they spell.
 Four thinner versions of my own map had lost in a row, so I tested the judge. Two versions of a loved human Hard map (39624, bars 16-23): as published (41 cuts, 5 doubles), and with 18 cuts added by hand so both arms play nearly every beat (59 cuts, 21 doubles).
 The judge took the published one, "slight", in the passage and in the whole song: "eight doubles carry no accent and the hands do the same job"; in the original "one arm takes beats 1-2, the other 3-4" and the double at the new section "sounds like an arrival".
 One vote, one song. It says a lost thinning is worth reading for its reasons, not to be waved away as the lean toward the busier side.
+
+## Correction (2026-12-23): hidden stacks
+Until now the map rows drew a stack (two blocks, one swing) as a single cut, and `ASK.md` never explained `•`. 54 of the 82 human passages ever judged held at least one stack; most held one to three. Four two-way
+blind tests held many, and were judged again by one fresh judge each with stacks marked `²`:
+
+| Test | Stacked swings, human | Before | Now |
+|---|---|---|---|
+| 21 (3dbbe) | 8 of 76 | ours, clear | ours, slight |
+| 25 (27e38) | 8 of 52 | ours, clear | **human, clear** |
+| 27 (2c785, Hard) | 5 of 34 | ours, slight | ours, slight |
+| 29 (2185b) | 11 of 90 | ours, clear | **human, slight** |
+
+The new verdicts replace the old ones: 17 of 29 votes since test 10. With one judge a side this cannot separate the stacks from ordinary judge noise, and a verdict that turns from "clear" to "clear" says one judge is weak
+evidence either way. The older mixed rounds (r3-r14, t3-t6, cal1-2) were not run again; their scores for human passages may be a little low.

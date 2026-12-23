@@ -98,3 +98,27 @@ def test_a_stack_is_shown_as_one_marked_swing(sess):
     m.dat["colorNotes"] = [{"a": 0, "b": 0.0, "c": 1, "x": 2, "y": y, "d": 8} for y in (1, 2)] + [{"a": 0, "b": 1.0, "c": 1, "x": 2, "y": 0, "d": 1}]
     row = next(r for r in SE._map_rows(sess, m, {})(1, 0.0, sess.spb / 4, 16, 8) if r.startswith("R map"))
     assert row.split()[2].startswith("22•²") and "²" not in row.split()[6]
+
+
+def blocks(s, beat):
+    return sorted((n["x"], n["y"], n["d"]) for n in s.map().notes if abs(n["b"] - beat) < .01)
+
+
+def test_a_stack_is_one_swing_to_every_edit(sess):
+    do(sess, ["1.1.0 L10↓ R20+21↓ kick", "1.2.0 R31↗ kick"], "write")
+    assert blocks(sess, 0) == [(1, 0, 1), (2, 0, 1), (2, 1, 1)]
+    do(sess, ["cell 1.1.0 R 3,0"], "shift both")
+    assert blocks(sess, 0) == [(1, 0, 1), (3, 0, 1), (3, 1, 1)]
+    do(sess, ["cut 1.1.0 R ↑"], "turn both")
+    assert blocks(sess, 0)[1:] == [(3, 0, 0), (3, 1, 0)]
+    do(sess, ["move 1.1.0 R 1.3.0"], "move both")
+    assert blocks(sess, 0) == [(1, 0, 1)] and len(blocks(sess, 2)) == 2
+    do(sess, ["1.3.0 R20↓ kick"], "retype as one block")
+    assert blocks(sess, 2) == [(2, 0, 1)]
+
+
+def test_a_stack_off_the_cut_or_the_grid_is_reported(sess):
+    do(sess, ["1.1.0 R20+21↓ kick"], "write")
+    assert "leave the grid" in SE.do(sess, ["cell 1.1.0 R 2,2"], "too high")
+    assert "not in line" in SE.do(sess, SE.expand("1.2.0 L10+20↓ kick"), "sideways")
+    assert "is taken" in SE.do(sess, ["stack 1.1.0 R 2,1"], "again")

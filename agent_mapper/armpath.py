@@ -105,9 +105,9 @@ def draw(sw: list[dict], off: float, b0: int, b1: int, out: pathlib.Path, title:
                 if p:
                     a.plot([p["exit"][0], x0], [p["exit"][1], y0], ls=":", lw=1.1, color="#888888")
                 bad = s["rot"] > ROLL
-                a.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", lw=2.6 if bad else 1.8,
+                a.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", lw=(2.6 if bad else 1.8) + 2.4 * (len(s["cells"]) > 1),
                                                                    color="#ff0000" if bad else col, alpha=.85))
-                a.text(x0 + .04 * (i % 4), y0, f"{i + 1}" + (f" {s['rot']:.0f}°" if bad else ""), fontsize=8,
+                a.text(x0 + .04 * (i % 4), y0, f"{i + 1}" + ("²" if len(s["cells"]) > 1 else "") + (f" {s['rot']:.0f}°" if bad else ""), fontsize=8,
                        color="#ff0000" if bad else "black")
             a.set_xlim(-1.6, 1.6)
             a.set_ylim(-.75, 1.75)

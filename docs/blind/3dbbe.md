@@ -19,6 +19,8 @@ What I like least: 26 has three ideas in one bar.
 **Won 1-0** ("clear"). 78 cuts against the human's 76, so density did not decide it. What did: both arms landing on the drop, the build, and one arm holding while the other sings, with the same figure coming back on the same words.
 Worst bar of mine: 28.4, "the left saws alone".
 
+**Judged again (2026-12-23) with the human's 8 stacks visible: still won, now "slight".**
+
 ## Comparison (after the verdict)
 - (a) half right: theirs keeps moving in 23-24, single cuts with short arcs on held words. (b) wrong: 26-28 are as sparse as mine. (c) no repeated figure that I can see. (d) right about crossing: left in lane 3 and right in lane 2 again and again, few doubles.
 - **What theirs has that mine lacks:** almost every cut is single and crosses the body, so the whole passage dances from side to side. Their drop is one crossed left cut, not a slam.

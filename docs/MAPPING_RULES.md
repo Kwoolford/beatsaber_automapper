@@ -197,7 +197,7 @@ shape and lost the bar. In a break, write down the hits first, then find hands f
 **M57. A chain is a blast.** Measured, 193 chains in the 13 top Expert+ maps whose format allows them; 7 use any, most under 1 per 100 notes, the two heavy-bass ones about 4. It is one cut with a tail: 0.018 s long, 5 links (5-9), the tail one or two
 cells further *along the cut* (`↓` to the cell below, `↙` to the cell down-left). The same hand cuts again 0.4 s later (0.2 at the least); one in three has the other hand cutting with it. Use it for a short sharp sound that a plain note undersells: a bass
 blast, a brass stab, a vocal shout. *Human examples:* `session.py <zip of 27e38> view 66-69`, `2b1bc`.
-**M58. Beat in one arm, late answer in the other.** Blind test 25, won "clear". When a sound follows the beat by a 16th every time (a swelling bass blast), give the beat to one arm and the answer to the other, both cutting the same way: "you feel the lurch
+**M58. Beat in one arm, late answer in the other.** Blind test 25, first won "clear", then **lost "clear"** when judged again on a corrected packet: one judge felt the lurch, the next called it "a flam exercise" that says the same thing in the build and in the return. So use it for a bar or two where the late sound is really heard, not as the passage's only idea. When a sound follows the beat by a 16th every time (a swelling bass blast), give the beat to one arm and the answer to the other, both cutting the same way: "you feel the lurch
 in your arms". The human used one-hand chains there and then locked both hands to the beat. When the figure returns, change something: the judge named my exact repeat (66 = 68) as my worst moment.
 
 **M59. One hand owns the tune, the other holds the beat.** Blind test 26 (Blinding Lights hook), won "clear" with two judges (with 58 cuts against 40, so not on equal terms). Both maps traced nearly the same tune (24 of the human's 35 onsets are in my right hand, all five in bar 17). The human passed it between the hands, "so
@@ -250,6 +250,12 @@ for a phrase (M59). So ask first who does what for the next four bars. Trade in 
 moving the cells. The judge called it "a hummable riff" and my passage, with a new rhythm in every bar, "less settled". When the band repeats a figure, a player wants to learn it in one bar and
 own it by the third. Change the rhythm when the music does (M26, M27: keep the shape, break it once). Measured, bars that repeat the exact rhythm of one of the two bars before: top maps p10/50/90 Hard .14/.31/.55,
 Expert .11/.25/.46, Expert+ .05/.20/.44; SO TIRED .21, .12, .17: in range, on the restless side.
+
+**M66. A stack is an accent for one arm.** Two blocks in line, one swing: `33.1.0 R20+21↓ snare`. Measured over 92 top maps (Hard to Expert+, 2,218 stacks against 64,342 single cuts): on a
+beat .80 (singles .53), on one of the song's loudest-fifth drum hits .39 (.23), with the other hand .19 (.34), then a gap of .33 s (.24). Two thirds stand upright. A median top map puts 2 % of its
+swings through one, a tenth of them 7 % or more. I had none, because no view showed them and the session tool replaced the second block without saying so; every accent I wrote was therefore a double, which is
+one reason my doubles share is high (M64). Before writing a double, ask whether the hit belongs to both arms or to the arm that is already leading. Read `strokes.py read 28240 65-72`, `study.py 1f8d6 22-29`.
+These numbers say where stacks sit, not that adding them makes a passage better: that is untested.
 
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 
