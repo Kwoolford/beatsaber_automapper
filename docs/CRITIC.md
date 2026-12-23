@@ -135,3 +135,8 @@ blind tests held many, and were judged again by one fresh judge each with stacks
 
 The new verdicts replace the old ones: 17 of 29 votes since test 10. With one judge a side this cannot separate the stacks from ordinary judge noise, and a verdict that turns from "clear" to "clear" says one judge is weak
 evidence either way. The older mixed rounds (r3-r14, t3-t6, cal1-2) were not run again; their scores for human passages may be a little low.
+
+## Judge by feel (2026-12-23, the project owner's call)
+"Stay away from automated scripts testing and judge based on how you feel, or how the subagent feels." So: no edits to reach a count or a share, and no verdict from one. Give the judge both films (`playthrough.py film`, copied into the
+packet as `film_A.png` and `film_B.png`) and ask for the body: play each bar in your head, what do your arms do, power, flow, boredom, fatigue, surprise; can you name each arm's intent; best and worst moment; a mark out of 10 where 10 is the best mappers;
+what separates it from 9.5. The first judge asked this way gave 6.5 and the most useful notes so far: "the idea is good but undersold", "the solos ignore the guitar's accents", "68 fizzles".

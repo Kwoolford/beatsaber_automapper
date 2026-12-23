@@ -283,3 +283,8 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **New: stacks.** Map rows mark them `²`, arm pictures draw them thick, `R20+21↓` and `stack A H x,y` write them, and cut, cell, move and retype treat a stack as one swing. Before, a second block for the same hand silently replaced the first. M66.
 - **SO TIRED Expert+ 48-51 rewritten** with stacks: won "clear" for the passage, "slight" for the song, 99 cuts against 103. Two 60° turns the judge named were fixed after.
 - **Census of every device** (63 top maps against ours) found that human walls and bombs were never loaded. Fixed in `study.py`; `wall A 16ms x`, `walls A0 A1 x` and `unwall A A1` added; Expert+, Expert and Hard have walls at a few moments (not judged, not seen in the game). M67. Still at zero in ours: dots, sliders, crossed doubles.
+
+## Watching the map being played (2026-12-23, evening)
+- **`playthrough.py`**: Robo-Saber (MIT) plays any map zip locally in about 20 s, and `film` draws both sabers on every eighth. Its model file opens in torch's safe mode; the tool forces that. It lives outside this repo, in its own environment.
+- SO TIRED Expert+ by feel: 49, 50 and 84 fixed (a stack the arm slid past, a lunge from under the other arm); five cramped down-right cuts in the left's own corner straightened; 67-68 rewritten as a one-arm riff ride that changes hands
+  (blind, with films: preferred "slight to clear", 6.5 against 6), then shaped after the judge's notes: it climbs with the guitar, a stack marks the handover, a rising fill throws both arms into 69. That last edit is not judged yet.

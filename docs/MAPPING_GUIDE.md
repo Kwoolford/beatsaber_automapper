@@ -21,6 +21,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
    **Then read `session.py ID figures`** (M26, M27, M29): a riff that returns should keep its shape and break once; it also lists the stretches without a double (a map with none is spending its landings everywhere) and the longest rests, so you can see whether they fall where the music opens up.
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
 4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it? Then look at `motion` and write down the weakest thing in the passage, in one sentence. **Fix that before you show it to anyone.** I once sealed "the same dive five times in eight bars" as my own weakest point; the judge said the same and I lost. Next time I fixed it first, and won.
+   **Then watch someone play it**: `playthrough.py play` and `film` (a simulated player trained on real ones). Go bar by bar and say what your arms feel: weight, sweep, a lunge, boredom, no breath. Fix what you feel, not what a number says. A film found a cramped cut I had used five times and eight bars without a breath; no check had.
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
    **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair: `critic.py pair OUT ID@112 ID 33-41` sets step 112 against now, blind, with the whole-song sheets and the question (`CRITIC.md`).
    **Walls belong to the show** (M67): a flash beside the biggest slam, a roll on a drum fill, at a few moments that return. Nearly every top map has some.
@@ -90,7 +91,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 Ask this at every step. When you do something twice by hand, keep a fact in your head, or are surprised by a human map, the toolkit has a gap: fix it, then log it in `TOOLKIT_LOG.md`.
 Known gaps now:
 - Fast or distorted runs have rough pitches.
-- Nothing plays the map. `motion` models where both sabers travel between cuts; how it feels to a body is still inferred.
+- `playthrough.py` plays the map with a simulated body (Robo-Saber). It misses a block or two by chance, so a single stumble is a question; a stumble where the path also looks forced is a fault. It hears no music.
 - The drum detector stamps some songs' hits up to 25 ms early. The grid allows for it; do not move notes to follow it.
 - The critic reads notes, not sound, and rates some loved human maps low.
 
