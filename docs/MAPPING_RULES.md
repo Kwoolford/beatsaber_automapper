@@ -246,6 +246,11 @@ of cuts in doubles: whole top maps 0.26-0.29 (Expert+ 0.35), 90th percentile abo
 bars gave the left the beat and the right the riff for four bars, then swapped them for two: "clear roles", a job "you can feel". Handing the line over every half bar has less intent than a role held
 for a phrase (M59). So ask first who does what for the next four bars. Trade in pairs where the honest answer is "both arms, everything".
 
+**M65. Hold one rhythm for the phrase; vary the arms, not the rhythm.** Blind test 28 (1fccd, Hard): the human plays 1, 1.2, 2.2, 3, 3.2 and a breath, five bars running, handing it from arm to arm and
+moving the cells. The judge called it "a hummable riff" and my passage, with a new rhythm in every bar, "less settled". When the band repeats a figure, a player wants to learn it in one bar and
+own it by the third. Change the rhythm when the music does (M26, M27: keep the shape, break it once). Measured, bars that repeat the exact rhythm of one of the two bars before: top maps p10/50/90 Hard .14/.31/.55,
+Expert .11/.25/.46, Expert+ .05/.20/.44; SO TIRED .21, .12, .17: in range, on the restless side.
+
 **M50. A low cut between two slants is the slants' true opposite.** `01↖ 10↓ 01↖` twists the wrist 45° twice; `01↖ 10↘ 01↖` swings out and back. Keep the straight down for a two-hand slam or after a straight up. Top Expert+ maps reverse exactly on 53% of cuts (p10-p90 39-66%, passages of the same length); see "exact reversals" in `shape`. One judge preferred it in both pairs, slightly: "few players would notice blind". It is a comfort fix, not an idea.
 
 **M51. Decide density on the whole song, never on a passage.** My second verse (SO TIRED 57-63) had 13 swings a bar, as many as the peak after it, though the first verse has 8. Nobody noticed in a dozen eight-bar pairs. Thinned to 9, it lost the passage "clear" and won the song "slight", from the same judge minutes apart: the busier bars are better bars, the lighter ones make a better song. Read `pace` before and after any change of density. The same kind of section gets a similar weight each time it comes back, and a peak needs something lower in front of it. Thin by letting one hand carry the lead and the other mark; a kick left empty in the middle of a line sounds like a missing note, not a rest.

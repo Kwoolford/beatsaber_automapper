@@ -10,6 +10,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 ## The loop
 1. **Listen on paper.** `songscore.py SONG --bars a-b`. Per bar: who leads as heard, what the drums do, where something stops, climbs or plays alone (`★ SOLO`).
 2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
+   **Know the scale of the difficulty before you write** (M61, M63). Cuts in a median bar of the top maps: Easy 3, Normal 4, Hard 6, Expert 7, Expert+ 9, and about a quarter of them in doubles (Expert+ a third). It is a scale to stand on, not a target: the song decides which bars are full. Starting too full is hard to undo, because thinning lost every time it was done by deleting (M62).
+   **Say who does what for the next four bars** (M59, M64): "left keeps the beat, right plays the riff, then they swap". If the honest answer is "both arms, everything", choose again.
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
    **Rewriting bars you already have?** `blank 58-60` takes the notes out and leaves the lights. Then run `check 58-60`: it lists tangles, silent notes, stray flashes and copied bars with their addresses. Clean means nothing is broken, not that it is good.
    **A build** gets more notes, not bigger ones (M52).
@@ -66,7 +68,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Every note justified, no idea in the section | a chorus split syllable by syllable between hands | choose the movement first |
 | Living on ten cuts | shapes that are clean and dull | `next`, `shape` |
 | Mapping to a statistic | diagonals added to reach a share, and it zigzagged | numbers describe, never aim |
-| A new rhythm in every bar | clever bars that never add up to a groove | `rhythm`: answer the loop, mirrored |
+| A new rhythm in every bar | clever bars that never add up to a groove; I did it again in blind test 28 with this row already written | `rhythm`: answer the loop, mirrored; hold one rhythm for the phrase and vary the arms (M65) |
 | Even weight in every bar | nothing feels like an event | thin wide bars, then one full one (M20) |
 | A device sits in the notes and is never used | "one hand sings" was in this guide for a day while my riff bars had a second hand tapping along | after a section, go down the movement table and ask of each row: would it suit a bar here better? |
 | One line passed L-R-L-R | the hands took turns on a single guitar line because it is the easy way to stay legal | give a hand the phrase, hand over where they meet or the music changes (M2) |
@@ -90,7 +92,7 @@ Known gaps now:
 
 ## How good is a map made this way?
 The honest measure is a blind pair against the human map of a song you have not opened: seal your reasons in `docs/blind/`, map 8 bars, two judges with the slots swapped.
-Twenty-six such tests so far (2026-12-23). Since test 10, 17 of 27 votes went to ours, one or two judges a test. A mindless control lost 0-4, so the question discriminates. But judges lean toward the busier passage and toward tidy, uncrossed arms, and they cannot hear (`CRITIC.md`), so some of those votes are worth less than they look. All of it is on paper, over eight bars at a time. Nobody has played or heard any of it. No other model has tried this guide yet.
+Twenty-eight such tests so far (2026-12-23). In tests 10-27, 18 of 28 votes went to ours, one or two judges a test; test 28 is a slight win I do not count, because the human hears the weight of the song on a beat I cannot check. A mindless control lost 0-4, so the question discriminates. But judges lean toward the busier passage and toward tidy, uncrossed arms, and they cannot hear (`CRITIC.md`), so some of those votes are worth less than they look. All of it is on paper, over eight bars at a time. Nobody has played or heard any of it. No other model has tried this guide yet.
 
 ## Practical notes
 - `songscore.py` on a new song separates the instruments on the GPU and needs about 20 GB of its memory. Score songs one at a time: two at once run out. If its bars feel like half bars or two bars, `--grid try` before you start.
