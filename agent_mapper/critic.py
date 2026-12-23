@@ -59,6 +59,21 @@ Be blunt. Under 350 words.
 """
 
 
+ASK_MAPS = """# Judge one blind pair
+Two maps, A and B, of bars {bars} of the same song, {diff}. The letters carry no meaning.
+""" + ASK.split("same song. The letters carry no meaning.\n")[1].split("2. **The song.**")[0] + """2. More notes is not better and fewer is not better. Say whether density influenced your choice.
+3. The worst moment in each version, with its address, and what you would do there instead.
+
+Be blunt. Under 300 words.
+"""
+
+
+def counts(view: str) -> dict:
+    """Cuts and doubles in a packet's map rows, so nobody counts them by eye."""
+    rows = [[bool(re.match(r"\d\d\S", w)) for w in re.sub(r"^[LR] map", "", ln).split()] for ln in view.splitlines() if ln.startswith(("L map", "R map"))]
+    return {"cuts": sum(map(sum, rows)), "doubles": sum(a and b for l, r in zip(rows[::2], rows[1::2]) for a, b in zip(l, r))}
+
+
 def pair(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="critic.py pair")
@@ -82,16 +97,18 @@ def pair(argv: list[str]) -> int:
     else:
         random.SystemRandom().shuffle(order)
     diff = SE.Session(a.new).meta["difficulty"]
+    n = {}
     for L, sid in zip("AB", order):
         s = SE.Session(sid)
         txt, d = packet("session", sid, diff, a.bars)
+        n[L] = counts(txt)
         (out / f"{L}.txt").write_text(f"VERSION {L} · {diff}\n\n{txt}\n")
         AP.draw(*d, out / f"{L}.png", f"version {L}")
         (out / f"pace_{L}.txt").write_text(PC.report(s) + "\n")
     if (out / "A.txt").read_text().replace("VERSION A", "") == (out / "B.txt").read_text().replace("VERSION B", ""):
         print(f"⚠ the two versions are identical in bars {a.bars}")
     (out / "ASK.md").write_text(ASK.format(bars=a.bars, diff=diff))
-    pathlib.Path(str(out).rstrip("/") + ".key.json").write_text(json.dumps(dict(zip("AB", order)), indent=1))
+    pathlib.Path(str(out).rstrip("/") + ".key.json").write_text(json.dumps({**dict(zip("AB", order)), "counts": n}, indent=1))
     print(f"pair in {out}: give the judge {out}/ASK.md. The key is {out}.key.json; read it after the verdict.")
     return 0
 
@@ -106,15 +123,20 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     specs = argv[1:]
     random.SystemRandom().shuffle(specs)  # never seed this from the packet: equal-shaped packets then all get one order
-    key = {}
+    key, n = {}, {}
     for i, sp in enumerate(specs):
         kind, sid, diff, bars = sp.split(":")[:4]
         L = chr(65 + i)
         txt, d = packet(kind, sid, diff, bars)
         (out / f"{L}.txt").write_text(f"PASSAGE {L} · difficulty {diff}\n\n{txt}\n")
         AP.draw(*d, out / f"{L}.png", f"passage {L}")
-        key[L] = sp
-    pathlib.Path(str(out).rstrip("/") + ".key.json").write_text(json.dumps(key, indent=1))
+        key[L], n[L] = sp, counts(txt)
+    if len(key) == 2 and specs[0].split(":")[3] == specs[1].split(":")[3]:
+        (out / "ASK.md").write_text(ASK_MAPS.format(bars=bars, diff=diff))
+        c = sorted(x["cuts"] for x in n.values())
+        if c[1] > 1.2 * max(c[0], 1):
+            print(f"⚠ {c[1]} cuts against {c[0]}: judges lean to the busier passage, so a win of the busier one proves less")
+    pathlib.Path(str(out).rstrip("/") + ".key.json").write_text(json.dumps({**key, "counts": n}, indent=1))
     print(f"{len(key)} passages in {out}; key in {out}.key.json")
     return 0
 

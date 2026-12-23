@@ -114,3 +114,5 @@ Take a named collision seriously (check it in `motion`). Ignore "too much crossi
 Test 26: the first judge called four empty downbeats in a human map "missed notes". They were a choice: that mapper plays only the famous hook, gaps included. A second judge, letters swapped, was told that following only the tune is legitimate and that transcribed times
 can be a 16th off. Same choice, same size. So the lean did not decide that pair, but the sentence is now part of every question (`critic.py pair` writes it; add it by hand to a human-against-mine question). Before believing a verdict about "missing" notes, print the
 human map's raw note times and ask what tune they spell.
+
+**The tool counts and asks (2026-12-23).** With two passages of the same bars, `critic.py OUT spec spec` now writes `ASK.md` too, puts cuts and doubles into the key, and warns when one side has over 20 % more cuts. Do not count by eye: I did for test 26 and was wrong on all four numbers.
