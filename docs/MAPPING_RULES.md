@@ -258,6 +258,11 @@ one reason my doubles share is high (M64). Before writing a double, ask whether 
 First test (SO TIRED Expert+ 48-51, one judge): one arm stomps the four beats with stacks on 1 and 3, the other plays the riff in one fixed rhythm (M65), and they swap after two bars. It beat the version with
 traded cuts "clear", with fewer cuts (99 against 103): "the best music in either version". Lift straight up before a stack; a 60° turn into the heaviest hit was its worst moment.
 
+**M68. One section, one motif: teach it, then make it grow.** A critic who watched the whole of SO TIRED being played gave it 6/10: "the map keeps inventing new bars when it should be building on its best ones". Bars 42-55 sit on one guitar
+riff, and I had written fourteen different bars. Rewritten with one figure (1, 1.2, 2.1, 3, 3.2, 4.1): one arm alone over snares, the other arm, heavier snares, a stomp on every beat, then both arms together and a dead stop. Blind, with films:
+7 against 5.5, "I know it by bar 43", "a payoff I saw coming". Find the bar the critics can already name and build the section from it. Limits it named: one rhythm for fourteen bars is about two too many, so change the ending every second bar,
+and let every bar of the payoff be bigger than the last. Keep the drum arm in its own outer lane, or its block hides the riff's when it crosses.
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing

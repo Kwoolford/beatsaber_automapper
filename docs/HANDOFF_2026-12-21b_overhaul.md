@@ -1,4 +1,7 @@
-> **RESUME HERE (2026-12-23, 16:10 EST).** Nothing is installed or shown to Kyle; not at 9.5 (about 7.5 for Expert+, lower for the rest). Rules are at M67. Start with `docs/MAPPING_GUIDE.md`.
+> **RESUME HERE (2026-12-23, evening).** Judge by feel, not by counts (`CRITIC.md`, "Judge by feel"). Robo-Saber is installed; watch every edit with `playthrough.py`. Expert+ is about 6-6.5/10 by a critic who saw all of it; the work list is
+> the last "Next" line of `TOOLKIT_LOG.md`. Nothing is installed in the game or shown to Kyle.
+
+> **Older note (2026-12-23, 16:10 EST).** Nothing is installed or shown to Kyle; not at 9.5 (about 7.5 for Expert+, lower for the rest). Rules are at M67. Start with `docs/MAPPING_GUIDE.md`.
 > 1. **Judge the whole Expert+ again** (pair, with pace sheets): 48-51 are new (stacks, won "clear"), and 26, 28, 53-54, 83 and the walls have not been judged. Then lighten 67 and 71, and raise 82.
 > 2. **Use stacks where one arm already leads** in Expert and Hard; half their cuts sit in doubles (.51, top maps' p90 is about .45). Leave 77-78 alone, the sweep is an idea. `outputs/tools/census.py` lists every device against ours.
 > 3. Blind test 30 with stacks in the vocabulary from the first note. The tally is 17 of 29 votes since test 10, after four corrections (`CRITIC.md`, "Correction").
