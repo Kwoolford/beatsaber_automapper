@@ -45,6 +45,8 @@ Open only the files in this folder. Do not look for a key, and do not change any
 How to read `A.txt` and `B.txt`: each bar has 16 columns (16ths). The instrument rows show what sounds. The `L map` and
 `R map` rows show the cuts: column 0-3, row 0 (bottom) to 2 (top), arrow, then F or B for forehand or backhand; `(` and `)`
 start and end an arc. Addresses are bar.beat.sub, sub 0-3. The PNGs show each arm's path.
+The rows come from a transcriber: melody times can be a 16th off. A map may follow the beat, or only the tune with its
+gaps, or both; each is a legitimate choice, so judge how well it is carried out for someone who knows the song by ear.
 
 1. **The passage.** Imagine playing both to the music, as someone who plays {diff} well. Which is more enjoyable, which
    expresses the music better, which is more comfortable? Choose one, and say how large the difference is: negligible,

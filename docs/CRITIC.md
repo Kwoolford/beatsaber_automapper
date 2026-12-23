@@ -109,3 +109,8 @@ A reader with eight bars in front of them sees no reason for restraint. In one p
 ## A second lean: tidy, uncrossed arms (2026-12-23)
 In blind test 21 the judge counted the human map's crossed cuts against it. Top Expert+ maps have a hand over the centre in about 23 % of cuts, and players rate those maps highly. A judge reading text sees a tangle where a player feels a reach.
 Take a named collision seriously (check it in `motion`). Ignore "too much crossing" as a general complaint.
+
+## The judge cannot hear (2026-12-23)
+Test 26: the first judge called four empty downbeats in a human map "missed notes". They were a choice: that mapper plays only the famous hook, gaps included. A second judge, letters swapped, was told that following only the tune is legitimate and that transcribed times
+can be a 16th off. Same choice, same size. So the lean did not decide that pair, but the sentence is now part of every question (`critic.py pair` writes it; add it by hand to a human-against-mine question). Before believing a verdict about "missing" notes, print the
+human map's raw note times and ask what tune they spell.
