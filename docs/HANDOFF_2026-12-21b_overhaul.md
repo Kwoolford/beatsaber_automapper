@@ -1,6 +1,6 @@
 > **Resume here (2026-12-22, late evening EST, paced session).** Nothing is installed or shown to Kyle; not at 9.5.
 > Done since: Expert intro, Easy 17-24/42-56 (see the log). Next:
-> 1. Ask one reader about the pacing of Expert, Hard, Normal and Easy (`pace`); Hard is the flattest (7.0-8.3 in every section after 25).
+> 1. Left from the four-difficulty pacing read: Expert thin 62-64 and 46-49, raise 74-76; Hard thin bar 12 (12 swings, its busiest) and maybe 77-78; Normal thin 62-64, raise 74-76; Easy thin 17-20 and 57-59, raise 75. The climax 81-84 is done in all.
 > 2. Expert+ 42-56 is still level (11.5): shape it. Judge 81, 38 and 62-63 as they are now. 3. Widen the cuts in use (11 against a median of 17).
 > 4. Re-ask old density verdicts that lost, with the pace sheets (53-54, 60-64). 5. Blind test 20.
 > 6. Robo-Saber needs Kyle's yes. Blind tests 10-19: 11 of 20 votes against human maps. Judge validity 9 of 11.
