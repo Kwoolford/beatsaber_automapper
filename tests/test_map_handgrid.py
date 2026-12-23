@@ -50,3 +50,12 @@ def test_a_snare_nobody_cuts_is_listed():
     sc = {"grid": {"phase": 0.0, "spb": .5}, "stems": {"drums": {"hits": [[.5, "snare", 1.0], [1.5, "snare", 1.0], [2.5, "snare", 1.0]]}}}
     notes = [{"b": b} for b in (0, 1, 2, 2.5)]              # bar 1 plays, cuts 2 but not 4; bar 2 is empty, so its snare does not count
     assert C.bare_snares(notes, 0.0, sc) == (2, [12])
+
+
+def test_a_grid_is_not_condemned_when_another_instrument_keeps_time():
+    import songscore as SS
+    g = {"phase": 0.0, "spb": .5}
+    steady = {"notes": [[i * .25 - .012] for i in range(200)]}            # 8ths, 12 ms early
+    loose = {"notes": [[i * .2371] for i in range(200)]}
+    assert SS._keeps_time({"grid": g, "stems": {"piano": steady, "wind": loose}})[0] == "piano"
+    assert SS._keeps_time({"grid": g, "stems": {"wind": loose}}) is None

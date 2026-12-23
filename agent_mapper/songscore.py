@@ -430,6 +430,21 @@ def _load(audio: pathlib.Path, force: bool, by_hand: bool = True) -> dict:
     return handgrid.apply(sc, hand) if hand else sc
 
 
+def _keeps_time(sc: dict) -> tuple[str, float] | None:
+    """The pitched stem whose attacks sit best on the 8ths, if at least half of them do (a quarter would by chance).
+    1fccd: the piano 70 % at the right tempo; 47764, a wrong grid: no stem above 32 %."""
+    g, best = sc["grid"], None
+    for k, v in sc["stems"].items():
+        t = np.array([n[0] for n in v.get("notes", [])]) if k != "drums" else np.array([])
+        if len(t) < 100:
+            continue
+        b = np.histogram(((t - g["phase"]) / (g["spb"] / 2)) % 1, 8, (0, 1))[0]
+        on = float(max(b[i] + b[i - 1] for i in range(8)) / len(t))           # two neighbouring eighths of an 8th: a constant lag is allowed
+        if best is None or on > best[1]:
+            best = (k, on)
+    return best if best and best[1] >= .5 else None
+
+
 def _seat_beat(sc: dict) -> None:
     """Kick and snare tell which 16th is the beat. The tempo fit can land a 16th off (25532: 88 % of them on x.1), and
     then every address reads wrong. Moved when 60 % or more agree on another 16th; when nothing dominates, say so."""
@@ -453,6 +468,9 @@ def _seat_beat(sc: dict) -> None:
         if fits > .6:                                    # the drums keep to the 16ths, only not to the beat: syncopated playing
             g["source"] += (f"; the tempo fits (the drums keep to its cells), but only {share[0]:.0%} of kicks and snares are on the beat ({where}): "
                             "is x.1.0 really where you would tap? See --grid try")
+        elif keeper := _keeps_time(sc):                  # an orchestra's percussion is transcribed loosely; ask the others
+            g["source"] += (f"; the tempo fits: the {keeper[0]} keeps to its 8ths ({keeper[1]:.0%} of attacks). The drums are read loosely here "
+                            f"({where}), so take rhythms from the {keeper[0]}")
         else:
             g["source"] += f"; THE GRID IS WRONG: kicks and snares are nowhere near its 16ths ({where}). Do not map on these addresses"
 
