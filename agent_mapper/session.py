@@ -74,6 +74,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import collections
 import json
 import math
 import pathlib
@@ -703,6 +704,7 @@ def _map_rows(s: Session, m: ME.Map, parity: dict):
         out = []
         for c, nm in ((0, "L map"), (1, "R map")):
             cells = ["·"] * n
+            stack = collections.Counter(round(nt["b"], 3) for nt in notes if nt["c"] == c)
             for nt in notes:
                 if nt["c"] != c:
                     continue
@@ -710,7 +712,7 @@ def _map_rows(s: Session, m: ME.Map, parity: dict):
                 if 0 <= i < n:
                     off = abs((nt["b"] - b0) / cb - i) > 0.05
                     p = viol.get((round(nt["b"], 3), c), "")
-                    cells[i] = f"{nt['x']}{nt['y']}{ME.ARROW[nt['d']]}{p}{'~' if off else ''}"
+                    cells[i] = f"{nt['x']}{nt['y']}{ME.ARROW[nt['d']]}{'²' if stack[round(nt['b'], 3)] > 1 else ''}{p}{'~' if off else ''}"
             for a in m.dat["sliders"]:
                 if a["c"] == c:
                     for bb, mark in ((a["b"], "("), (a["tb"], ")")):
@@ -831,7 +833,7 @@ def view(s: Session, bars: str, sub: int = 4, song_rows: bool = True) -> str:
                 or ln.strip().startswith("1 ")]
         txt = "\n".join(keep)
     return txt + ("\n\n# map cells: xy + cut, then F/B = forehand/backhand swing (! = parity break, r = a timed reset), "
-                  "( ) arc head/tail, ⛓ chain head, ~ off these cells (try --sub 3/8); walls = lanes covered "
+                  "² = one swing through a stack of blocks, • = a dot (any direction), ( ) arc head/tail, ⛓ chain head, ~ off these cells (try --sub 3/8); walls = lanes covered "
                   "(c = crouch)")
 
 

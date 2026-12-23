@@ -91,3 +91,10 @@ def test_name_changes_the_sound_and_nothing_else(sess):
     assert [{k: n[k] for k in "bxycd"} for n in now] == was
     assert [n["customData"]["snd"] for n in now] == ["kick", "e.gtr"]
     assert "✗" in SE.do(sess, ["name 1.3.0 kick"], "nothing there")
+
+
+def test_a_stack_is_shown_as_one_marked_swing(sess):
+    m = sess.map()
+    m.dat["colorNotes"] = [{"a": 0, "b": 0.0, "c": 1, "x": 2, "y": y, "d": 8} for y in (1, 2)] + [{"a": 0, "b": 1.0, "c": 1, "x": 2, "y": 0, "d": 1}]
+    row = next(r for r in SE._map_rows(sess, m, {})(1, 0.0, sess.spb / 4, 16, 8) if r.startswith("R map"))
+    assert row.split()[2].startswith("22•²") and "²" not in row.split()[6]
