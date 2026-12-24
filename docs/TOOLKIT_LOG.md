@@ -452,3 +452,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Normal and Easy 75-76, 80-81:** the arms hang on arcs over the barline and land together (M109 in simple notes; not judged). Expert+ 61: the last sway opens and climbs into 62 (not judged).
 - **Hard 21-22, two jobs:** won under both letters (clear, slight to clear); both arms open the bar afterwards. The old 22.1.0 crossed the sabers.
 - **Hard 75-76, throw, hang, slam:** won under both letters (clear, clear). 78.3 straightened, as both readers asked; lights follow.
+- **Expert+ 62-63, one job per arm in a verse:** each reader chose the version called B: a tie, old bars back. The right arm now lifts and stomps on the two snares of 62 (both had called it idle; not judged). Limit added to M113.
