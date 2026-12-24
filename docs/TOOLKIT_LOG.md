@@ -429,3 +429,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert 26-28 and Hard 26-28** (one arm riffs, one stomps the snares, trade): won under both letters, clear each time. One crowded cut and one limp downbeat fixed afterwards.
 - **Whole-song read of Expert+ by a fresh critic:** "Would you put it on again tomorrow? Probably not": the vocabulary is known by bar 45 and the last chorus repeats the first. Six weak places, worst first: 42-51, 74-80, 33-34, 58-61, 77-78, 88.
 - **33-34 (the guitar figure) and 43/45 (stop with the riff)** rewritten, each won under both letters; rules M107 and M108. The small fixes both readers asked for were typed afterwards, not judged. Expert 43-46 got the same stops, not judged. 74-80, 58-61, 77-78 and 88 are still open.
+- **Expert+ 88, both arms hanging on the highest note:** lost under both letters; the run is back, with a stack on the note (not judged).
+- **Expert+ 77-78 as a staggered sweep:** each reader chose the version called B: a tie, old one back. 78 now lands together on 4 and the fast pairs of 81 travel up a row (faults both readers named, not judged alone).
+- **Whole song, step 280 against 296:** again each reader chose B, both "slight": undecided. Both named the same two weaknesses: the last chorus does not top the first, 48-53 loops.
+- **Last chorus 75-76 and 80** (scoop, throw, hang, slam): won under both letters, clear; rule M109. One lane fixed afterwards. **Still open: 48-53.**
