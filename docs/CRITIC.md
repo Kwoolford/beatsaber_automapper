@@ -150,3 +150,7 @@ new. Never quote its mark as the map's quality, and never wait for a 9.5 from it
 
 **A lone "slight" says nothing (2026-12-24).** Two versions of SO TIRED Expert+, identical but for five bars, went to two fresh readers with the letters exchanged. Both chose B, "slight", and each gave three good reasons for it. Three other pairs were asked twice the same way: there the same version won both times, once by "clear" both times, twice falling from "clear" to "slight".
 So a "clear" has held up so far, and a single "slight" may be the letter or chance. Over that night 15 of 23 verdicts went to B, which chance could also give. Every earlier "slight" in the log, for or against, counts as undecided unless it was asked both ways. `duel.py` now always writes both orders.
+
+## Can the critic recognise a 10/10? (2026-12-24)
+Heavyweight 26-33 (the map the project owner calls 10/10) against my own blind draft of the same bars, never judged before: **the real one won under both letters, clear and clear**, with near-equal cuts (109, 106). Reasons given: events and builds against "one good bar repeated"; stacks on the snares thrown up as well as down; an arc across the whole width; the four doubled 16ths. Both called my draft smoother in the arms and still preferred the other. So the critic can tell a great passage from a clean one, and "smoother" alone does not win. Run this pair again when the prompt or the model changes: `critic.py OUT session:heavyweight-ExpertPlus:ExpertPlus:26-33 human:heavyweight:ExpertPlus:26-33`.
+

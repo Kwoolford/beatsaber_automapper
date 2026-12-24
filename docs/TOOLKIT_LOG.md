@@ -414,3 +414,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Songs without a steady tempo cannot be tested:** William Tell Overture (47764, a live orchestra) fits no constant grid; its score says so. A tempo map for such recordings is missing from the toolkit.
 - **Whole song, last night's Expert+ (225) against today's (260), start to end: today's won under both letters** (slight, close to clear; slight). Every bar a reader would remember only in one version was in the new one: 72, 33-34 with its return at 85-86, 46-47. Both named the same three gaps to the best maps: the hook repeats more than it grows, 48-53 loops, the ending fades.
 - **Two answers to that lost and were undone:** 50-51 as slow opposed wheels (clear), 79-80 with double slams (slight). See M98. Bar 86 with the right arm on the drums was preferred clearly by that reader and stays.
+- **Expert+ 86 (the right arm on the kicks under the left's run): won under both letters.** The same reader pair preferred the old 87-88: with the drums fading, single cuts save the weight for the last slam. Restored. Typed into Expert as well, not judged there.
+- **The critic recognises Heavyweight** (both letters, clear) against my blind draft: see CRITIC.md.
+- **Interlocked arms in Expert+ 52-55 (split) and 48-51 (lost twice):** undone. See M99.
+
