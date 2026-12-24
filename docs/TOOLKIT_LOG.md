@@ -449,3 +449,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert 21-22, the same two jobs:** won under both letters (clear, slight to clear); opening hit and arc put back. Hard 21-22 got the same shape (not judged). Five lone slants in Expert+ straightened (37, 40, 42, 44, 83).
 - **Hard 75-76:** throw, hang and slam as in the two harder maps (not judged).
 - **Blind test 38, Flamingo (4e6f), sealed first draft:** 2-0, both clear; the human map is Expert only (`docs/blind/4e6f.md`). Rule M114: ration the big gesture, stop when the music stops.
+- **Normal and Easy 75-76, 80-81:** the arms hang on arcs over the barline and land together (M109 in simple notes; not judged). Expert+ 61: the last sway opens and climbs into 62 (not judged).
+- **Hard 21-22, two jobs:** won under both letters (clear, slight to clear); both arms open the bar afterwards. The old 22.1.0 crossed the sabers.
+- **Hard 75-76, throw, hang, slam:** won under both letters (clear, clear). 78.3 straightened, as both readers asked; lights follow.
