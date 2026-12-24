@@ -14,6 +14,8 @@ import session as SE
 import strokes as ST
 
 GROUP = {0: "back", 1: "ring", 2: "left", 3: "right", 4: "center"}
+# low crossings per 100 cuts in whole top maps, 25 / 50 / 75 % (tools/tangle.py)
+CROSSED = {"ExpertPlus": (1.3, 1.8, 2.9), "Expert": (.4, 1.1, 2.2), "Hard": (0., .2, .9)}
 ROLL = 50.0          # degrees the wrist turns between two cuts
 # seconds one hand rests while the other keeps cutting; the median top map has 1-2 waits this long a minute, or fewer
 IDLE = {"ExpertPlus": 1.25, "Expert": 1.5, "Hard": 1.5, "Normal": 2.0, "Easy": 2.0}
@@ -117,6 +119,11 @@ def report(s, bars: str | None = None) -> str:
         c = sum(q[0] <= 1 for _, q in k) / len(k)
         out.append(f"hands over the centre {c:.2f} (8-bar human passages {lo:.2f} / {mid:.2f} / {hi:.2f})"
                    + (" <- the arms stay at home: where could one cut travel across? (S6, M42)" if c < lo else ""))
+        if not bars and s.meta["difficulty"] in CROSSED:
+            x3 = CROSSED[s.meta["difficulty"]]
+            x = 100 * len(HD.crossings(sw, s.spb)) / len(sw)
+            out.append(f"staggered X, one arm cutting low across the other: {x:.1f} per 100 cuts (whole top maps " + " / ".join(f"{q:.1f}" for q in x3) + ")"
+                       + (" <- every top Expert+ map does it: L 2,0 ↘ then R 1,0 ↙ half a beat later, then both open out (M119)" if x < x3[0] else ""))
         if bars and 6 <= b1 - b0 + 1 <= 10:
             lo, mid, hi = CUTS[s.meta["difficulty"]]
             out.append(f"different cuts {len(set(k))} (8-bar human passages {lo} / {mid} / {hi})" + (" <- few" if len(set(k)) < lo else ""))

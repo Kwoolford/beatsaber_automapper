@@ -67,6 +67,19 @@ def clashes(sw: list[dict], spb: float) -> list[tuple[float, str]]:
     return out
 
 
+def crossings(sw: list[dict], spb: float, reach: float = .75) -> list[tuple[float, int]]:
+    """(beat, hand) of low down cuts on the far side of the other arm, which still lies low where it cut last: the staggered X (M119)."""
+    out, last = [], {}
+    for x in sorted(sw, key=lambda q: q["b"]):
+        o = last.get(1 - x["c"])
+        if o and .02 < (x["b"] - o["b"]) * spb < reach and x["fore"] and o["fore"] and x["cells"][0][1] == o["cells"][0][1] == 0:
+            l, r = (x, o) if x["c"] == 0 else (o, x)
+            if l["cells"][0][0] > r["cells"][0][0]:
+                out.append((x["b"], x["c"]))
+        last[x["c"]] = x
+    return out
+
+
 def _attack(s, k: int, spb: float) -> str:
     """'e.gtr plays there: ' when the guitar or voice attacks on sixteenth k and not on the beat beside it (then the note may be right, M30)."""
     t = lambda q: (q / 4 + s.off) * spb
