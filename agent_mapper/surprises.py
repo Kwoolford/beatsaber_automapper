@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import strokes as ST  # noqa: E402
 
-SKIP = {"133b", "23571", "4e6f", "47764"}  # kept unopened for blind tests: take an id out once its test is sealed and judged
+SKIP = {"23571", "4e6f", "47764"}  # kept unopened for blind tests: take an id out once its test is sealed and judged
 
 
 def cut(s: dict) -> str:

@@ -423,3 +423,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Blind test 35** (Spooky Scary Skeletons, 15-22): won 2-0, clear; two plain-question readers agreed (77 %, 64 %) but called mine "safe". Tally 25 of 39 votes. Rule M104 and `agent_mapper/surprises.py` (which bars stand out most from their own map) came from asking why the human still owned the best single moment.
 - **New endings and a sweep:** Expert+ 84-85, Expert 84-85 (clear, both letters each), Expert+ 51 (slight, both letters). Hard, Normal and Easy got the same lift and slam at their own level, not judged.
 - `duel.py` caps the threads of its four players: they had been fighting over the processor and timing out.
+- **Blind test 36** (Daddy, 43-50): won 2-0, clear, but against a human Expert map, not Expert+. Tally 27 of 41 votes. First time both "best single moments" were mine. `check` now lists fast sideways flicks.
+- **Scissors in Expert+ 53** lost under both letters; the old bar is back, with a new ending (not judged).

@@ -206,7 +206,8 @@ def _problems(m: Map) -> dict[str, set]:
             # (down-up, low-high) and the hand moves at most one cell. Only a fast swing that
             # is NOT that, or anything under the hard floor, is a fact.
             plain = (int(pb["d"]) in (REVERSE.get(int(pa["d"])), 8) or int(pa["d"]) == 8) \
-                and abs(pb["x"] - pa["x"]) <= 1 and abs(pb["y"] - pa["y"]) <= 1
+                and abs(pb["x"] - pa["x"]) <= 1 and abs(pb["y"] - pa["y"]) <= 1 \
+                and not {int(pa["d"]), int(pb["d"])} & {2, 3}   # left-right on the wrist alone snags at this speed
             if not plain or ms < FLOOR_MS - 1e-6:
                 out["gap"].add((round(pb["b"], 3), color))
     for o in m.dat["obstacles"]:
