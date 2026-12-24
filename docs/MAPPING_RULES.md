@@ -315,6 +315,10 @@ rare until Easy (15, 27, 26, 42 %), and up cuts start lower the easier it gets (
 
 **M81. A quick pair needs a fixed slot.** Fast down-up flicks scattered over changing beats read as wrist taps. Put them in one place (the "and" of 1 and 3), keep it for two bars, then answer with the other arm.
 
+**M82. At Normal the eighths belong in the run.** I replaced "both up, both down, then four alternating eighths" with even quarters and left three beats empty before a big bar. The old one won clearly: the returning run was what the reader recognised, and the empty beats at full loudness read as missing notes, not a breath. A breath needs the music to breathe too.
+
+**M83. Two bars of quarter slams in a row go stiff.** After a bar of doubles, the figure should come back mixed: a double, one arm's down-up pair, a double (Hard, 73 into 74). Keep both arms going the same way on a landing; one up and one down on the accent reads as a slip at Hard.
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing

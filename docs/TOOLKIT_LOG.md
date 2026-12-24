@@ -335,4 +335,12 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - The judges disagree about 71-72 (one called the run flamming, two preferred it) and about 42-55 (most recognisable section, but one finds it long).
 - One mistake: the first whole-song judge was sent an old packet, because the new one had not been built (its name was taken). Its verdict is about an older pair and is not counted. Check the build before you launch a judge.
 - Toolkit: `restore a-b N`; `duel.py` splits long films, so a whole song can be judged.
-- Next: Expert again, with accents (M79) and the figure (M80); then Hard, Normal, Easy; 42-49 and 74-75 of Expert+.
+- Then the easier difficulties, one judge each, old against new:
+  | Map, bars | Change | Verdict |
+  |---|---|---|
+  | Expert 73-80 | the figure at 74, both arms busy in 75, a true double in 76 | new, clear (song: slight to clear) |
+  | Hard 65-76 | pairs traded between the arms, the figure at 69 | new, slight to clear (song: slight) |
+  | Hard 9-16 | same, the figure at 13 | new, slight |
+  | Normal 65-69 | even quarters, the figure at 69 | old, clear; the old bars are back, only 69 stays new in another form |
+  The judges' own fixes were typed after the verdicts and are not judged. Easy got one changed bar (74), not judged. Rules M82, M83.
+- Next: a whole-song reading of Expert and Hard; 42-49 and 74-75 of Expert+; a blind bar range of a second built-in level.
