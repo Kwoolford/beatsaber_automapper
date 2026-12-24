@@ -309,3 +309,16 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - Caution: both wins are on one song, from judges who read and watch but do not play, and both new versions are plainly in M71's style. Don't put it everywhere; a song needs more than one texture.
 - Our hands still cross the centre too little in these bars (0.10; typical 8-bar passage 0.23, Heavyweight 0.21).
 - Next: 9-16 and 81-83 (one arm on 8ths, the other offset); send the riff across the centre now and then; the second verse and riff as a mirrored return (M72); an emptier quiet part (M73). Then the other four difficulties, with Heavyweight's own Expert, Hard, Normal and Easy as models; then blind-map a second built-in level.
+
+## 2026-12-23 late evening: the fundamentals of Heavyweight, applied
+- The project owner confirmed it: "I'd call heavyweight a 10/10 so try to master the fundamentals that map nails." Read whole, all five difficulties: M75 (a texture per section), M76 (hold the rhythm, change the arms), M77 (quick pairs), M78 (what an easier difficulty keeps).
+- SO TIRED Expert+, each against the version before, one fresh judge each, films included:
+  | Bars | Change | Passage | Song |
+  |---|---|---|---|
+  | 9-16 | one rhythm for eight bars, stacks on the snare | clear | slight |
+  | 35-40 | the tremolo guitar as quick pairs, tightening | clear | slight to clear |
+  | 81-82 | the pairs return before the climax | slight to clear | clear |
+  After the verdicts: old bar 9's slams put back in front of the groove, 39 rewritten with a slam, 82 loses a ghost note. Those edits are not judged.
+- The simulated players clip a few of the quick pairs in 36-39 (three or four blocks a run); the old version had none there. Worth a person's opinion.
+- New `duel.py`: the blind pair, both players and the films in one command (24-43 s).
+- Next: Expert and Hard on M78, then Normal and Easy; then a whole-song critique of Expert+.

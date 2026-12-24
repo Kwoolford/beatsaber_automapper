@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""One command for a blind duel with films: old against new, seen through two simulated players.
+
+    duel.py NAME ID@OLDSTEP ID BARS        # -> outputs/critic/NAME (ASK.md, texts, arm paths, pace sheets, four films)
+
+Builds the blind pair (`critic.py pair`), has both players play both versions at the same time (`playthrough.py`), films the
+bars, and adds the films under the pair's blind letters. A version's play is kept in outputs/play/duel by its content, so a
+second duel on the same map costs nothing. Hand a fresh judge only the folder; NAME.key.json is for after the verdict.
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import zipfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parent
+sys.path[:0] = [str(HERE), str(REPO / "src")]
+import session as SE  # noqa: E402
+
+ROBO = pathlib.Path(os.environ.get("ROBO_SABER", REPO.resolve().parent / "third_party" / "robo-saber"))
+FEEL = """
+**Films.** `film_*_player1/2` show two simulated players playing each version: the body, not a score. A stumble is a hint, not a verdict.
+Judge by feel first: play each bar in your head and say what your arms do, where it is powerful, where it bores or tires, and whether you can name what each arm is for.
+"""
+
+
+def digest(z: pathlib.Path) -> str:
+    with zipfile.ZipFile(z) as f:
+        return hashlib.sha1(b"".join(f.read(n) for n in sorted(f.namelist()) if n.endswith(".dat"))).hexdigest()[:12]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for a in ("name", "old", "new", "bars"):
+        ap.add_argument(a)
+    a = ap.parse_args()
+    out = REPO / "outputs" / "critic" / a.name
+    if out.exists():
+        raise SystemExit(f"{out} is there already: choose another name")
+    subprocess.run([sys.executable, str(HERE / "critic.py"), "pair", str(out), a.old, a.new, a.bars], check=True, stdout=subprocess.DEVNULL)
+    key = json.loads(out.with_name(a.name + ".key.json").read_text())
+    py = str(ROBO / ".venv" / "bin" / "python")
+    b0, b1 = (int(x) for x in (a.bars.split("-") * 2)[:2])
+    side = {x: SE.Session(key[x]) for x in "AB"}      # kept: a past step's map file goes away with its session
+    jobs, locks, where = [], [], {x: REPO / "outputs" / "play" / "duel" / digest(side[x].zip) for x in "AB"}
+    for d in sorted(set(where.values())):            # two duels on one map at once: the second waits, then reuses the first one's plays
+        d.mkdir(parents=True, exist_ok=True)
+        locks.append(open(d / "lock", "w"))
+        fcntl.flock(locks[-1], fcntl.LOCK_EX)
+    for letter in "AB":
+        s, d = side[letter], where[letter]
+        z = d / "map.zip"
+        shutil.copy(s.zip, z)
+        for p in (0, 1):
+            npz = d / f"p{p}.npz"
+            film = f'"{py}" "{HERE / "playthrough.py"}" film "{npz}" {a.bars} --bpm {s.meta["bpm"]} --phase={s.meta["phase"]}'
+            play = f'"{py}" "{HERE / "playthrough.py"}" play "{z}" {s.meta["difficulty"]} --out "{d}" --player {p}'
+            cmd = film if npz.exists() else f"{play} && {film}"
+            jobs.append((letter, p, d, subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+    for letter, p, d, j in jobs:
+        log = j.communicate()[0]
+        img = d / f"p{p}_{b0:03d}-{b1:03d}.png"
+        if j.returncode or not img.exists():
+            raise SystemExit(f"version {letter}, player {p + 1} failed:\n{log[-1500:]}")
+        shutil.copy(img, out / f"film_{letter}_player{p + 1}.png")
+        said = [ln.split("; ")[-1] for ln in log.splitlines() if ln.startswith(("played", "stumbles"))]
+        print(f"{'old' if key[letter] == a.old else 'new'} · player {p + 1}: " + " · ".join(said))
+    with open(out / "ASK.md", "a") as f:
+        f.write(FEEL)
+    print("cuts, doubles: " + ", ".join(f"{'old' if key[x] == a.old else 'new'} {key['counts'][x]['cuts']}, {key['counts'][x]['doubles']}" for x in "AB"))
+    print(f"packet: {out} (judge reads ASK.md; the key stays outside the folder)")
+
+
+if __name__ == "__main__":
+    main()

@@ -285,6 +285,30 @@ it grows: more notes, both arms on the guitar's run (60). `mirror a-b` after `co
 
 **M74. A drum fill can open the drop.** In bar 26 both arms cut four 16ths up and down in place, on the fill, then the map stops for a beat (one long arc and a wall across all lanes) before the groove starts on beat 3. The stop is the drop.
 
+**M75. Every kind of section has its own texture, and keeps it.** Read from the whole of Heavyweight (Expert+). A listener could name the section from the hands alone:
+
+| Section | Bars | What the arms do | Cuts a bar |
+|---|---|---|---|
+| Intro riff | 2-5 | pair and answer on the string riff, each bar the mirror of the last | 13 |
+| Voice alone | 7, 9 | one arm on long arcs, the other two quick cuts | 7 |
+| Groove | 10-17 | one rhythm for eight bars, a one-arm stack on every snare | 11-14 |
+| Sung verse, no drums | 19-21 | both arms together on 8ths, wide, changing direction; the only place doubles are common | 11-13 |
+| Voice over drums | 22-25 | back to one line passed between the arms, stacks return with the snare | 10-11 |
+| Drop | 26-33 | the groove's idea, denser, no slams | 11-16 |
+| Guitar takes over | 39-41 | flat sideways cuts and long arcs, arms crossing | 12-13 |
+| Break | 67-72 | a few arcs handed over, nearly nothing else | 1-7 |
+| Last build | 73-77 | pairs: two left, two right, two left, tightening | 11 to 20 |
+
+Before writing, give each section of your song a line like these. If two neighbours have the same line, change one.
+
+**M76. Hold the rhythm, change the arms.** Inside the groove the *when* hardly moves for eight bars (snare on 2 and 4, a pickup a 16th before the beat, the first 16th of the bar often empty) while the *who* and *where* change every bar. That is why it feels locked in and never repeats. Mine changed its rhythm every bar (SO TIRED 9-16: 15, 11, 14, 10, 11, 11, 14, 16 cuts), which reads as restless.
+
+**M77. Quick pairs: one arm flicks down-up, the other answers.** For a guitar or synth that runs in 16ths over a kick and snare. Heavyweight's last build (74-77) does it, and tightens: `RR LL RR LL`. Write the fast pair **short, in one cell** (`10↓ 10↑`), then a big swing or a stack from the other arm. At 123 BPM a full-height pair
+(122 ms) made both simulated players miss; in one cell most of the misses went. Start it downwards: "upward-first flicks are weak". SO TIRED 35-40 and its return at 81-82 both won ("clear", "slight to clear"), and the second judge named the return as a remembered idea. Limits: rest after each pair, never a whole bar of them at the place that should be biggest.
+
+**M78. An easier difficulty keeps the idea and thins the line.** Heavyweight's cuts: Expert+ 1153, Expert 1047, Hard 679, Normal 445, Easy 336. Expert is nearly as busy as Expert+: it loses the stacks (12 % to 2 %) and the odd angles, not the riff. Hard plays the same line in 8ths, still passed between the arms (`L L R R`). Doubles stay
+rare until Easy (15, 27, 26, 42 %), and up cuts start lower the easier it gets (top row 11, 1, 0, 0 %). Normal and Easy often skip beat 1 and land on the snare. My easier maps did the reverse: half their cuts were two-handed hits.
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing
