@@ -192,3 +192,10 @@ def test_a_return_counts_against_any_earlier_bar_that_sounds_the_same():
     bars = [riff, other, riff]
     assert RT.best_answer(F, 2, 1, lambda k: bars[k]) == (0, "same")
     assert RT.best_answer(F, 1, 0, lambda k: bars[k]) == (0, "new")
+
+
+def test_light_cut_length_is_read_as_typed():
+    """cutN once lost its first digit, so every held light went out after one 16th."""
+    assert SE._expand_light("@33.1.0 left onR cut8")[-1] == "light 33.3.0 left off"
+    assert SE._expand_light("@33.1.0 left fR cut10")[-1] == "light 33.3.2 left off"
+    assert SE._expand_light("@33.1.0 left fR cut")[-1] == "light 33.1.1 left off"

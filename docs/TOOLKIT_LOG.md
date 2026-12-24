@@ -393,3 +393,11 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
   The recipe that worked: take the place every reader names, whichever version they vote for; give it the song's best rhythm in new cells; use a lost first round for its concrete faults; then ask both ways.
 - **Expert+ 25-28 as riff, answer, riff, answer: won with both letter orders**, "clear" twice (song: slight to clear, twice). Rule M89. The roll at 27.2.0 is fixed, not judged.
 - **Next:** the same treatment for 42-48 (long) in Expert+ and for 25-32 in Expert and Hard; re-ask with both orders the "slight" wins that matter (Hard 9-84, Expert 9-84, Normal 26-39); then blind test 31 at the human's density.
+
+## 2026-12-24: showpieces, and a light bug
+- **Asked why the maps are not a 10:** no moments built to be remembered, only bars that were not wrong. Speed is no longer a target or a limit: clean flow is.
+- **Expert+ 33-34 (sweep, sweep, rise, hang, slam):** the first draft won "clear" but was "graceful rather than huge"; the final shape won "clear" with the new version as A and again as B. Its return at 85-86 was called thin by several readers; 86 has more cuts now, not judged.
+- **Expert+ 8 (the shred walks across the grid):** won under both letters, clear and clear. The opening stack was added afterwards, not judged.
+- **88** walks the other way, not judged. **Expert and Hard** have their own versions of 8 and 33-34 (Expert also 85-86), not judged yet.
+- **Bug: `cutN` was read as `cut1`** in every light line ever typed, so held lights went out after one 16th. Fixed, tested, and 1,544 lights in the five maps set back to the length typed for them.
+- **Watch the letters:** `NAME` and `NAME_swap` get their letters at random, so a new packet's `_swap` can repeat the letter you already tested. Look at the key after the first verdict and choose the packet where the new version has the *other* letter.

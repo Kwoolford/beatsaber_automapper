@@ -372,7 +372,7 @@ def _expand_light(line: str) -> list[str]:
             out += [f"light {a} {g} {q[2]}" for g in ("lspeed", "rspeed")]
         elif len(q) >= 3:
             step = next((int(x[1:]) for x in q[3:] if x[0] == ">"), 1)
-            cut = next((int(x[4:] or 1) for x in q[3:] if x.startswith("cut")), 0)
+            cut = next((int(x[3:] or 1) for x in q[3:] if x.startswith("cut")), 0)
             seq, vals = q[1].split(","), q[2].split(",")
             for i in range(max(len(seq), len(vals))):
                 g, v = seq[i % len(seq)], vals[i % len(vals)]
