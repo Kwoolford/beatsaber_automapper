@@ -347,3 +347,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - Expert+ 42-53, the riff's arm swaps every two bars (48-51 mirrored): new, slight, close to clear (song: slight).
 - **Blind passage: POP/STARS 40-49 (a second built-in level).** Sealed first (`outputs/blind/popstars_40-49.txt`). My own reading: the real one is better, for M84 and M85. Not judged, so not in the tally. I had predicted "too many different shapes"; I had not seen that my arms were simply working twice as fast.
 - **A new song's score is quicker:** the pitched instruments are read four at a time (60 s to 22 s after the stems are cached, same notes). Separating the stems still takes a little longer than the song.
+- Expert+ 61-64 rewritten on M84 and M85: **lost, clear** (song: slight to clear). Old 61, 63 and 64 are back; 62 was retyped from the judge's own advice (not judged). A rule found in one song is a thing to try, not a thing to apply.
+- Launch a judge only after its packet is built: one was sent to an empty folder and rightly refused to judge.
