@@ -77,6 +77,36 @@ def pecks(sw: list[dict], spb: float, fast: float = .16) -> list[tuple[float, in
     return sorted(out)
 
 
+VEC = {0: (0, 1), 1: (0, -1), 2: (-1, 0), 3: (1, 0), 4: (-1, 1), 5: (1, 1), 6: (-1, -1), 7: (1, -1)}
+
+
+def through(notes: list[dict]) -> list[tuple[float, str]]:
+    """Both hands cut at the same instant and one saber has to start its swing in the cell of the other hand's block (M124)."""
+    at: dict[float, list[dict]] = {}
+    for n in notes:
+        at.setdefault(round(n["b"], 2), []).append(n)
+    out = []
+    for b, ns in at.items():
+        for n in ns:
+            v = VEC.get(int(n["d"]))
+            start = (n["x"] - v[0], n["y"] - v[1]) if v else None
+            if any(o["c"] != n["c"] and (o["x"], o["y"]) == start and int(o["d"]) != int(n["d"]) for o in ns):
+                out.append((b, "LR"[n["c"]]))
+    return sorted(set(out))
+
+
+def walled(notes: list[dict], walls: list[dict], spb: float, near: float = .07) -> list[tuple[float, str]]:
+    """A cut in a wall's lane while the wall passes, in its rows or the row beside them: it looks, and swings, into the wall (M124)."""
+    out = []
+    for n in notes:
+        for w in walls:
+            x, y = int(w["x"]), int(w.get("y", 0))
+            if (x <= n["x"] < x + max(int(w.get("w", 1)), 1) and y - 1 <= n["y"] <= y + int(w.get("h", 5))
+                    and w["b"] - near / spb <= n["b"] <= w["b"] + w.get("d", 0) + near / spb):
+                out.append((round(n["b"], 3), "LR"[n["c"]]))
+    return sorted(set(out))
+
+
 def report(s, bars: str | None = None) -> str:
     m, sw = s.map(), s.swings()
     lo, hi = s.bar_beats(*s.bar_range(bars)) if bars else (-1e9, 1e9)
@@ -87,6 +117,9 @@ def report(s, bars: str | None = None) -> str:
         rows.append((SE.FACT_LABEL[k], [f"{A(b)} {H[c]}" for b, c in sorted(v) if here(b)]))
     rows.append(("same direction twice within 0.3 s", [f"{A(b)} {H[c]}" for b, c, _ in SE.quick_resets(SE.swing_tags(s, m), s.spb) if here(b)]))
     rows.append(("sabers in each other's way", [f"{A(b)} {w}" for b, w in HD.clashes(sw, s.spb) if here(b)]))
+    rows.append(("IMPOSSIBLE PAIR: one saber starts its swing inside the other hand's block (move one hand out a lane or change its cut)",
+                 [f"{A(b)} {h}" for b, h in through(m.notes) if here(b)]))
+    rows.append(("cut into or right beside a wall in its lane", [f"{A(b)} {h}" for b, h in walled(m.notes, m.dat["obstacles"], s.spb) if here(b)]))
     rows.append(("cut inside the same hand's arc", [f"{A(b)} {H[c]}" for b, c in HD.cut_while_holding(m.dat) if here(b)]))
     rows.append((f"wrist turns {ROLL:.0f}° or more, worst first (one is fine; one that sits in a riff comes back with it)", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in rolls(sw) if here(x["b"])]))
     wait = IDLE[s.meta["difficulty"]]

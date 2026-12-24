@@ -6,13 +6,19 @@ For any model (or person) starting cold. Read this first, then `MAPPING_RULES.md
 Everything here was learned by mapping against the best human maps blind, being wrong, and writing down how. It is a way of working, not a recipe: no script places notes.
 
 ## The one idea
-A map is a dance to the song, not a transcription of it. Every note needs a sound, but a passage also needs an **idea**: one way of moving that a player could describe
+The player should feel they are playing the song. Every note needs a sound, the most important sounds need notes, and a passage also needs an **idea**: one way of moving that a player could describe
 ("both arms bounce, then sweep right"). Notes that are each justified and add up to nothing are the commonest failure, and the hardest to see from inside.
 
+## What the user wants comes first
+Ask for it, or take it from what they said, and write it at the top of `plan.md`: how dense or relaxed, which instrument they love, how hard, how showy. The same song can be mapped many ways. The toolkit
+tells you what is in the song; the user's wish decides how much of it is played. No number in this guide is a target.
+
 ## The loop
-1. **Listen on paper.** `songscore.py SONG --bars a-b`. Per bar: who leads as heard, what the drums do, where something stops, climbs or plays alone (`★ SOLO`).
+1. **Find what matters.** `python agent_mapper/focus.py SONG` is the journey: who leads, what enters and leaves, how big it is. `focus.py SONG --bars a-b` shows the most important instruments of each bar and the exact 16ths they strike.
+   Then `songscore.py SONG --bars a-b` for pitches, words and drum kinds. For every section, write in `plan.md`: the most important sound, the second one, which hand plays which, the size from 1 to 10.
+   **Map the most important sound first, all of it that the user's wish allows. Add the second only where a hand is free.** When a new instrument rips in, clear the floor: only that instrument for the first notes.
 2. **Name the sections and give each a movement** before any note. Look at `strokes.py texture <human map>` to see how differently one map's sections move.
-   **Know the scale of the difficulty before you write** (M61, M63). Cuts in a median bar of the top maps: Easy 3, Normal 4, Hard 6, Expert 7, Expert+ 9, and about a quarter of them in doubles (Expert+ a third). It is a scale to stand on, not a target: the song decides which bars are full. Starting too full is hard to undo, because thinning lost every time it was done by deleting (M62).
+   **The difficulty decides how much of the important sound is played, never whether.** Expert+: every note of a lead run. Lower down: its accents, its rhythm, its first and last note. For orientation only, cuts in a median bar of top maps: Easy 3, Normal 4, Hard 6, Expert 7, Expert+ 9.
    **Give each section one motif** (M68): a figure of one bar, in one arm, tied to one instrument. Teach it, hand it over, make it heavier, give it to both arms, stop. If two bars of your section could be swapped and nobody would notice, you have none.
    **Say who does what for the next four bars** (M59, M64): "left keeps the beat, right plays the riff, then they swap". If the honest answer is "both arms, everything", choose again.
 3. **Write a phrase** (2-4 bars), typed by hand: `33.1.0 L10↓ R20↓ kick`. Stuck, or reaching for the usual cut? `session.py ID next 33.1.0 R` shows what top maps cut from there.
@@ -23,7 +29,7 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
    **Read `session.py ID pushes` and the grid line of `songscore.py SONG` before writing** (M35): where the melody lands early, and whether the beat jumps somewhere in the song.
    **Then read `session.py ID figures`** (M26, M27, M29): a riff that returns should keep its shape and break once; it also lists the stretches without a double (a map with none is spending its landings everywhere) and the longest rests, so you can see whether they fall where the music opens up.
    **Below Expert+**, read M22, M23, S13-S15 first: same moments, new paths, no crossed arms, and check `travel` for same-hand cuts across the bar line.
-4. **Read it back** against the instruments: `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it? Then look at `motion` and write down the weakest thing in the passage, in one sentence. **Fix that before you show it to anyone.** I once sealed "the same dive five times in eight bars" as my own weakest point; the judge said the same and I lost. Next time I fixed it first, and won.
+4. **Read it back** against the instruments: `session.py ID focus a-b` first (it lists the leader's strikes that have no cut: each must be a decision, such as a breath), then `view`, `intent`, `arms`. Then ask: what is the most important moment here, and what does a player's body do at it? Then look at `motion` and write down the weakest thing in the passage, in one sentence. **Fix that before you show it to anyone.** I once sealed "the same dive five times in eight bars" as my own weakest point; the judge said the same and I lost. Next time I fixed it first, and won.
    **Then watch someone play it**: `playthrough.py play` and `film` (a simulated player trained on real ones). Go bar by bar and say what your arms feel: weight, sweep, a lunge, boredom, no breath. Fix what you feel, not what a number says. A film found a cramped cut I had used five times and eight bars without a breath; no check had.
 5. **Check your habits**: `shape`. "Outside" is a question, not an error. "Hardly used here" names cuts you have forgotten exist.
    **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair: `critic.py pair OUT ID@112 ID 33-41` sets step 112 against now, blind, with the whole-song sheets and the question (`CRITIC.md`).

@@ -20,6 +20,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert do "note 33.1.0 R 2,0 ↓" "note 33.1.2 L 1,0 ↓" --why "kick + hat"
     session.py 1fa93-Expert do --file seg3.txt --why "chorus 1, hands follow the keys line"
     session.py 1fa93-Expert view 33-36                 # the song's rows with the map on the same cells
+    session.py 1fa93-Expert focus [33-36]              # FIRST: what matters most in each bar, where it hits, does the map play it (focus.py)
     session.py 1fa93-Expert stats                      # notes, NPS by section, swing shape, facts
     session.py 1fa93-Expert check [33-36]              # everything worth a second look, one page, with addresses (check.py)
     session.py 1fa93-Expert missing                    # figures most top maps share and this one hardly uses (missing.py)
@@ -110,7 +111,7 @@ class OpError(Exception):
     pass
 
 
-READS = ("view", "check", "returns", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms", "motion")
+READS = ("view", "focus", "check", "returns", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms", "motion")
 
 
 def now_est() -> str:
@@ -1154,6 +1155,10 @@ def main(argv: list[str] | None = None) -> int:
         import check as CK
         ap.add_argument("bars", nargs="?")
         print(CK.report(s, ap.parse_args(rest).bars))
+    elif cmd == "focus":
+        import focus as FO
+        ap.add_argument("bars", nargs="?")
+        print(FO.report(s, ap.parse_args(rest).bars))
     elif cmd == "missing":
         import missing as MI
         print(MI.report(s))

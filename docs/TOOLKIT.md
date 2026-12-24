@@ -11,6 +11,8 @@ An AI agent maps a Beat Saber song by hand, and a person steers it from a web pa
 
 ## For the person
 ```
+python agent_mapper/focus.py SONG [--bars 25-38]       # START HERE: who leads, what enters and leaves, and the exact 16ths the important sounds strike
+python agent_mapper/session.py <id> focus [25-38]      # the same with the map's cuts under it, and the leader's strikes nobody plays
 python agent_mapper/page.py serve          # open http://127.0.0.1:8099
 ```
 1. Drop a song on the page, or pick one. The first time a song is read, it takes a few minutes: it is
