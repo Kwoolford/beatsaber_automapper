@@ -32,6 +32,9 @@ Judge by feel first: play each bar in your head and say what your arms do, where
 """
 
 
+FAULTS = ("parity break (", "note inside a wall (", "two notes in one cell (", "sabers in each other's way (")
+
+
 def digest(z: pathlib.Path) -> str:
     with zipfile.ZipFile(z) as f:
         return hashlib.sha1(b"".join(f.read(n) for n in sorted(f.namelist()) if n.endswith(".dat"))).hexdigest()[:12]
@@ -82,6 +85,11 @@ def main():
     with open(out / "ASK.md", "a") as f:
         f.write(FEEL)
     print("cuts, doubles: " + ", ".join(f"{'old' if key[x] == a.old else 'new'} {key['counts'][x]['cuts']}, {key['counts'][x]['doubles']}" for x in "AB"))
+    for x in "AB":                                    # a fault in the notes wastes the judge: say it here, once more
+        said = subprocess.run([sys.executable, str(HERE / "session.py"), key[x], "check"], capture_output=True, text=True).stdout
+        for ln in said.splitlines():
+            if ln.startswith(FAULTS):
+                print(f"⚠ {'old' if key[x] == a.old else 'new'} · {ln[:150]}")
     print(f"packet: {out} (judge reads ASK.md; the key stays outside the folder)")
 
 
