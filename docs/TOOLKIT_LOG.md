@@ -470,3 +470,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 63, the X by moving two notes one lane: won under both letters** (slight, slight).
 - **New view: `session.py ID missing`** (`missing.py`), rule M120: figures most top maps share and this map hardly uses.
 - **Expert+ 82, the braid: won under both letters** (clear, slight to clear). The way out is straight since (not judged).
+- **Expert 54 as an X in even eighths: lost under both letters** (slight to clear, clear); the old bar is back with one lane fixed. Limit added to M119.
+- **Whole-map weakness reads of Normal and Easy.** Easy 57-64 with the voice followed: **won under both letters** (slight, clear); 60.2 moved onto the snare since. Normal 57-64: **won under both letters** (slight, slight). Hard 58-60 rewritten for the voice: **lost under both letters** (clear, slight), old bars back. Rule M121.
+- Changed from the same lists, not judged as passages: Easy 6, 17, 44-45, 48, 71, 74, 82, 84; Normal 19, 42. Normal 72 was tried and put back.
