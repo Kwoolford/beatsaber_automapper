@@ -447,3 +447,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 36-40, quick flicks that travel:** won under both letters (slight, clear); rule M112, and `check` lists same-cell flicks. The last two (82) opened as well; 37 now answers 36 (not judged).
 - **Expert+ 21-22, one job per arm:** won under both letters (clear, clear), four cuts fewer; rule M113. 22.1.0 cut straight afterwards.
 - **Expert 21-22, the same two jobs:** won under both letters (clear, slight to clear); opening hit and arc put back. Hard 21-22 got the same shape (not judged). Five lone slants in Expert+ straightened (37, 40, 42, 44, 83).
+- **Hard 75-76:** throw, hang and slam as in the two harder maps (not judged).
