@@ -425,3 +425,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - `duel.py` caps the threads of its four players: they had been fighting over the processor and timing out.
 - **Blind test 36** (Daddy, 43-50): won 2-0, clear, but against a human Expert map, not Expert+. Tally 27 of 41 votes. First time both "best single moments" were mine. `check` now lists fast sideways flicks.
 - **Scissors in Expert+ 53** lost under both letters; the old bar is back, with a new ending (not judged).
+- **Blind test 37** (A Thousand Miles, 95 BPM): won 2-0, clear, equal cut count. Tally 29 of 43 votes. Rules M105 (wrist rolls need a reason) and M106 (one arm holds the voice).
+- **Expert 26-28 and Hard 26-28** (one arm riffs, one stomps the snares, trade): won under both letters, clear each time. One crowded cut and one limp downbeat fixed afterwards.
