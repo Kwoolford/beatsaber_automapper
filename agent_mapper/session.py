@@ -22,6 +22,7 @@ beside it; acting on that is the mapper's choice.
     session.py 1fa93-Expert view 33-36                 # the song's rows with the map on the same cells
     session.py 1fa93-Expert stats                      # notes, NPS by section, swing shape, facts
     session.py 1fa93-Expert check [33-36]              # everything worth a second look, one page, with addresses (check.py)
+    session.py 1fa93-Expert missing                    # figures most top maps share and this one hardly uses (missing.py)
     session.py 1fa93-Expert@112 view 33-36             # the map as it stood after step 112, read only (any view, any critic packet)
     session.py some_map.zip view 33-36 --diff Expert   # any map, or an installed map's folder: every reading view (hardest difficulty if none is named)
     session.py 1fa93-Expert undo | history | plan [--set TEXT | --add TEXT]
@@ -1153,6 +1154,9 @@ def main(argv: list[str] | None = None) -> int:
         import check as CK
         ap.add_argument("bars", nargs="?")
         print(CK.report(s, ap.parse_args(rest).bars))
+    elif cmd == "missing":
+        import missing as MI
+        print(MI.report(s))
     elif cmd == "returns":
         import returns as RT
         ap.add_argument("bars", nargs="?")

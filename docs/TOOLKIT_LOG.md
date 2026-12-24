@@ -467,3 +467,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Hard 49-52, one arm rides and one stacks, then swapped: won under both letters** (clear, clear); the right arm lifts on 49.4 since. Kept against the reader's list: Hard 58-61 (the returning riff won under both letters earlier) and 19-20 (a held arc under the voice).
 - **A check I nearly added was wrong.** A reader feared crossed arms in Hard 62, `check` was silent, and the plan was to flag it. Counting first showed the reverse: top Expert+ maps cross low 1.8 times per 100 cuts (none at all in 0 of 35), mine 0.5. `check` prints the count now, and questions a map that has too few.
 - **Expert+ 54, the staggered X: won under both letters** (clear, slight to clear); rule M119. The second pair is varied since; 40 and 63 got the X by moving notes one lane (not judged).
+- **Expert+ 63, the X by moving two notes one lane: won under both letters** (slight, slight).
+- **New view: `session.py ID missing`** (`missing.py`), rule M120: figures most top maps share and this map hardly uses.
+- **Expert+ 82, the braid: won under both letters** (clear, slight to clear). The way out is straight since (not judged).

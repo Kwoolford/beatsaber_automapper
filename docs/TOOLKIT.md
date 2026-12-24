@@ -39,6 +39,7 @@ python agent_mapper/session.py <id> plan --set "…"     # your vision and secti
 python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segment by segment
 python agent_mapper/session.py <id> view 33-36         # the map on the song's cells
 python agent_mapper/session.py <id> check 33-36        # everything worth a second look, with addresses
+python agent_mapper/session.py <id> missing            # figures most top maps share and yours hardly uses: run it once a draft is whole
 python agent_mapper/session.py <id> pace               # the whole map on one page
 python agent_mapper/session.py <id> returns            # bars that sound like an earlier bar, and whether the map answers (M86); maps by others too
 python agent_mapper/surprises.py ExpertPlus 2                  # the bars that stand out most from their own map, in the top maps: where to look for a memorable move (M104)
