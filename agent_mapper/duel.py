@@ -91,6 +91,13 @@ def main():
             if ln.startswith(FAULTS):
                 print(f"⚠ {'old' if key[x] == a.old else 'new'} · {ln[:150]}")
     print(f"packet: {out} (judge reads ASK.md; the key stays outside the folder)")
+    for f in locks:                                     # the swapped copy needs the same plays
+        f.close()
+    if not a.flip:                                      # two near-equal maps, letters swapped: both readers chose B (2026-12-24)
+        r = subprocess.run([sys.executable, __file__, a.name + "_swap", a.old, a.new, a.bars, "--flip", a.name], capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"the swapped copy failed:\n{(r.stdout + r.stderr)[-800:]}")
+        print(f"swapped copy: {out}_swap. Give each to its own judge; only a version both choose has won, and a lone 'slight' says nothing")
 
 
 if __name__ == "__main__":

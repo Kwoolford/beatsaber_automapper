@@ -41,7 +41,7 @@ python agent_mapper/session.py <id> view 33-36         # the map on the song's c
 python agent_mapper/session.py <id> check 33-36        # everything worth a second look, with addresses
 python agent_mapper/session.py <id> pace               # the whole map on one page
 python agent_mapper/session.py <id> returns            # bars that sound like an earlier bar, and whether the map answers (M86); maps by others too
-python agent_mapper/duel.py NAME <id>@112 <id> 33-41        # the usual way to ask a judge: the blind pair plus films of two simulated players, one command, about 40 s; a whole song works too (films are split every 16 bars, about 70 s); --flip NAME gives the same pair with the letters swapped
+python agent_mapper/duel.py NAME <id>@112 <id> 33-41        # the usual way to ask a judge: the blind pair plus films of two simulated players, one command, about 40 s; a whole song works too (films are split every 16 bars, about 70 s); it also writes NAME_swap with the letters exchanged, for a second judge: only a version both choose has won
 python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33
 python agent_mapper/session.py <id> motion 33-36        # PNG: both sabers BETWEEN the notes, a still per eighth. Best single view for smoothness
