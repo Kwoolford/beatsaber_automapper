@@ -427,3 +427,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Scissors in Expert+ 53** lost under both letters; the old bar is back, with a new ending (not judged).
 - **Blind test 37** (A Thousand Miles, 95 BPM): won 2-0, clear, equal cut count. Tally 29 of 43 votes. Rules M105 (wrist rolls need a reason) and M106 (one arm holds the voice).
 - **Expert 26-28 and Hard 26-28** (one arm riffs, one stomps the snares, trade): won under both letters, clear each time. One crowded cut and one limp downbeat fixed afterwards.
+- **Whole-song read of Expert+ by a fresh critic:** "Would you put it on again tomorrow? Probably not": the vocabulary is known by bar 45 and the last chorus repeats the first. Six weak places, worst first: 42-51, 74-80, 33-34, 58-61, 77-78, 88.
+- **33-34 (the guitar figure) and 43/45 (stop with the riff)** rewritten, each won under both letters; rules M107 and M108. The small fixes both readers asked for were typed afterwards, not judged. Expert 43-46 got the same stops, not judged. 74-80, 58-61, 77-78 and 88 are still open.
