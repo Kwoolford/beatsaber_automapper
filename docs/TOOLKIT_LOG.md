@@ -459,3 +459,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 74-75 mirrored:** one reader each way on the passage, both preferred the old bars for the song, because 79-80 already swap the arms. Undone.
 - **Expert+ chorus roll on 3 (six bars):** won under both letters (slight, slight); rule M116. `check` now lists wrist turns worst first.
 - **Expert 10-11 and 14-15 with one arm resting:** lost under both letters (clear, slight); rule M117. Old bars back, two wrist rolls removed.
+- **Reading the sorted turns:** Hard 31-33 and 78, Expert 78-79 straightened (not judged). Left alone: turns after a long wait (Hard 57), and side sweeps, where the turn is the movement.
+- **Whole-map weakness reads of Expert and Hard.** Expert: 35-37 (dead payoff), 57, 60, 72.2-73, 86. Hard: 19-20, 42-45, 49-55 (pistons), 56, 58-61 (copies under a voice); clash risks 62.2, 30.2, 23.1, 22.1, 52.2.
+- **Expert 35-37: won under both letters** (clear, clear); 37 lands on one slam since (not judged). **Hard 43 and 45, a reply: won under both letters** (slight to clear, twice); two lanes swapped since. Rule M118.
+- **Expert 57 and 60, the right arm sings: won under both letters** (slight to clear, slight); 60 did it, 57 alone was even. The left arm has the snare on 2 of 57 since (not judged). **Expert 72, the fill in 16ths: won under both letters** (clear, clear).
