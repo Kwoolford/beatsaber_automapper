@@ -417,4 +417,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 86 (the right arm on the kicks under the left's run): won under both letters.** The same reader pair preferred the old 87-88: with the drums fading, single cuts save the weight for the last slam. Restored. Typed into Expert as well, not judged there.
 - **The critic recognises Heavyweight** (both letters, clear) against my blind draft: see CRITIC.md.
 - **Interlocked arms in Expert+ 52-55 (split) and 48-51 (lost twice):** undone. See M99.
-
+- **Blind test 33** (WA DA DA chorus): split 1-1, both clear. Tally 22 of 35 votes. Lift, hang, slam named best moment by both. Rules M100, M101; M99 got its counter-example.
+- **One arm riffs, one arm stomps** (rule M102): Expert 50, 74-75, 9-16 and Hard 35-38 each won under both letters, all clear. Hard 9-16 split and was combined with the old version. Whole-song reads of Expert and Hard (one each) preferred today's version, slightly. Lights redone at 46-47 (the held arm's laser stays on), 72, and Hard 35-38 and 56.
