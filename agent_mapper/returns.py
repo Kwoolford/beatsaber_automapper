@@ -5,7 +5,8 @@ A player learns a song's movements by meeting them again. A typical top map (40 
 five cuts or more) returns 11 % of its bars cut for cut, another 6 % mirrored, and reuses an earlier rhythm in 60 %.
 Where the music itself comes back they answer nine bars in ten that way. This view lists, per bar, the earlier bar that SOUNDS most like it (drums and harmony on a 16th grid, from the mix)
 and how the map answers: `same`, `mirror`, `rhythm` (same times, other cuts) or `new`.
-It is a list of chances, not a score: a return may also grow, thin out or be new on purpose.
+It is a list of chances, not a score: a return may also grow, thin out or be new on purpose. Where another instrument
+leads than did there, the line says so: that is the usual good reason for new hands (rule M87).
 
     python agent_mapper/session.py ID returns [25-40]
     python agent_mapper/session.py MAP.zip returns --diff Expert
@@ -73,6 +74,12 @@ def best_answer(F: np.ndarray, i: int, twin: int, cells) -> tuple[int, str]:
     return j, RANK[r]
 
 
+def leader(sc: dict, bar: int) -> str:
+    """The melody stem the ear follows in a bar (1-based), or '' in near silence."""
+    v, k = max((v[bar - 1], k) for k, v in sc["heard"].items() if k not in ("drums", "bass", "sfx"))
+    return "" if v < -45 else k
+
+
 def _share(a: set, b: set) -> float:
     return len(a & b) / max(len(a | b), 1)
 
@@ -114,7 +121,8 @@ def report(s, bars: str | None = None) -> str:
             continue
         j, a = best_answer(F, b - 1, t[0], lambda k: mb.get(k + 1, set()))
         tally[a] = tally.get(a, 0) + 1
-        rows.append(f"  bar {b:3d} sounds like {j + 1:3d} ({float(F[j] @ F[b - 1]):.2f}): {a}")
+        rows.append(f"  bar {b:3d} sounds like {j + 1:3d} ({float(F[j] @ F[b - 1]):.2f}): {a}"
+                    + (f"   <- {leader(sc, b)} leads now, {leader(sc, j + 1)} led there" if leader(sc, b) != leader(sc, j + 1) else ""))
     k = sum(tally.values())
     head = [f"# {s.id}: {k} bars sound like an earlier one; the map answers "
             + (", ".join(f"{v} {x}" for x, v in sorted(tally.items(), key=lambda q: -q[1])) or "nothing"),
