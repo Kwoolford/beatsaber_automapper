@@ -61,6 +61,15 @@ def idle(sw: list[dict], spb: float, wait: float = 2.0) -> list[tuple[float, flo
     return sorted(out)
 
 
+def pecks(sw: list[dict], spb: float, fast: float = .16) -> list[tuple[float, int]]:
+    """(beat, hand) of a quick cut straight back in the cell that hand has just cut: the second block hides behind the first."""
+    out = []
+    for c in (0, 1):
+        h = sorted((x for x in sw if x["c"] == c), key=lambda x: x["b"])
+        out += [(b["b"], c) for a, b in zip(h, h[1:]) if (b["b"] - a["b"]) * spb < fast and a["cells"][0] == b["cells"][0]]
+    return sorted(out)
+
+
 def report(s, bars: str | None = None) -> str:
     m, sw = s.map(), s.swings()
     lo, hi = s.bar_beats(*s.bar_range(bars)) if bars else (-1e9, 1e9)
@@ -78,6 +87,8 @@ def report(s, bars: str | None = None) -> str:
     rows.append(("flash with no note", [f"{A(b)} {'+'.join(v)}" for b, v in sorted(dark_flashes(m).items()) if here(b)]))
     rows.append(("HOOK: the note lies behind its own cut, so the hand goes past it and back (look at `motion`)",
                  [f"{A(x['b'])} {H[x['c']]}" for v, x in sorted(ST.along(sw, s.spb), key=lambda q: q[1]["b"]) if v < -.5 and here(x["b"])]))
+    rows.append(("quick flick back in the same cell, the second block hides behind the first (2 % of top maps' quick reversals; go up a row or over a lane, M112)",
+                 [f"{A(b)} {H[c]}" for b, c in pecks(sw, s.spb) if here(b)]))
     again = []
     for c in (0, 1):
         h = sorted((x for x in sw if x["c"] == c), key=lambda x: x["b"])
