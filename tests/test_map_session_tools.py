@@ -131,3 +131,25 @@ def test_thin_walls_and_a_roll(sess):
     assert [o["b"] for o in w if o["x"] == 3] == [2 + i / 8 for i in range(8)]
     do(sess, ["unwall 1.3.0 1.4.0"], "gone")
     assert len(sess.map().dat["obstacles"]) == 1
+
+
+def test_the_check_page_reads_a_full_passage(sess, monkeypatch):
+    """Every line of the page runs, not only the ones for an empty map; the up cut line counts rows."""
+    import math
+    cut = {0: (1, [1, 0], 270), 1: (0, [2, 0], 270), 2: (1, [0, 1], 135), 3: (0, [3, 2], 45)}      # sub: (is left, cell, degrees)
+    lines, sw = [], []
+    for bar in range(1, 5):
+        for beat in range(1, 5):
+            for sub, op in enumerate(("L10↓ kick", "R20↓ hat", "L01↖ snare", "R32↗ hat")):
+                lines.append(f"{bar}.{beat}.{sub} {op}")
+                left, (x, y), deg = cut[sub]
+                c, s = 0.4 * math.cos(math.radians(deg)), 0.4 * math.sin(math.radians(deg))
+                sw.append({"b": sess.beat(f"{bar}.{beat}.{sub}"), "c": 0 if left else 1, "fore": deg == 270, "dir": float(deg), "entry": [x / 4 - c, y / 3 - s],
+                           "exit": [x / 4 + c, y / 3 + s], "rot": 0, "repo": 0, "strain": 0, "hit": 0, "reset": False, "ebpm": 0, "diff": 0, "tech": 0,
+                           "linear": True, "pattern": "Single", "cells": [[x, y]]})
+    do(sess, lines, "a")
+    monkeypatch.setattr(sess, "swings", lambda: sw)
+    monkeypatch.setattr(sess, "_sc", {}, raising=False)
+    monkeypatch.setattr(CK, "bare_snares", lambda *a: (0, []))          # no song in this fixture
+    page = CK.report(sess, "1-4")
+    assert "up cuts that start in the top row 0.50, middle 0.50, bottom 0.00" in page

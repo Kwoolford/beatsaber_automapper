@@ -1,3 +1,6 @@
+> **RESUME HERE (2026-12-23, late evening EST).** The reference is now **Heavyweight** (built into the game; `official.py heavyweight`, any difficulty through `study.py heavyweight BARS --diff D`). Read M71-M74 first. Pass the riff between the arms, stack the snare, keep doubles rare.
+> Work list: the last "Next" line of `TOOLKIT_LOG.md`. The owner is away a day or two and will look later: nothing is installed. No question is waiting on him.
+
 > **RESUME HERE (2026-12-23, 16:55 EST).** Judge by feel, not by counts (`CRITIC.md`, "Judge by feel"); watch every edit with `playthrough.py`, both players. Rules are at M70. The critic's mark is not a gate: it gave our Expert+ and a loved human map the same 6/10.
 > Use it for where, why, and old against new. Work list: the last "Next" line of `TOOLKIT_LOG.md` (66-70, 74-76, 79-83 as sentences, with sideways travel; 85-87 winding up; a riff break every fourth bar), then the other four difficulties. Nothing is installed in the game or shown to Kyle.
 

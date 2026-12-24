@@ -10,6 +10,8 @@ with the BeatLeader analyzer (`agent_mapper/swingdump`). Rules from the blind te
 Human down cuts are in the bottom row 97 / 93 / 83 % of the time (Normal / Hard / Expert+). Human up cuts are in the middle outside cell
 48 / 47 / 36 % and the top row 29 / 30 / 47 %, only 18 / 20 / 14 % in the bottom row. About three quarters of human row moves are low-down
 to high-up or back. Expert+ favours the full-height swing (bottom to top row).
+**Don't overdo it (2026-12-23).** I turned this into a habit: 69 % of SO TIRED Expert+'s up cuts began in the top row (39 top maps: p10 27, median 48, p90 73) and none in the bottom row, so every swing was the same tall stroke. Heavyweight (built into the game, the
+project owner's 10/10) has 24 % low, 57 % middle, 19 % top: short swings through the middle row while the riff runs, the top row kept for accents. `check` now prints your share.
 *Counter-example:* the first SO TIRED ROCK set put 96 / 67 / 52 % of up cuts in the bottom row, so the hand had to drop before every up cut.
 
 **S2. The next cut reverses the last one.** Measured. Mean wrist rotation between swings is 24° in human Expert+ (p10-p90 18-30°), and
@@ -270,6 +272,18 @@ Weight belongs at the end: a slam with both arms, a lift and a last slam on the 
 **M70. The movement comes before the pitch.** Told to let the riff follow the guitar, I moved it up and to the outer lane while the notes were high. It lost, 6.5 against 7: "more wrist than shoulder". The older figure sweeps across the body and is worth more
 than an exact height. Follow the pitch inside a movement that uses the whole arm, never instead of it. In the same round one arm sawing steady eighths for three bars lost to two arms trading phrases ("on autopilot"): a clear job still has to be fun.
 What won: mirroring a returning bar (31 is 29 from the other side), and a slam with stacks into a hand-to-hand run that stops dead (32).
+
+**M71. Pass the riff; don't slam it.** The project owner's 10/10 is Heavyweight, which ships with the game (`official.py heavyweight`, then `study.py heavyweight 27-33 --diff ExpertPlus`). I mapped its first drop blind and slammed both arms on nearly every snare. The real one has no two-handed hit in 27-28 and
+31-32. One arm cuts two in a row, the other answers with one, and the line never stops: `LL R . LL R`. The snare on 2 and 4 is a **stack** by whichever arm the riff has reached, so the accent costs no flow. 16 % of its cuts sit in doubles (39 top maps: 16 / 41 / 57, so this is a style, at its light end), 12 % are stacks (median 2), and 25 % of
+an arm's turns are two cuts long (median 14; ours 9). Doubles are kept for the drum fill that opens the drop (26), sung bars, and endings. It is not spotless: no parity break anywhere, but 13 % of its cuts turn the wrist 50° or more (whole top maps 3 / 9 / 17). A loved map spends some comfort on variety. **Applied to SO TIRED 74-76 and 79-80:** the old left arm sawed every eighth; the new version passes the riff with a stack on the snare. It won "clear" on the passage and "slight to clear" on the song with 86 cuts
+against 96: "busier, not bigger" was said of the *old* one. One judge.
+
+**M72. When a section returns, swap the hands exactly.** Heavyweight's second verse and drop (43-56) are its first (19-32) with left and right exchanged, cut for cut, and inside the intro each bar mirrors the one before (3, 4, 5). The player knows the song and still learns something new, and neither arm carries the map. Then the third time (58-62)
+it grows: more notes, both arms on the guitar's run (60). `mirror a-b` after `copy`. Our maps retype a returning section from scratch, so nothing is recognised.
+
+**M73. Leave the quiet part nearly empty.** After the second drop Heavyweight has 1, 2, 3, 6, 4, 7 cuts a bar for six bars (67-72), almost all long arcs handed from arm to arm, with the strings loud above them. The next build (74-77) is then 17 to 20 cuts a bar, the densest of the song, and feels it. We have never gone below about 5 in a quiet bar.
+
+**M74. A drum fill can open the drop.** In bar 26 both arms cut four 16ths up and down in place, on the fill, then the map stops for a beat (one long arc and a wall across all lanes) before the groove starts on beat 3. The stop is the drop.
 
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;

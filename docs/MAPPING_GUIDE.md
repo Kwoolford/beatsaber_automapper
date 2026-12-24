@@ -44,6 +44,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
 | Blast | one cut with a tail of links, `chain A H x,y` (M57) | a short sharp sound with space after it; rare outside bass music | `<zip of 27e38> motion 66-69` |
 | One hand sings, relay | one hand has the whole line, the other rests; both meet on a double, then swap (M28) | a riff or lead line in the open | `read 1f8d6 22-25`, `read 29bdb 2-6` |
 | Pair, answer, double | one arm plays a quick pair, the other answers, both land together to close the bar; swap roles when it returns (M64) | the ordinary bar of a loud riff, on every difficulty | `study.py 39624 16-23 --diff Hard` |
+| **Pass the riff** | one arm cuts two, the other answers with one, without a break; the snare is a one-arm stack, not a slam (M71) | the first thing to try for a loud drop or chorus at Expert and Expert+ | `study.py heavyweight 3-4 --diff ExpertPlus`, then `27-33` |
+| Mirrored return | the section comes back with left and right exchanged, cut for cut (M72) | second verse, second drop | `study.py heavyweight 26-28` beside `50-52` |
 | Slams beside trades | a bar of doubles on the beat, then a bar of 8ths traded between the arms (M64) | choruses, first drops | `study.py 39624 42-43 --diff Hard` |
 | Stack | one arm cuts two blocks in line with one swing, `R20+21↓`, then a little space (M66) | a loud hit that belongs to the arm already leading | `strokes.py read 28240 65-72` |
 | Stream | alternating 16ths that walk across the lanes | runs, solos | `read 27a13 79-80` |

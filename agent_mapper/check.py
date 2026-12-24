@@ -111,6 +111,11 @@ def report(s, bars: str | None = None) -> str:
             out.append(f"low cuts by one hand alone: outer {lanes.count(0) / len(lanes):.2f}, inner {inner:.2f}, across {lanes.count(2) / len(lanes):.2f} "
                        f"(inner in whole top maps {of(INNER)})"
                        + (" <- the hand keeps coming back beside the other one, so neither can cross (S19)" if inner > INNER[s.meta["difficulty"]][2] else ""))
+        ups = [x["cells"][0][1] for x in part if 30 < x["dir"] % 360 < 150]          # dir: 90 = up
+        if len(ups) >= 12 and s.meta["difficulty"] in ("Expert", "ExpertPlus"):
+            top = ups.count(2) / len(ups)
+            out.append(f"up cuts that start in the top row {top:.2f}, middle {ups.count(1) / len(ups):.2f}, bottom {ups.count(0) / len(ups):.2f} "
+                       "(top row in whole top maps 0.27 / 0.48 / 0.73)" + (" <- every swing is the same full-height stroke (S1)" if top > .73 else ""))
         both = ST.doubles(part)
         if sum(both) >= 10:
             same = both[0] / sum(both)
