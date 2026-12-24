@@ -476,3 +476,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 43, 45, the X with no change of rhythm: won under both letters** (slight, slight to clear).
 - **Expert 26-28 with the M118 rider: lost under both letters** (clear, clear), old bars back, one lane widened in 28 since. Limit added to M118.
 - **Hard 56, the run handed over on a shared beat: tie** (both readers chose "B"); old bar back.
+- **Whole-map read of Expert with the new `critic.py whole`** named 42-43 the weakest. **Expert 42-45, the idle arm takes the snares: won under both letters** (clear, clear). Rule M118.
+- **Expert 55, a slam that ends the section: won under both letters** (clear, clear). Wind-up moved one lane inward and the bar relit since. Rule M122.

@@ -1,5 +1,5 @@
-> **RESUME HERE (2026-12-24, 13:15 EST).** Rules are at M121; read M95-M121 first, and run `session.py ID missing` on every whole draft. Nothing is installed or shown to the owner, no question is waiting on him, nobody has played any of it.
-> Steps: Expert+ 343, Expert 144, Hard 123, Normal 48, Easy 29. Blind tests 33-38 against human maps: 10 of 12 votes; since test 10: 31 of 45 (36 and 38 met an Expert map). The readers judge on paper and like the busier or more varied map; read M105 and the end of `docs/blind/133b.md` before believing a win.
+> **RESUME HERE (2026-12-24, 13:15 EST).** Rules are at M122; read M95-M122 first, and run `session.py ID missing` on every whole draft. Nothing is installed or shown to the owner, no question is waiting on him, nobody has played any of it.
+> Steps: Expert+ 344, Expert 155, Hard 126, Normal 48, Easy 29. Blind tests 33-38 against human maps: 10 of 12 votes; since test 10: 31 of 45 (36 and 38 met an Expert map). The readers judge on paper and like the busier or more varied map; read M105 and the end of `docs/blind/133b.md` before believing a win.
 > What worked today: one arm riffs, one stomps (M102); stop where the riff stops (M107); play the lead when the drums drop out (M108); a last chorus with a new answer (M109); one arm holds the voice in a slow song (M106). What lost: plain scissors, a hang over a running guitar, true opposites only, my run in 49.
 > A whole-song pair cannot pick a winner (six readers, six times "B"; `CRITIC.md`): judge passages, read whole songs only for weak spots. The method that worked: do not invent a figure for a flat bar; ask where the present one should land (M111), travel (M110, M112) or which arm has no job (M113).
 > Next: (1) M107-M113 in Normal and Easy where they fit (75-76 and 80-81 have the hang, not judged). (2) Expert+ 42-45 and 48-55 are one rhythm for twelve bars; 81-82 may be cramped (one reader; others liked it); 10/14/74 and 11/15/79 are copies. (3) Lights for the bars changed on this day. (4) No unopened human song is left: new blind tests need new top maps.
@@ -84,3 +84,10 @@ Map by hand (no generator writes notes). Lower difficulties are written from the
 - Before-set sessions: `outputs/sessions/SO_TIRED_ROCK_-_NUEKI-{Easy,Normal,Hard,Expert,ExpertPlus}`; mapset `outputs/sessions/SO_TIRED_ROCK_-_NUEKI-Mapset.zip`.
 - Log with the correction: `docs/TOOLKIT_LOG.md` (last entry). Toolkit commands: `docs/TOOLKIT.md`.
 - Scratch tools copied to `outputs/tools/` (git-ignored, local only): `scan.py map.zip` (flow scan), `ls.py map.zip a-b` (per-bar note listing), `profile2.py Diff zips…` (shape vs humans), `lightops.py` (a map's lights as ops). Fold the useful parts into `agent_mapper/` during the overhaul.
+
+## Open list from the last whole-map read of Expert+ (2026-12-24, packet `weakP2`, nothing applied yet)
+- **74, 79:** copies of 10 and 11 under a busier guitar; the last chorus should grow. Try small 16th answers (74: R 3.1 21↑, 3.2 20↓; 79: L 3.1 11↑, 3.2 10↓).
+- **30:** exact copy of 26, left arm idle from beat 3 (L 3.2 01↖, 4.2 10↓). **54:** thin after 53. **60:** one double under full drums. **18:** one left cut in the bar.
+- **Tangles to look at:** 37.4 and 81.4 (left dives into the lane of the right's stack), 84.3.2-4.0 (two-row jump after 16ths), walls beside 72.3-4.0.
+- 82.3 is the braid that won under both letters: keep it.
+- Not judged since their last edit: Expert 28, 55 (wind-up lane), Hard 55, Easy 60, the lists of single bars in the log.
