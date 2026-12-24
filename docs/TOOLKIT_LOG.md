@@ -433,3 +433,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 77-78 as a staggered sweep:** each reader chose the version called B: a tie, old one back. 78 now lands together on 4 and the fast pairs of 81 travel up a row (faults both readers named, not judged alone).
 - **Whole song, step 280 against 296:** again each reader chose B, both "slight": undecided. Both named the same two weaknesses: the last chorus does not top the first, 48-53 loops.
 - **Last chorus 75-76 and 80** (scoop, throw, hang, slam): won under both letters, clear; rule M109. One lane fixed afterwards. **Still open: 48-53.**
+- **Expert+ 49 as a short run into a slam:** lost under both letters (slight). The old bar repeats the figure of 48 and then plays seven 16ths with the guitar; mine dropped both. It is back, with a stack on the snare that starts the run. 48-53 stays the least varied stretch; 49 (run), 51 (sweep) and 53 (open and close) are its answers.
+- **Expert 75-76** (the same new ending): won under both letters. Straight downs under the lift afterwards, as both readers asked.
