@@ -1,4 +1,25 @@
-> **RESUME HERE (2026-12-24, evening EST). The restart point.** The owner reviewed Expert+ v2: "significantly better", but notes for their own sake, the lead guitar underplayed, no journey. Two things were done:
+> **RESUME HERE (2026-12-24, night EST). Backlog from the owner's review of v3 TEST (0:00-1:16). Nothing below is started. Fix the listening before mapping another bar.**
+>
+> **His words:** "ok better but I can still tell you kind of have no idea whats going on with the actual guitar. much better though. Like the building up at 24 seconds its like the guitar is playing with the background, and its like a blob of notes that I cannot tell the reason. Like its simple up down guitar strumming and a simple background beat and theres a bunch of nonsense going on. The intro drop was much better though. Again at 45 seconds. You are literally throwing notes with no respect to the actual nuance of tempo and instruments. [...] There should be little tempo changes to match the tempo changes, actually giving throught to respective instruments. We are on the right track but I fear something is fundamentally wrong with how much feedback I need to give and we can't get this right."
+>
+> **Keep:** the intro drop (0:14-0:16) and the direction.
+>
+> **What is wrong underneath (measured after the review, bars 13-16 and 24-28):**
+> - `focus` prints anything from 0.45 of a strong strike as "clear", and the mapper gave every mark an equal note. At 0:24 (bar 13) the guitar has four big strikes, 3.0, 3.2, 4.0 (2.5-3.0) and 1.0 (1.4), one medium, 3.3 (1.1), and a floor of 0.4-0.7 marks that may be ringing, bleed or ghost strums. Bar 13 has notes on that floor (2.1, 2.2, 2.3, 3.1). That is the blob.
+>   Bars 14-15 are the same: about four and three strikes stand out, 10 and 8 note times were typed. M123's "every note of a run" was applied to a plain strum.
+> - At 0:45-0:55 the strikes are nearer to equal (mostly 0.4-1.5), and many sit 30-60 ms off the 16th grid. Snapped to a grid and passed hand to hand, they became one even stream. Real pushes and rate changes, or detector noise? NOT KNOWN; the grid view cannot show it.
+> - No view shows strum direction, which strike is accented, how long it rings, or where the guitar changes from slow to fast. The critic reads the same sheets, so it is blind to the same things: it gave bars 9-16 its best mark, 7.5.
+>
+> **Backlog, in order:**
+> 1. **A guitar part view.** Free time, not a grid: each strike with its strength, ring length, offset and pitch, then the pattern in plain words (strum down-up, accents, where the rate changes). Weak marks are shown as weak, never as notes to play. Replace the 0.45 cut-off.
+> 2. **Test the listening before trusting it.** On human top maps and Heavyweight: do the strikes this view calls important match where the human put notes, and do weak ones match where they put none? If not, fix the view, not the map.
+> 3. **Check the tempo:** is 123 BPM constant, does the grid drift, are 0:24 and 0:45 straight 16ths, triplets or pushed?
+> 4. **Write what each instrument plays, in words, for 0:23-0:31 and 0:45-0:55, and show the owner that text first.** A wrong reading costs him one line there instead of a playtest.
+> 5. **Then retype only those two passages.** 0:24: down-up strumming in one arm, the simple beat in the other. 0:45: note spacing that follows the guitar's own rate, with space where it holds. Let him play them before anything else.
+> 6. Give the critic the part in words and ask one question per note: which strike is this, and is it one a listener would notice?
+> 7. Only after that: bars 40-91, then the other difficulties.
+
+> **Older note (2026-12-24, evening EST), before his review of v3 TEST.** The owner reviewed Expert+ v2: "significantly better", but notes for their own sake, the lead guitar underplayed, no journey. Two things were done:
 > 1. **The kit:** the advice to underplay is gone (M7 withdrawn, M61 rewritten, guide and skill turned round). The method is now: `focus` (what matters most in each section) -> `plan.md` -> tune to the user's wish -> type -> `ID focus` (which strikes of the leader are unplayed). New: `agent_mapper/focus.py`; `check` reports IMPOSSIBLE PAIR and cuts beside a wall. Rules M123-M127.
 > 2. **0:00-1:16 (bars 1-39) retyped** by hand from a plan, steps 345-352, and installed as "SO TIRED ROCK v3 TEST (0:00-1:16)", which stops at bar 40. One critic gave the draft 6.5/10; its valid points are fixed, not scored again. **Nobody has played it. Wait for his verdict before mapping the rest this way.**
 > Bars 41-91 of the session are still the old v2 (known fault: they underplay the guitar the same way). The other four difficulties are v2 as well.

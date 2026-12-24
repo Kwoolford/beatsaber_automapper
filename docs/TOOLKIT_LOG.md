@@ -482,3 +482,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 
 **2026-12-24, evening: the lead comes first.** Added `focus.py` (journey, strikes per 16th, unplayed strikes of the leader), two faults in `check` (0 of 12,188 notes in 16 top maps have the impossible pair), rules M125-M127; withdrew M7 and rewrote M61. Expert+ 1-39 retyped by hand (steps 345-352).
 Attacks audible in the mix that have a note: 0:46-1:02 from 52 to 74 of 85; 1:02-1:17 from 67 to at least 113 of 132 (all clear strikes of the separated guitar in 29-39). One critic, 6.5/10 on the draft; its points on 25, 29, 33-39 and 22 were fixed. Not taken: thinning the guitar in 26-31. Next: the player's verdict, then 40-91.
+
+**2026-12-24, night: the owner played v3 TEST.** Better, and the intro drop works; 0:24 and 0:45 fail: weak detections were mapped as notes and the guitar's own rhythm was flattened to a grid. Backlog at the top of the handoff; no map changes made.
