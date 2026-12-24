@@ -248,6 +248,17 @@ def _pitched(y: np.ndarray, sr: int, tmp: pathlib.Path) -> list:
              round(float(e[3]), 2)] for e in sorted(ev, key=lambda e: (e[0], e[2]))]
 
 
+def _pitched_all(st: dict, sr: int, tmp_dir: pathlib.Path, stem: str, workers: int = 4) -> dict[str, list]:
+    """`_pitched` on every pitched stem, a few at a time in their own processes (each stem is independent, so the
+    notes are the same as one after another; this is the slowest part of a new song)."""
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    ks = [k for k in PITCHED if k in st]
+    with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as ex:
+        jobs = {k: ex.submit(_pitched, st[k], sr, tmp_dir / f"{stem}.{k}.wav") for k in ks}
+        return {k: j.result() for k, j in jobs.items()}
+
+
 def _attach_words(notes: list, words: list) -> None:
     """Append the lyric word to each vocal note: the word on its first note, `~` while the word is held."""
     j, seen = 0, set()
@@ -359,8 +370,9 @@ def build(audio: pathlib.Path, force: bool = False) -> dict:
     stems_out["sfx"] = {"kind": "events", "fields": ["t", "vel"], "hits": _events(st["sfx"], SR)}
     tmp_dir = CACHE / "_tmp"
     tmp_dir.mkdir(exist_ok=True)
+    pitched = _pitched_all({k: st[k] for k in PITCHED}, SR, tmp_dir, audio.stem)
     for k in PITCHED:
-        notes = _pitched(st[k], SR, tmp_dir / f"{audio.stem}.{k}.wav")
+        notes = pitched[k]
         for nt in notes:
             nt.append(round(_span_db(fdb[k], nt[0], nt[0] + max(nt[1], 0.05), SR)
                             - max(_span_db(mix_db, nt[0], nt[0] + max(nt[1], 0.05), SR), top - 30), 1))

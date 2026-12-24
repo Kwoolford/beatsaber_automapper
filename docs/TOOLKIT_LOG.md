@@ -343,4 +343,7 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
   | Hard 9-16 | same, the figure at 13 | new, slight |
   | Normal 65-69 | even quarters, the figure at 69 | old, clear; the old bars are back, only 69 stays new in another form |
   The judges' own fixes were typed after the verdicts and are not judged. Easy got one changed bar (74), not judged. Rules M82, M83.
-- Next: a whole-song reading of Expert and Hard; 42-49 and 74-75 of Expert+; a blind bar range of a second built-in level.
+- Next: a whole-song reading of Expert and Hard; 42-49 and 74-75 of Expert+.
+- Expert+ 42-53, the riff's arm swaps every two bars (48-51 mirrored): new, slight, close to clear (song: slight).
+- **Blind passage: POP/STARS 40-49 (a second built-in level).** Sealed first (`outputs/blind/popstars_40-49.txt`). My own reading: the real one is better, for M84 and M85. Not judged, so not in the tally. I had predicted "too many different shapes"; I had not seen that my arms were simply working twice as fast.
+- **A new song's score is quicker:** the pitched instruments are read four at a time (60 s to 22 s after the stems are cached, same notes). Separating the stems still takes a little longer than the song.
