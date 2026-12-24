@@ -478,3 +478,4 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Hard 56, the run handed over on a shared beat: tie** (both readers chose "B"); old bar back.
 - **Whole-map read of Expert with the new `critic.py whole`** named 42-43 the weakest. **Expert 42-45, the idle arm takes the snares: won under both letters** (clear, clear). Rule M118.
 - **Expert 55, a slam that ends the section: won under both letters** (clear, clear). Wind-up moved one lane inward and the bar relit since. Rule M122.
+- **2026-12-24: Expert+ step 344 installed as a separate test song on request ("SO TIRED ROCK v2 TEST"); the old five-difficulty set is untouched.**

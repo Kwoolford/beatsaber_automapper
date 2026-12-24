@@ -1,5 +1,7 @@
 # How to map a song by hand with this toolkit
 
+> **Read M123 and M124 first.** Plan the song's journey before the first note, and let the player play the lead instrument, every note of it on Expert+. No density figure outranks that.
+
 For any model (or person) starting cold. Read this first, then `MAPPING_RULES.md` for the evidence behind each rule and `TOOLKIT.md` for every command.
 Everything here was learned by mapping against the best human maps blind, being wrong, and writing down how. It is a way of working, not a recipe: no script places notes.
 

@@ -12,6 +12,7 @@ get an honest second opinion. It never places a note for you.
 1. **Letting a script map.** No `autobuild.py`, `mapctl.py auto`, `idiomize.py`, `tutor.py --copy`, and no loop of your own that writes notes. If you are
    about to write code that emits notes, stop. If you take any shortcut, say so before you show the map.
 2. **Taking a clean check for a good map.** The first map made with this toolkit had no faults on any list. Its player gave the intro 1.5 out of 10.
+0. **Playing the backing while the lead rips in.** Write `plan.md` first (the song's journey, who leads where); on Expert+ play every note of a lead run (M123).
 3. **Mapping to a number.** Notes per second, diagonals and hand balance describe a finished map. They are not targets.
 
 ## Before the first note
