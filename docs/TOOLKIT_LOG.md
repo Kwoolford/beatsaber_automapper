@@ -357,3 +357,15 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - Expert+ with the riff returning at 14-15, 74-75 and 79-80 (mirrored), whole song: new, slight. Its advice (late returns must grow, stacks one lane in) is typed in, not judged.
 - Expert+ 49 and 51 with a held arc: lost, slight; old bars back.
 - `official.py` has now read 20 of the built-in levels without a fault.
+- **Returns in the other difficulties** (one fresh judge each, blind, with films; passage / whole song):
+  | Map | Change | Passage | Song |
+  |---|---|---|---|
+  | Expert 9-84 | the riff of 10-11 back at 14-15 and 75 | - | new, slight |
+  | Hard 9-84 | same, plus the evening's other changes | - | new, slight |
+  | Hard 41-50 | one shape for the guitar part, arms swap every two bars | new, clear | new, slight to clear |
+  | Hard 56-65 | 58-61 = 10-13, where the music repeats | new, clear | new, clear |
+  | Expert 56-65 | same | new, clear | new, clear |
+  | Normal 56-65 | same | new, clear | new, slight |
+  The judges' small fixes were typed in after each verdict and are not judged. Easy got the same return at 58-61, not judged.
+- Three of the whole-song readers warned about the same thing: a return that is an exact copy late in the song should end bigger than the first time.
+- **Expert+ 61-64 = 29-32**, the bars every reader had called blurry and where my two-pendulum rewrite had lost: new, clear; whole song: new, clear. `returns` had listed 61 as "sounds like 29". The judge's change to 63 is typed in, not judged.
