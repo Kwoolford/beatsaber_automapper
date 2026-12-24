@@ -45,7 +45,7 @@ After every second section, read `session.py ID pace`: the whole map on one page
 Read your own map first, bar by bar, as the player who will complain about it. Write down three complaints before you ask anybody else.
 Then ask a reader who has not seen your reasons, if you are allowed to start one. One at a time is enough.
 - **Returns:** `session.py ID returns` lists the bars where the music repeats and how the map answers. The best maps answer nine in ten with the same cuts, a mirror or the same rhythm. Look before you invent a bar.
-- **Old against new:** `duel.py NAME ID@112 ID 33-41` builds the blind pair with films; check that it printed the packet line, then hand a fresh judge the folder `outputs/critic/NAME` and nothing else.
+- **Old against new:** `duel.py NAME ID@112 ID 33-41` builds the blind pair with films; check that it printed the packet line, then hand a fresh judge the folder `outputs/critic/NAME` and nothing else. If much depends on the answer, ask a second judge with the letters swapped: `duel.py NAME2 ID@112 ID@118 33-41 --flip NAME`. One verdict says which is probably better, not by how much.
 - **Where to work next:** give them only the `pace` sheet and ask what should be thinner and what bigger.
 - **Watch it played:** `agent_mapper/playthrough.py`, both players. Give the reader both films. Judge by feel, not by counts. The reader's mark out of 10 is not a gate: a loved human map got the same 6 as ours (`docs/CRITIC.md`).
 - **Against the best:** a blind pair with the human map of a song you have not opened (`docs/CRITIC.md`).

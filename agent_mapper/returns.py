@@ -60,6 +60,19 @@ def twins(F: np.ndarray, gap: int = 1) -> list[tuple[int, float] | None]:
     return out
 
 
+RANK = ("same", "mirror", "nearly same", "nearly mirror", "rhythm", "new", "empty")
+
+
+def best_answer(F: np.ndarray, i: int, twin: int, cells) -> tuple[int, str]:
+    """The clearest answer bar i gives to ANY earlier bar that sounds like it: a riff may return from its first
+    statement although a later one happens to sound a hair closer. Ties go to the closest twin, then the closest sound."""
+    sims = F[:i] @ F[i]
+    near = [twin] + [int(j) for j in np.argsort(-sims) if sims[j] >= SURE and j != twin]
+    found = [(RANK.index(answer(cells(j), cells(i))), k, j) for k, j in enumerate(near)]
+    r, _, j = min(found)
+    return j, RANK[r]
+
+
 def _share(a: set, b: set) -> float:
     return len(a & b) / max(len(a | b), 1)
 
@@ -99,12 +112,12 @@ def report(s, bars: str | None = None) -> str:
         t = tw[b - 1]
         if t is None or t[1] < SURE or len(mb.get(b, ())) < 1:
             continue
-        a = answer(mb.get(t[0] + 1, set()), mb.get(b, set()))
+        j, a = best_answer(F, b - 1, t[0], lambda k: mb.get(k + 1, set()))
         tally[a] = tally.get(a, 0) + 1
-        rows.append(f"  bar {b:3d} sounds like {t[0] + 1:3d} ({t[1]:.2f}): {a}")
+        rows.append(f"  bar {b:3d} sounds like {j + 1:3d} ({float(F[j] @ F[b - 1]):.2f}): {a}")
     k = sum(tally.values())
     head = [f"# {s.id}: {k} bars sound like an earlier one; the map answers "
             + (", ".join(f"{v} {x}" for x, v in sorted(tally.items(), key=lambda q: -q[1])) or "nothing"),
-            "# 28 top maps with ten such bars or more answer 76 / 92 / 100 % of them (p10 / median / p90) with the same cuts, "
-            "a mirror or the same rhythm (a cut more or less allowed); the lowest answers 33 %. Chances to be recognised, not errors."]
+            "# 28 top maps with ten such bars or more answer 80 / 92 / 100 % of them (p10 / median / p90) with the same cuts, "
+            "a mirror or the same rhythm (a cut more or less allowed); the lowest answers 52 %. Chances to be recognised, not errors."]
     return "\n".join(head + rows)

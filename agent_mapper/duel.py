@@ -41,11 +41,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for a in ("name", "old", "new", "bars"):
         ap.add_argument(a)
+    ap.add_argument("--flip", metavar="NAME", help="an earlier duel on the same old version: give the letters the other way round")
     a = ap.parse_args()
+    import critic
+    a.old, a.new = critic.pin(a.old), critic.pin(a.new)
     out = REPO / "outputs" / "critic" / a.name
     if out.exists():
         raise SystemExit(f"{out} is there already: choose another name")
-    subprocess.run([sys.executable, str(HERE / "critic.py"), "pair", str(out), a.old, a.new, a.bars], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(HERE / "critic.py"), "pair", str(out), a.old, a.new, a.bars,
+                    *(["--flip", str(out.with_name(a.flip))] if a.flip else [])], check=True, stdout=subprocess.DEVNULL)
     key = json.loads(out.with_name(a.name + ".key.json").read_text())
     py = str(ROBO / ".venv" / "bin" / "python")
     b0, b1 = (int(x) for x in (a.bars.split("-") * 2)[:2])

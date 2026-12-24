@@ -76,6 +76,14 @@ def counts(view: str) -> dict:
     return {"cuts": sum(map(sum, rows)), "doubles": sum(a and b for l, r in zip(rows[::2], rows[1::2]) for a, b in zip(l, r))}
 
 
+def pin(sid: str) -> str:
+    """`ID` as `ID@N`, its present step: a key that names the live session says something else after the next edit."""
+    h = pathlib.Path(__file__).resolve().parents[1] / "outputs" / "sessions" / sid / "history.jsonl"
+    if "@" in sid or not h.exists():
+        return sid
+    return f"{sid}@{json.loads(h.read_text().splitlines()[-1])['n']}"
+
+
 def pair(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="critic.py pair")
@@ -85,6 +93,7 @@ def pair(argv: list[str]) -> int:
     ap.add_argument("bars")
     ap.add_argument("--flip", help="folder of the pair whose slots to swap")
     a = ap.parse_args(argv)
+    a.old, a.new = pin(a.old), pin(a.new)
     import pace as PC
     out = pathlib.Path(a.out)
     if out.exists() and any(out.iterdir()):
@@ -93,9 +102,9 @@ def pair(argv: list[str]) -> int:
     order = [a.old, a.new]
     if a.flip:
         was = json.loads(pathlib.Path(a.flip.rstrip("/") + ".key.json").read_text())
-        order = [was["B"], was["A"]]
-        if set(order) != {a.old, a.new}:
-            raise SystemExit(f"{a.flip} is a pair of {was['A']} and {was['B']}, not of these two")
+        if a.old not in (was["A"], was["B"]):
+            raise SystemExit(f"{a.flip} is a pair of {was['A']} and {was['B']}: {a.old} is not in it")
+        order = [a.new, a.old] if was["A"] == a.old else [a.old, a.new]
     else:
         random.SystemRandom().shuffle(order)
     diff = SE.Session(a.new).meta["difficulty"]

@@ -366,6 +366,11 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
   | Hard 56-65 | 58-61 = 10-13, where the music repeats | new, clear | new, clear |
   | Expert 56-65 | same | new, clear | new, clear |
   | Normal 56-65 | same | new, clear | new, slight |
-  The judges' small fixes were typed in after each verdict and are not judged. Easy got the same return at 58-61, not judged.
+  The judges' small fixes were typed in after each verdict and are not judged. Easy got the same return at 58-61: new, clear; whole song: new, clear.
 - Three of the whole-song readers warned about the same thing: a return that is an exact copy late in the song should end bigger than the first time.
 - **Expert+ 61-64 = 29-32**, the bars every reader had called blurry and where my two-pendulum rewrite had lost: new, clear; whole song: new, clear. `returns` had listed 61 as "sounds like 29". The judge's change to 63 is typed in, not judged.
+- **Is a verdict partly the letter?** By chance the new version was B in every duel of this evening, so I showed three of the pairs to fresh judges with the letters swapped. The same version won all three times, for the same reasons, but two of the three margins fell from clear to slight. Read a single "clear" as "probably better", not as a size. `duel.py --flip NAME` now makes the swapped packet, and keys name the exact step instead of the live session.
+- `returns` now compares a bar with every earlier bar that sounds like it, not only the closest: bar 74 was cut for cut bar 10 and still counted as new, because 26 sounds a hair closer. Recount of the 28 top maps: 80 / 92 / 100 % answered (p10 / median / p90), lowest 52 %. Mine: Expert+ 14 of 27, Expert 11, Hard 22, Normal 11, Easy 17.
+- Expert 57-66 with 61-64 = 29-32: new, clear; whole song slight to clear (the new version was B). Old bar 59 put back after two judges preferred it; 61 retyped to rhyme with 63. Not judged since.
+- Expert+ 70 as a mirror of 66: old, slight. A held vocal word ("you", both arms up in arcs) beat a riff coming back. A return is not worth a word the listener waits for. The judge's mix of the two is typed in, not judged.
+- **Checked and dropped:** "a section keeps one rhythm per hand and swaps arms". It is striking in one built-in map (Reason for Living: 53 % of bars repeat a hand rhythm of the last four), but top maps do it in 14 / 26 / 40 % of bars (p10 / median / p90), Heavyweight in 6 %, mine in 25 %. A style, not a rule.

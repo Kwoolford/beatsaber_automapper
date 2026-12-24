@@ -181,3 +181,14 @@ def test_twins_find_the_bar_that_sounds_the_same():
     e = np.eye(4)
     t = RT.twins(np.stack([e[0], e[1], e[2], e[0], e[1], e[2]]))
     assert t[0] is None and [x[0] for x in t[3:]] == [0, 1, 2] and t[4][1] == 1.0
+
+
+def test_a_return_counts_against_any_earlier_bar_that_sounds_the_same():
+    import numpy as np
+    import returns as RT
+    v = np.array([1.0, 0.0])
+    F = np.stack([v, v, v])
+    riff, other = {("1.0", 0, 1, 0, 1), ("2.0", 1, 2, 0, 1)}, {("1.2", 0, 0, 2, 0), ("3.0", 1, 3, 2, 0)}
+    bars = [riff, other, riff]
+    assert RT.best_answer(F, 2, 1, lambda k: bars[k]) == (0, "same")
+    assert RT.best_answer(F, 1, 0, lambda k: bars[k]) == (0, "new")
