@@ -63,6 +63,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         locks.append(open(d / "lock", "w"))
         fcntl.flock(locks[-1], fcntl.LOCK_EX)
+    n = str(max(1, (os.cpu_count() or 4) // 10))        # four players at once: without a cap each takes every core and all of them crawl
+    env = {**os.environ, "OMP_NUM_THREADS": n, "MKL_NUM_THREADS": n}
     for letter in "AB":
         s, d = side[letter], where[letter]
         z = d / "map.zip"
@@ -72,7 +74,7 @@ def main():
             film = " && ".join(f'"{py}" "{HERE / "playthrough.py"}" film "{npz}" {x}-{y} --bpm {s.meta["bpm"]} --phase={s.meta["phase"]}' for x, y in parts)
             play = f'"{py}" "{HERE / "playthrough.py"}" play "{z}" {s.meta["difficulty"]} --out "{d}" --player {p}'
             cmd = film if npz.exists() else f"{play} && {film}"
-            jobs.append((letter, p, d, subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+            jobs.append((letter, p, d, subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)))
     for letter, p, d, j in jobs:
         log = j.communicate()[0]
         for x, y in parts:
