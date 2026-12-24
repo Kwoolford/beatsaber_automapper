@@ -456,3 +456,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Fresh whole-map read of Expert+ (step 327), weak spots only.** Best: 71-73, 24, 33-34. Weakest: 77-78 (cold at full loudness, named by an earlier reader too), 58/60/61 (one flat saw three times), 42-45 and 48-55 (one rhythm), 10/14/74 and 11/15/79 (copies), 81-82 (cramped pairs). Clash risk at 8.1.3-8.2.0 and 8.2.1-8.2.2. "Stop pasting: let the last third outgrow the first."
 - **Expert+ 77, the sweep pays off:** won under both letters (slight to clear, slight); rule M115. 78 opens like 77 afterwards; Expert 77 has the same shape (neither judged). Bar 8 cleared of two saber crossings.
 - **Expert+ 60, the sway on big diagonals:** won under both letters (slight, slight); added to M115. Beats 3-4 varied afterwards (not judged).
+- **Expert+ 74-75 mirrored:** one reader each way on the passage, both preferred the old bars for the song, because 79-80 already swap the arms. Undone.
+- **Expert+ chorus roll on 3 (six bars):** won under both letters (slight, slight); rule M116. `check` now lists wrist turns worst first.
+- **Expert 10-11 and 14-15 with one arm resting:** lost under both letters (clear, slight); rule M117. Old bars back, two wrist rolls removed.

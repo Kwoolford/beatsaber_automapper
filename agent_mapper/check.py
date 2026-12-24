@@ -61,6 +61,11 @@ def idle(sw: list[dict], spb: float, wait: float = 2.0) -> list[tuple[float, flo
     return sorted(out)
 
 
+def rolls(sw: list[dict], least: float = ROLL) -> list[dict]:
+    """The swings the wrist has to twist into, worst first."""
+    return sorted((x for x in sw if x["rot"] >= least), key=lambda x: (-x["rot"], x["b"]))
+
+
 def pecks(sw: list[dict], spb: float, fast: float = .16) -> list[tuple[float, int]]:
     """(beat, hand) of a quick cut straight back in the cell that hand has just cut: the second block hides behind the first."""
     out = []
@@ -81,7 +86,7 @@ def report(s, bars: str | None = None) -> str:
     rows.append(("same direction twice within 0.3 s", [f"{A(b)} {H[c]}" for b, c, _ in SE.quick_resets(SE.swing_tags(s, m), s.spb) if here(b)]))
     rows.append(("sabers in each other's way", [f"{A(b)} {w}" for b, w in HD.clashes(sw, s.spb) if here(b)]))
     rows.append(("cut inside the same hand's arc", [f"{A(b)} {H[c]}" for b, c in HD.cut_while_holding(m.dat) if here(b)]))
-    rows.append((f"wrist turns {ROLL:.0f}° or more", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in sorted(sw, key=lambda x: x["b"]) if x["rot"] >= ROLL and here(x["b"])]))
+    rows.append((f"wrist turns {ROLL:.0f}° or more, worst first (one is fine; one that sits in a riff comes back with it)", [f"{A(x['b'])} {H[x['c']]} {x['rot']:.0f}°" for x in rolls(sw) if here(x["b"])]))
     wait = IDLE[s.meta["difficulty"]]
     rows.append((f"one hand waits {wait:g} s or more (a rest you meant, or an arm stranded in a riff?)", [f"{H[c]} {A(a)} to {A(b)}" for a, b, c in idle(sw, s.spb, wait) if here(a) or here(b)]))
     rows.append(("flash with no note", [f"{A(b)} {'+'.join(v)}" for b, v in sorted(dark_flashes(m).items()) if here(b)]))
