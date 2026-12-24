@@ -109,7 +109,7 @@ class OpError(Exception):
     pass
 
 
-READS = ("view", "check", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms", "motion")
+READS = ("view", "check", "returns", "intent", "texture", "pace", "rhythm", "shape", "travel", "figures", "hands", "pushes", "arms", "motion")
 
 
 def now_est() -> str:
@@ -878,7 +878,7 @@ def quick_resets(tags: dict, spb: float, under: float = .3) -> list[tuple[float,
 
 
 def same_bars(s: Session, m: ME.Map) -> list[list[int]]:
-    """Groups of bars with exactly the same cuts. A planned return is fine; one you did not know about is filler."""
+    """Groups of bars with exactly the same cuts. A planned return makes a section recognisable (see `returns`); one you did not know about is filler."""
     bars: dict[int, list] = {}
     for n in m.notes:
         bar, rest = s.addr(n["b"]).split(".", 1)
@@ -1153,6 +1153,10 @@ def main(argv: list[str] | None = None) -> int:
         import check as CK
         ap.add_argument("bars", nargs="?")
         print(CK.report(s, ap.parse_args(rest).bars))
+    elif cmd == "returns":
+        import returns as RT
+        ap.add_argument("bars", nargs="?")
+        print(RT.report(s, ap.parse_args(rest).bars))
     elif cmd == "undo":
         print(undo(s))
     elif cmd == "history":

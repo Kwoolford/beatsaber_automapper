@@ -163,3 +163,21 @@ def test_restore_brings_back_only_those_bars(sess):
     do(sess, [f"restore 1-1 {n}"], "d")
     assert cuts(sess) == [("1.1.0", "L"), ("1.2.0", "R"), ("2.3.0", "R"), ("3.1.0", "L")]
     assert len(sess.map().dat["sliders"]) == 1
+
+
+def test_a_return_is_recognised_even_with_one_cut_less():
+    import returns as RT
+    a = {("1.0", 0, 1, 0, 1), ("1.2", 0, 0, 1, 4), ("2.0", 1, 2, 0, 1), ("3.0", 1, 3, 1, 5), ("4.0", 0, 1, 0, 1)}
+    flip = {(t, 1 - c, 3 - x, y, RT.MIRROR[d]) for t, c, x, y, d in a}
+    assert RT.answer(a, set(a)) == "same" and RT.answer(a, flip) == "mirror"
+    assert RT.answer(a, set(sorted(a)[1:])) == "nearly same"
+    assert RT.answer(a, {(t, c, x, y, 8) for t, c, x, y, d in a}) == "rhythm"
+    assert RT.answer(a, {("1.1", 0, 1, 0, 1)}) == "new" and RT.answer(a, set()) == "empty"
+
+
+def test_twins_find_the_bar_that_sounds_the_same():
+    import numpy as np
+    import returns as RT
+    e = np.eye(4)
+    t = RT.twins(np.stack([e[0], e[1], e[2], e[0], e[1], e[2]]))
+    assert t[0] is None and [x[0] for x in t[3:]] == [0, 1, 2] and t[4][1] == 1.0

@@ -348,3 +348,8 @@ From 32 top maps with classic light events (`lightview.py`), measured, plus pass
 **L5. Runs chase.** In a 16th run each note lights the next group and the last one goes off. *Human example:* `lightview.py 1f333 188-190`.
 **L6. A landing can be everything white, then dark.** *Human example:* `lightview.py 32693 62`: one white hit and nothing for the rest of the bar.
 **L7. The show has valleys too.** Light density varies between 4-bar phrases by 0.31 of its mean (0.17-0.59), more than the notes do.
+
+**M86. When the music comes back, the map comes back.** This is the largest gap yet found between my maps and the best ones. For every bar that sounds like an earlier one, `session.py ID returns` asks how the map answers. In 28 top maps the typical one answers 92 % of those bars with the same cuts, a mirror or the same rhythm, and the lowest 33 %. SO TIRED Expert+ answered **none of 27**: I wrote a new bar every time and had even taught `stats` to question identical bars. Each bar was fine and the sections could not be told apart. A whole-song reader of the version where the two-bar riff of 10-11 returns at 14, 74 and (mirrored) 79: "by 74 my arms know it, and the return lands as *this is the chorus*".
+  - **How:** write the first statement with care, and make it a closed loop (each arm ends on the swing it needs to start again), so `copy a-b c [mirror]` just fits. Return it exact or mirrored; put the growth in the *last* bar of the return, not in the riff.
+  - A mirror needs the opposite hand state at the join: right after a bar that ends with the arms swapped.
+  - A breath belongs where the music breathes. Holding an arc through a riff that keeps playing (Expert+ 49 and 51) lost: "nothing sustains, so the arc is not holding a sound".

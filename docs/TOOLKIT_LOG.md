@@ -349,3 +349,11 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **A new song's score is quicker:** the pitched instruments are read four at a time (60 s to 22 s after the stems are cached, same notes). Separating the stems still takes a little longer than the song.
 - Expert+ 61-64 rewritten on M84 and M85: **lost, clear** (song: slight to clear). Old 61, 63 and 64 are back; 62 was retyped from the judge's own advice (not judged). A rule found in one song is a thing to try, not a thing to apply.
 - Launch a judge only after its packet is built: one was sent to an empty folder and rightly refused to judge.
+
+## 2026-12-23, later that night: the music came back and the map did not
+- Expert+ as a whole (9-84), against the version before the evening's judged fixes: new, slight, close to clear in the choruses. Bars 62 and 66-67 went back to older ones on its advice.
+- **Third built-in study, Firestarter 38-41 (135 BPM), sealed blind.** Read, not judged. What stood out: bars 33 and 37 are identical. That led to a count over all top maps (exact returns 11 % of bars, ours 0 %) and to the new view.
+- **New: `returns`** (`agent_mapper/returns.py`), see M86. Checked on 28 top maps. My first guess from the same song, that density stays level inside a section, did **not** hold over the other maps and is not a rule.
+- Expert+ with the riff returning at 14-15, 74-75 and 79-80 (mirrored), whole song: new, slight. Its advice (late returns must grow, stacks one lane in) is typed in, not judged.
+- Expert+ 49 and 51 with a held arc: lost, slight; old bars back.
+- `official.py` has now read 20 of the built-in levels without a fault.
