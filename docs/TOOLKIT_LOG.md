@@ -378,3 +378,8 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - Expert+ 45 and 49 end in a run of the guitar's 16ths: new, slight, leaning clear; song slight. Rule M88.
 - Eleven low cuts moved out or across (S19: inner share .61 to about .57); three of them undone, a 16th is too short for the crossing back. Most cannot move: at 8th spacing the other arm is still down there.
 - Expert 42-47 on one lopsided riff (right two bars, left two, right two; 45 and 47 end in a short run), 86 cuts against 94: new, slight; song slight. The judge's spike at 45.3.1 and 47.3.1 is moved onto the beat, not judged.
+- Normal 29 and 36-38 with the opening riff's bars back: new, slight. The old 29 was better and is restored; 38.2 filled. Not judged since.
+- **Blind test 30 (Salamander, Expert):** won, "large", but 74 cuts against 45. Tally since test 10: 18 of 30 votes.
+- **Expert+ 9-84, the night's start against its end: old, slight** (and old, slight, one round earlier; the old version was B both times). Both readers gave the same reason: 61-64 pastes the first chorus into a sung passage. Passage judges had said the opposite, twice. Both can be right: eight bars reward a strong figure, the whole song shows that it is a paste.
+  The human map of blind test 30 does the third thing: **the rhythm returns, the cells are new**. 61 is retyped that way (the left carries the line, the right rests in the middle), not judged. Readers also split on the runs in 45 and 49: one liked them, one preferred the old bars at 45.
+- So tonight's rewrites of Expert+ are not a proven gain over the evening's version (step 199). The gains in Hard, Expert, Normal and Easy were judged by passage and by reading the pace sheets, not by a whole-song reader with films.
