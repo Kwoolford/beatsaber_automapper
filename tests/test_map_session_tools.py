@@ -153,3 +153,13 @@ def test_the_check_page_reads_a_full_passage(sess, monkeypatch):
     monkeypatch.setattr(CK, "bare_snares", lambda *a: (0, []))          # no song in this fixture
     page = CK.report(sess, "1-4")
     assert "up cuts that start in the top row 0.50, middle 0.50, bottom 0.00" in page
+
+
+def test_restore_brings_back_only_those_bars(sess):
+    do(sess, ["1.1.0 L10↓ kick", "2.1.0 R20↓ kick"], "a")
+    do(sess, ["1.2.0 R31↗ hat", "arc 1.2.0 R 2.1.0"], "b")
+    n = sess._hist()[-1]["n"]
+    do(sess, ["blank 1-2", "1.3.0 L01↖ hat", "2.3.0 R32↗ hat", "3.1.0 L10↓ kick"], "c")
+    do(sess, [f"restore 1-1 {n}"], "d")
+    assert cuts(sess) == [("1.1.0", "L"), ("1.2.0", "R"), ("2.3.0", "R"), ("3.1.0", "L")]
+    assert len(sess.map().dat["sliders"]) == 1

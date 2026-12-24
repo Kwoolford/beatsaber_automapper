@@ -50,6 +50,7 @@ def main():
     py = str(ROBO / ".venv" / "bin" / "python")
     b0, b1 = (int(x) for x in (a.bars.split("-") * 2)[:2])
     side = {x: SE.Session(key[x]) for x in "AB"}      # kept: a past step's map file goes away with its session
+    parts = [(x, min(x + 15, b1)) for x in range(b0, b1 + 1, 16)]       # a film longer than 16 bars is unreadable: split it
     jobs, locks, where = [], [], {x: REPO / "outputs" / "play" / "duel" / digest(side[x].zip) for x in "AB"}
     for d in sorted(set(where.values())):            # two duels on one map at once: the second waits, then reuses the first one's plays
         d.mkdir(parents=True, exist_ok=True)
@@ -61,16 +62,17 @@ def main():
         shutil.copy(s.zip, z)
         for p in (0, 1):
             npz = d / f"p{p}.npz"
-            film = f'"{py}" "{HERE / "playthrough.py"}" film "{npz}" {a.bars} --bpm {s.meta["bpm"]} --phase={s.meta["phase"]}'
+            film = " && ".join(f'"{py}" "{HERE / "playthrough.py"}" film "{npz}" {x}-{y} --bpm {s.meta["bpm"]} --phase={s.meta["phase"]}' for x, y in parts)
             play = f'"{py}" "{HERE / "playthrough.py"}" play "{z}" {s.meta["difficulty"]} --out "{d}" --player {p}'
             cmd = film if npz.exists() else f"{play} && {film}"
             jobs.append((letter, p, d, subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
     for letter, p, d, j in jobs:
         log = j.communicate()[0]
-        img = d / f"p{p}_{b0:03d}-{b1:03d}.png"
-        if j.returncode or not img.exists():
-            raise SystemExit(f"version {letter}, player {p + 1} failed:\n{log[-1500:]}")
-        shutil.copy(img, out / f"film_{letter}_player{p + 1}.png")
+        for x, y in parts:
+            img = d / f"p{p}_{x:03d}-{y:03d}.png"
+            if j.returncode or not img.exists():
+                raise SystemExit(f"version {letter}, player {p + 1} failed:\n{log[-1500:]}")
+            shutil.copy(img, out / f"film_{letter}_player{p + 1}{f'_{x:03d}-{y:03d}' if len(parts) > 1 else ''}.png")
         said = [ln.split("; ")[-1] for ln in log.splitlines() if ln.startswith(("played", "stumbles"))]
         print(f"{'old' if key[letter] == a.old else 'new'} · player {p + 1}: " + " · ".join(said))
     with open(out / "ASK.md", "a") as f:

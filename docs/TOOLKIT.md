@@ -40,7 +40,7 @@ python agent_mapper/session.py <id> do --file seg.txt --why "…"   # build segm
 python agent_mapper/session.py <id> view 33-36         # the map on the song's cells
 python agent_mapper/session.py <id> check 33-36        # everything worth a second look, with addresses
 python agent_mapper/session.py <id> pace               # the whole map on one page
-python agent_mapper/duel.py NAME <id>@112 <id> 33-41        # the usual way to ask a judge: the blind pair plus films of two simulated players, one command, about 40 s
+python agent_mapper/duel.py NAME <id>@112 <id> 33-41        # the usual way to ask a judge: the blind pair plus films of two simulated players, one command, about 40 s; a whole song works too (films are split every 16 bars, about 70 s)
 python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33
 python agent_mapper/session.py <id> motion 33-36        # PNG: both sabers BETWEEN the notes, a still per eighth. Best single view for smoothness
@@ -52,7 +52,7 @@ python agent_mapper/session.py mapset <id-Easy> <id-Hard> <id-Expert> … --inst
 python agent_mapper/page.py reply <request> "…" --status ready --session <id>
 ```
 Ops (`session.py --help` for all): `note A H x,y CUT`, `del`, `cut`, `cell`, `move`, `bomb`, `wall`, `arc`,
-`chain`, `copy a-b c [mirror]`, `clear`, `mirror`, `light`, `unlight`, `boost`, `lights clear`, `lights copy`.
+`chain`, `copy a-b c [mirror]`, `restore a-b N` (bars as they stood after step N, for a rewrite that lost), `clear`, `mirror`, `light`, `unlight`, `boost`, `lights clear`, `lights copy`.
 A = `bar.beat.sub`. A light `flash` or `on` holds until that group's next event; use `fade` for a light that dies.
 Tools inform, never veto: facts (parity break, fast same-hand gap, note in a wall, cell clash) are reported
 beside each step, and acting on them is the mapper's call.

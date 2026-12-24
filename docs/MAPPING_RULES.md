@@ -309,6 +309,12 @@ Before writing, give each section of your song a line like these. If two neighbo
 **M78. An easier difficulty keeps the idea and thins the line.** Heavyweight's cuts: Expert+ 1153, Expert 1047, Hard 679, Normal 445, Easy 336. Expert is nearly as busy as Expert+: it loses the stacks (12 % to 2 %) and the odd angles, not the riff. Hard plays the same line in 8ths, still passed between the arms (`L L R R`). Doubles stay
 rare until Easy (15, 27, 26, 42 %), and up cuts start lower the easier it gets (top row 11, 1, 0, 0 %). Normal and Easy often skip beat 1 and land on the snare. My easier maps did the reverse: half their cuts were two-handed hits.
 
+**M79. Passing the riff needs an accent, or it goes anonymous.** I thinned Expert to single 8ths handed between the arms, without stacks and with half the doubles. It was cleaner for the simulated players and lost twice, clearly: "I can't name what either hand is for". The version it lost to had both arms together at the starts of phrases. When you take the stacks out (M78), something else must carry the snare: a double at the phrase start, a held arc, a long travel. Trading alone is a texture, not an idea.
+
+**M80. Give the song one big figure and bring it back.** In Expert+ the opening of the loud part (both arms down, up, swept across, up) now returns, varied or mirrored, at 13, 39, 69 and 76. A whole-song reader named it as the reason to replay the map; the groove between is what makes it land. Before you invent a bar for a returning section, ask which earlier bar it should remind the player of.
+
+**M81. A quick pair needs a fixed slot.** Fast down-up flicks scattered over changing beats read as wrist taps. Put them in one place (the "and" of 1 and 3), keep it for two bars, then answer with the other arm.
+
 **M67. Walls are lights you can touch.** 89 % of the top Expert and Expert+ maps have walls, 41 % have bombs. My loader threw both away, so I had seen none and written none. 88 % of walls stand in the outer lanes, half
 start exactly on a cut, and the median lasts 90 ms: scenery on the beat, not obstacles. They are often tied to moments that return: 1f913 uses a roll of paper-thin walls in a handful of its 138 bars, at the same kind of moment;
 3dbbe one wall per beat, left, right, left, right, on its drops; 246e1 two walls on the riff's push, the second in an inner lane to lean away from. Bombs lie on the floor (78 %), almost never with a cut (1 %), often where nothing

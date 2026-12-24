@@ -59,6 +59,7 @@ Ops (one per line in a file; `#` comments):
     unarc A H                  remove the arc that starts at A, keep both notes (retyping a note keeps its arc)
     chain A H x,y [A2] [links]  a burst from this hand's note at A to tail cell x,y, along the cut (default 18 ms, 5 links; M57)
     copy a-b c [mirror]        copy bars a..b onto bars c.. (replacing what is there), optionally mirrored
+    restore a-b N              bring bars a..b back as they stood after step N (a rewrite that lost); lights stay as they are now
     blank a-b [H]              take out the notes and arcs of bars a..b (or one hand's), keep the lights: then retype them
     clear a-b                  empty bars a..b            mirror a-b      swap hands + left/right in place
     light A GROUP VALUE [f]    a light event (GROUP back ring left right center spin zoom lspeed rspeed;
@@ -630,6 +631,16 @@ def apply_op(s: Session, m: ME.Map, line: str) -> tuple[str, list[float]]:
                 n += len(dat[k]) - len(keep)
                 dat[k] = keep
             return f"blanked bars {a0}-{a1} ({n} notes and arcs)", [lo, hi - 1e-3]
+        if op == "restore":                                    # bars a..b as they stood after an earlier step: notes, arcs, walls
+            a0, a1 = s.bar_range(args[0])
+            lo, hi = s.bar_beats(a0, a1)
+            old = Session(f"{s.id}@{int(args[1].lstrip('@'))}").map().dat
+            n = 0
+            for k in KINDS:
+                back = [json.loads(json.dumps(o)) for o in old[k] if _in_range(o, lo, hi)]
+                dat[k] = [o for o in dat[k] if not _in_range(o, lo, hi)] + back
+                n += len(back)
+            return f"restored bars {a0}-{a1} from step {args[1].lstrip('@')} ({n} objects; lights untouched)", [lo, hi - 1e-3]
         if op in ("clear", "copy", "mirror"):
             a0, a1 = s.bar_range(args[0])
             lo, hi = s.bar_beats(a0, a1)

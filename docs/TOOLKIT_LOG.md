@@ -322,3 +322,17 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - The simulated players clip a few of the quick pairs in 36-39 (three or four blocks a run); the old version had none there. Worth a person's opinion.
 - New `duel.py`: the blind pair, both players and the films in one command (24-43 s).
 - Next: Expert and Hard on M78, then Normal and Easy; then a whole-song critique of Expert+.
+
+## 2026-12-23 night: Expert's trade lost, Expert+ judged as a whole song
+- Expert, passing the riff in plain 8ths with no stacks: lost clear on 9-16 and on 74-83. Old bars restored exactly (checked against step 73). The third pair (34-41) was built but not judged. Lesson M79.
+- Expert+, one fresh judge each, blind, films included:
+  | Judged | Old against new | Verdict |
+  |---|---|---|
+  | bars 2-89 | before the Heavyweight work, against after | new, clear |
+  | bars 9-84 | that, against bigger 13-16, 39, 65-69 and fixed slots for the quick pairs | new, slight |
+  | bars 69-78 | that, against the climbing run at 71 and the figure back at 76 | new, slight to clear (song: slight) |
+  After the last verdict: a stack ends the run at 71.4 and stacks carry the fill in 72. Not judged.
+- The judges disagree about 71-72 (one called the run flamming, two preferred it) and about 42-55 (most recognisable section, but one finds it long).
+- One mistake: the first whole-song judge was sent an old packet, because the new one had not been built (its name was taken). Its verdict is about an older pair and is not counted. Check the build before you launch a judge.
+- Toolkit: `restore a-b N`; `duel.py` splits long films, so a whole song can be judged.
+- Next: Expert again, with accents (M79) and the figure (M80); then Hard, Normal, Easy; 42-49 and 74-75 of Expert+.
