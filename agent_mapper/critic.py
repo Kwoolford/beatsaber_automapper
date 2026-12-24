@@ -8,6 +8,10 @@
         ASK.md, the question to hand to the judge. --flip OTHER makes the second judge's copy, with the slots of the
         pair in folder OTHER swapped.
 
+    python agent_mapper/critic.py whole OUT ID
+        one whole map for one reader who looks for its weak places: every bar as text, the pace sheet, the arm paths in
+        16-bar sheets and ASK.md. Best on a finished draft, before any blind pair (docs/CRITIC.md).
+
 Writes OUT/<letter>.txt (song rows + notes, wrist rolls) and OUT/<letter>.png (arm path), in shuffled order, with no
 names, sources or reasons in them. The key goes to OUT.key.json beside the folder: never show it to the critic.
 """
@@ -124,7 +128,56 @@ def pair(argv: list[str]) -> int:
     return 0
 
 
+ASK_WHOLE = """# One whole {diff} map: where is it weak?
+
+You are an experienced Beat Saber player and map critic, known for being hard to please. Judge this as a {diff} map for a {diff} player.
+Use only the files in this folder. Change nothing.
+
+- `map.txt`: every bar, {bars}. Each bar has 16 columns (16ths). The instrument rows show what sounds and how loud. The `L map` and `R map`
+  rows show the cuts: column 0-3, row 0 (bottom) to 2 (top), arrow, then F or B for forehand or backhand; `(` and `)` start and end an arc;
+  `²` is one swing through a stack of blocks. Addresses are bar.beat.sub, sub 0-3.
+- `pace.txt`: the whole song on one page.
+- `motion_*.png`: each arm's path, one still per half beat. Open every one of them.
+
+Read all of `map.txt`, bar by bar, against the instruments, and look at every picture. Then answer bluntly, under 350 words:
+1. The three best moments, and why.
+2. The five weakest passages: exact bars, what is wrong for the player's arms or against the music, and one repair each with addresses, cells
+   and cuts. Forehand and backhand must keep alternating in each hand. Say which bars are copies and whether the copy is earned.
+3. Anything awkward or unfair for this level, with addresses.
+4. One sentence: which single change would lift the map most?
+"""
+
+
+def whole(argv: list[str]) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(prog="critic.py whole")
+    ap.add_argument("out")
+    ap.add_argument("id")
+    a = ap.parse_args(argv)
+    import shutil
+
+    import pace as PC
+    import preview
+    out = pathlib.Path(a.out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} already holds something; choose a new folder")
+    out.mkdir(parents=True, exist_ok=True)
+    s = SE.Session(pin(a.id))
+    diff, last = s.meta["difficulty"], max(int(s.addr(x["b"]).split(".")[0]) for x in s.swings())
+    txt, _ = packet("session", s.id, diff, f"1-{last}")
+    (out / "map.txt").write_text(f"ONE MAP · {diff}\n\n{txt}\n")
+    (out / "pace.txt").write_text(PC.report(s) + "\n")
+    for b in range(1, last + 1, 16):
+        e = min(b + 15, last)
+        shutil.copy(str(preview.sheet(s, *s.bar_range(f"{b}-{e}"), 230, motion=True)).split("  (")[0], out / f"motion_{b:03d}-{e:03d}.png")
+    (out / "ASK.md").write_text(ASK_WHOLE.format(diff=diff, bars=f"1-{last}"))
+    print(f"whole map in {out}: give one fresh reader {out}/ASK.md. Take the holes, tangles and wrist rolls; test every change of an idea as a pair")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "whole":
+        return whole(argv[1:])
     if argv and argv[0] == "pair":
         return pair(argv[1:])
     if not argv or argv[0].startswith("-"):

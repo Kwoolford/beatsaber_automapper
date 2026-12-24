@@ -473,3 +473,6 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert 54 as an X in even eighths: lost under both letters** (slight to clear, clear); the old bar is back with one lane fixed. Limit added to M119.
 - **Whole-map weakness reads of Normal and Easy.** Easy 57-64 with the voice followed: **won under both letters** (slight, clear); 60.2 moved onto the snare since. Normal 57-64: **won under both letters** (slight, slight). Hard 58-60 rewritten for the voice: **lost under both letters** (clear, slight), old bars back. Rule M121.
 - Changed from the same lists, not judged as passages: Easy 6, 17, 44-45, 48, 71, 74, 82, 84; Normal 19, 42. Normal 72 was tried and put back.
+- **Expert+ 43, 45, the X with no change of rhythm: won under both letters** (slight, slight to clear).
+- **Expert 26-28 with the M118 rider: lost under both letters** (clear, clear), old bars back, one lane widened in 28 since. Limit added to M118.
+- **Hard 56, the run handed over on a shared beat: tie** (both readers chose "B"); old bar back.

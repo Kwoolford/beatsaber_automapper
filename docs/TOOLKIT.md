@@ -43,6 +43,7 @@ python agent_mapper/session.py <id> missing            # figures most top maps s
 python agent_mapper/session.py <id> pace               # the whole map on one page
 python agent_mapper/session.py <id> returns            # bars that sound like an earlier bar, and whether the map answers (M86); maps by others too
 python agent_mapper/surprises.py ExpertPlus 2                  # the bars that stand out most from their own map, in the top maps: where to look for a memorable move (M104)
+python agent_mapper/critic.py whole OUT <id>          # a finished draft for one reader who looks for its weak places: every bar, pace, arm paths, the question (8 s). Do this before any blind pair
 python agent_mapper/duel.py NAME <id>@112 <id> 33-41        # the usual way to ask a judge: the blind pair plus films of two simulated players, one command, about 40 s; a whole song works too (films are split every 16 bars, about 70 s); it also writes NAME_swap with the letters exchanged, for a second judge: only a version both choose has won
 python agent_mapper/critic.py pair OUT <id>@112 <id> 33-41   # step 112 against now, as a blind pair for a fresh reader
 python agent_mapper/session.py <id> stats | history | undo | preview 33

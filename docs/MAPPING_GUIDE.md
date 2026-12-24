@@ -27,7 +27,8 @@ A map is a dance to the song, not a transcription of it. Every note needs a soun
    **When a judge or a list says "change this"**: take fixes for tangles, holes on loud beats and cuts inside arcs; before removing an *idea*, build both versions and ask a pair: `critic.py pair OUT ID@112 ID 33-41` sets step 112 against now, blind, with the whole-song sheets and the question (`CRITIC.md`).
    **Walls belong to the show** (M67): a flash beside the biggest slam, a roll on a drum fill, at a few moments that return. Nearly every top map has some.
 6. **Light it by hand on the notes**: `@65.3.0 ring,center,left,right fL cut`, then `lights 65-66` and `lights texture`. Read a human show first: `lightview.py 1f333 188-190` (rules L1-L7).
-7. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
+7. **Ask where it is weak, before asking whether it is good**: run `session.py ID missing` (M120), then `critic.py whole OUT ID` and one fresh reader. Take at once: holes under a loud voice or riff, tangles, wrist rolls, an arm left idle, notes a 16th off in an easy map. Test as a blind pair: anything that changes an idea or a rhythm. The reader is usually right that a bar is weak and often wrong about the cure (M117, M118, M121).
+8. **Ask a stranger**: a fresh critic on anonymous packets with human passages mixed in (`critic.py`, `CRITIC.md`).
 
 ## Kinds of movement to choose from
 | Movement | What the arms do | Suits | Read one |
