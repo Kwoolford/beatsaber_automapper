@@ -441,3 +441,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 - **Expert+ 61-62, the sway carried on in mirror:** each reader chose the version called B: a tie, old bars back, with a stack on 62.4 (thin in both reports). One called three bars of sway "wallpaper", the other "a real idea".
 - **Blind spot named:** single-bar edits now mostly tie or lose (49, 51, 62, 77-78). They cannot answer "no passage is unforgettable"; that needs four to eight bars designed as one thing.
 - **Expert+ 88, both arms travelling with the last guitar line:** won under both letters (slight, slight), same cuts, same rhythm; rule M110. Two small fixes after judging.
+- **Expert 88, the same lean:** won under both letters; it also removed the old hook on 88.4. Afterwards: first up cut a lane to the right, both arms on the slam in 89 (not judged).
+- **Expert+ 29 and 31, the windmill lands on beat 3:** won under both letters (clear, slight); rule M111. Lights follow the landing (not judged).
