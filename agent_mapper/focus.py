@@ -1,5 +1,8 @@
 #!/usr/bin/env python
-"""FOCUS — what matters most in each bar, where exactly it hits, and whether the map plays it.
+"""RETIRED 2026-12-24, use hear.py. Kept only as the old yardstick for ear_score.py and ear_follow.py: its marks follow human maps worse
+than the plain mix does (0.75 against 0.80; hear.py 0.88).
+
+FOCUS — what matters most in each bar, where exactly it hits, and whether the map plays it.
 
     python agent_mapper/focus.py SONG [--bars 25-38]       # before a note is placed: the song's journey, then its bars
     session.py ID focus [25-38]                            # the same, with the map's cuts underneath

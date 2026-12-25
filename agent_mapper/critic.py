@@ -136,6 +136,7 @@ Use only the files in this folder. Change nothing.
 - `map.txt`: every bar, {bars}. Each bar has 16 columns (16ths). The instrument rows show what sounds and how loud. The `L map` and `R map`
   rows show the cuts: column 0-3, row 0 (bottom) to 2 (top), arrow, then F or B for forehand or backhand; `(` and `)` start and end an arc;
   `²` is one swing through a stack of blocks. Addresses are bar.beat.sub, sub 0-3.
+- `hear.txt`: read this first. Who leads and what drives in every section, and which sounds the cuts play. Ask of each section: does the player get to play the lead, does the map grow and breathe where the song does?
 - `pace.txt`: the whole song on one page.
 - `motion_*.png`: each arm's path, one still per half beat. Open every one of them.
 
@@ -167,6 +168,11 @@ def whole(argv: list[str]) -> int:
     txt, _ = packet("session", s.id, diff, f"1-{last}")
     (out / "map.txt").write_text(f"ONE MAP · {diff}\n\n{txt}\n")
     (out / "pace.txt").write_text(PC.report(s) + "\n")
+    try:                                        # who leads, and what each section's cuts really play
+        import hear as HE
+        (out / "hear.txt").write_text(HE.show_song(HE.listen(s.meta["audio"])) + "\n\n" + HE.report(s, None) + "\n")
+    except Exception as e:                      # a song without separated tracks can still be read
+        print(f"no hear.txt: {e}")
     for b in range(1, last + 1, 16):
         e = min(b + 15, last)
         shutil.copy(str(preview.sheet(s, *s.bar_range(f"{b}-{e}"), 230, motion=True)).split("  (")[0], out / f"motion_{b:03d}-{e:03d}.png")

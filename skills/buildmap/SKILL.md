@@ -9,7 +9,7 @@ You are the mapper. You choose and type every note. The toolkit lets you hear th
 get an honest second opinion. It never places a note for you.
 
 **Four things that sink a map here**
-1. **Playing the backing while the lead rips in.** Find the most important sound of each section with `focus`, and map that first (M123).
+1. **Playing the backing while the lead rips in.** The role map (`hear.py SONG`) says who leads each section. Map that voice first (M123).
 2. **Letting a script map.** No `autobuild.py`, `mapctl.py auto`, `idiomize.py`, `tutor.py --copy`, and no loop of your own that writes notes. If you are
    about to write code that emits notes, stop. If you take any shortcut, say so before you show the map.
 3. **Taking a clean check for a good map.** The first map made with this toolkit had no faults on any list. Its player gave the intro 1.5 out of 10.
@@ -19,17 +19,17 @@ get an honest second opinion. It never places a note for you.
 Work from the repository this file lives in (`dirname "$(readlink -f SKILL.md)"`, two levels up), with `.venv/bin/python`.
 1. Read `docs/MAPPING_GUIDE.md` in full. It is the method and the mistakes already made. Look rules up in `docs/MAPPING_RULES.md` as they are cited.
 2. Ask for the song, the difficulty and the wish: how dense or relaxed, which instrument matters to them, how showy. The wish tunes the map; write it at the top of the plan. Everything else is your call.
-3. `agent_mapper/focus.py "<song>"`: the song's journey, who leads and what enters or leaves. Then `agent_mapper/songscore.py "<song>"` and `--bars a-b` through the **whole** song. A new song takes a few minutes and about 20 GB of GPU memory. Read its grid line: `beat followed through the drums` means a live band whose tempo wanders. Work as usual, bars and 16ths hold; the map file carries the real tempo. If it doubts that x.1.0 is where you would tap, or a bar feels like half or two bars, run `--grid try`, then `--grid BPM@SECONDS` with the time of a downbeat, before `session.py new`. If it says `THE GRID IS WRONG`, nothing here can fix it yet (free tempo, orchestras): say so and offer another song.
+3. `agent_mapper/hear.py "<song>"`: the role map, who leads, drives and returns. Open what you do not understand (`hear.py SONG 13-16`, a voice, `--png`). Then `hear.py SONG --plan` and fill in **every** open line; that is the plan. Then `agent_mapper/songscore.py "<song>"` and `--bars a-b` through the **whole** song. A new song takes a few minutes and about 20 GB of GPU memory. Read its grid line: `beat followed through the drums` means a live band whose tempo wanders. Work as usual, bars and 16ths hold; the map file carries the real tempo. If it doubts that x.1.0 is where you would tap, or a bar feels like half or two bars, run `--grid try`, then `--grid BPM@SECONDS` with the time of a downbeat, before `session.py new`. If it says `THE GRID IS WRONG`, nothing here can fix it yet (free tempo, orchestras): say so and offer another song.
 4. `agent_mapper/session.py new "<song>" --diff ExpertPlus`, then `plan --set "…"`: for each section, who leads, which way of moving it gets, how full it is
    compared with its neighbours, and the two or three moments a player should remember. Name the lead hand's job in each section.
 
 ## Then, section by section
 | Step | Do | With |
 |---|---|---|
-| Listen | say what the most important sound is in each bar, the second one, and where they strike | `focus.py SONG --bars 17-20`, then `songscore.py SONG --bars 17-20` for pitch and words |
+| Listen | say what the most important sound is in each bar, the second one, and where they strike | `hear.py SONG 17-20`, one voice with `hear.py SONG 17-20 VOICE`, `--png` to look; `songscore.py SONG --bars 17-20` for the sung words |
 | Borrow an eye | read one human passage that moves the way you want | `strokes.py read 2144 28-33`, the table in the guide |
 | Type | 2-4 bars, each cut with its sound: `33.1.0 L10↓ R20↓ kick`; `R20+21↓` is a one-arm stack, an accent (M66) | `session.py ID do --file f.txt --why "the idea"` |
-| Read back | `session.py ID focus 17-20`: every strike of the leader without a cut is a decision you can defend. Then bar by bar against the instruments: what is heard here, does a hand play it, where does the arm come from? Look at `motion`: long straight lines flow, little curls are hooks | `view`, `motion 17-20`, `sheet` |
+| Read back | `session.py ID hear 17-20`: which sound does each cut play, whose is it, which play nothing, what of the lead is left out? Then bar by bar against the instruments: what is heard here, does a hand play it, where does the arm come from? Look at `motion`: long straight lines flow, little curls are hooks | `view`, `motion 17-20`, `sheet` |
 | Second look | go through every line; decide, don't obey | `check 17-20`, `intent 17-20`, `hands 17-20` |
 | Light | on the notes, with the section's colour | `@17.1.0 left+back fL cut2`, then `lights 17-20` |
 

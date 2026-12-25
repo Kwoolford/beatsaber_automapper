@@ -484,3 +484,5 @@ Also `strokes.py read` and `find` for human passages by kind. Blind tests 4 and 
 Attacks audible in the mix that have a note: 0:46-1:02 from 52 to 74 of 85; 1:02-1:17 from 67 to at least 113 of 132 (all clear strikes of the separated guitar in 29-39). One critic, 6.5/10 on the draft; its points on 25, 29, 33-39 and 22 were fixed. Not taken: thinning the guitar in 26-31. Next: the player's verdict, then 40-91.
 
 **2026-12-24, night: the owner played v3 TEST.** Better, and the intro drop works; 0:24 and 0:45 fail: weak detections were mapped as notes and the guitar's own rhythm was flattened to a grid. Backlog at the top of the handoff; no map changes made.
+
+**2026-12-24, 19:25 EST: new ears.** One unit for every sound (percent of what you hear that changes), a judge trained on made-up songs, voices found by likeness, sections, roles learned from human maps, drill-down, plan sheet, and each cut asked which sound it plays. Numbers in AUDIO_UPGRADE_PLAN.md. Rules M129-M131. Found on the way: brightness must be read from a sound's own colour, not from what is left of it under louder sources, or one voice looks like two.

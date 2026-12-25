@@ -11,8 +11,11 @@ An AI agent maps a Beat Saber song by hand, and a person steers it from a web pa
 
 ## For the person
 ```
-python agent_mapper/focus.py SONG [--bars 25-38]       # START HERE: who leads, what enters and leaves, and the exact 16ths the important sounds strike
-python agent_mapper/session.py <id> focus [25-38]      # the same with the map's cuts under it, and the leader's strikes nobody plays
+python agent_mapper/hear.py SONG                        # START HERE: the role map, who leads, drives and returns in every section
+python agent_mapper/hear.py SONG 13-16 [VOICE] [--png]  # open a section, or every single sound of one voice, or look at it
+python agent_mapper/hear.py SONG --plan                 # the plan sheet to fill in before the first note
+python agent_mapper/session.py <id> hear [13-16]        # which sound does every cut play, and what of the lead is left out
+python agent_mapper/ear_score.py [roles] ; ear_follow.py # how good the ears are: known songs, human maps
 python agent_mapper/page.py serve          # open http://127.0.0.1:8099
 ```
 1. Drop a song on the page, or pick one. The first time a song is read, it takes a few minutes: it is
@@ -68,3 +71,11 @@ beside each step, and acting on them is the mapper's call.
   `DEFORMER_HOME`) with its own venv and `checkpoints/deformer_m.pt`: see `agent_mapper/deformer_run.py`.
   Licence CC-BY-NC 4.0: free use only.
 - A CUDA GPU for separation: it fits a 32 GB card with the slot-at-a-time decode (peak memory not measured) and takes about 1.2× the song's length on an RTX 5090. The CPU works, slowly.
+
+## Train the ears (once per machine)
+`hear.py` uses a small judge, `agent_mapper/ear_judge.npz`, that tells real sounds from wobble and bleed. It is not in the repository. It learns from made-up songs, never from anybody's music:
+```
+python agent_mapper/ear_truth.py && python agent_mapper/ear_truth.py wild 9 4                    # needs fluidsynth and a General MIDI sound font
+$DEFORMER_HOME/.venv/bin/python -I agent_mapper/deformer_run.py outputs/ears/stems outputs/ears/truth/*.wav      # about 1.4 x their length
+python agent_mapper/ear_train.py ; python agent_mapper/ear_score.py ; python agent_mapper/ear_score.py roles
+```

@@ -77,3 +77,4 @@ agent_mapper/sessions/
 
 # Local backups made before edits
 *.bak-*
+agent_mapper/ear_judge.npz

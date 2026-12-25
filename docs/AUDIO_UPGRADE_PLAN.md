@@ -1,6 +1,19 @@
 # Audio upgrade: know every sound in the song, and its role, before mapping
 
-**Status: planned 2026-12-24, nothing built or installed.** The owner, after playing v3 TEST:
+**Status 2026-12-24, 19:25 EST: steps 1-3 and 5 have a first working version (`hear.py`, `sounds.py`, `voices.py`); nothing was installed.**
+
+| Test | Old | New |
+|---|---|---|
+| Telling 16ths with a human cut from those without, 12 Expert+ maps (0.5 = coin flip; plain mix 0.80) | 0.75 | 0.88 |
+| Picking the voice human mappers follow, 35 songs, each left out of the learning | 43 % (loudest) | 66 % |
+| Section borders on four known songs | - | 20 of 21, 1-2 extra |
+| The lead on four known songs (settings were chosen on these) | - | 16 of 20 |
+| Bar grid that does not fit, 16 real songs with a 0.2 % tempo error | never noticed | 16 of 16, no false alarm |
+
+**Still weak:** fast legato notes over a pad (58 % found), sounds that swell in, held tunes under busy parts (flagged as a doubt), rhythm words too fussy when a player is loose, sections one bar out when a break starts inside a bar.
+**Not done:** stereo at 44.1 kHz, a second separator for confidence, a learned beat tracker, a listening model, real multitracks as known answers, the owner's reading of a role map.
+
+Planned earlier the same day. The owner, after playing v3 TEST:
 > "You need a gigantic upgrade on audio processing in general. Whatever is currently being used is not working and we need much more detail with a clear way to translate that to each part of a song."
 >
 > "if we seriously need to hard code this much for guitar we should scrap this entire project. You should be able to have detailed drill downable information into each sound and instrument in the song and plan out ahead of time its role and if its the lead in any section"
