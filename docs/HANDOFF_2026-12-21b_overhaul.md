@@ -1,4 +1,6 @@
-> **RESUME HERE (2026-12-24, 19:25 EST).** The new ears exist: start with `hear.py SONG`, `hear.py SONG --plan`, `session.py ID hear a-b`. Results, weak spots and what is not done: top of [AUDIO_UPGRADE_PLAN.md](AUDIO_UPGRADE_PLAN.md). `focus` is retired. **No map was changed.**
+> **RESUME HERE (2026-12-24, later).** The owner confirmed the readings of 0:24 and 0:45; at 1:49 the guitar leads and the voice is background. Bars 13-16 and 24-32 of Expert+ are retyped (steps 353-357) and installed as v4 TEST (0:00-1:16). The critic gave 6 and 7 before the last fixes; not scored since. **Wait for the owner's verdict** before bars 40-91. Known gaps: 24.4.3 left out on purpose (breath before the landing), bar 33 keeps the shape of the old runs, eight light flashes in these bars sit where a note used to be.
+
+> **Earlier (2026-12-24, 19:25 EST).** The new ears exist: start with `hear.py SONG`, `hear.py SONG --plan`, `session.py ID hear a-b`. Results, weak spots and what is not done: top of [AUDIO_UPGRADE_PLAN.md](AUDIO_UPGRADE_PLAN.md). `focus` is retired. **No map was changed.**
 > Next: (1) the owner reads the role map of SO TIRED and the words for 0:23-0:31 and 0:45-0:55; correct what he corrects. (2) Fill in the plan sheet, retype those two passages, he plays them. (3) The weak spots, then the not-done list.
 > `hear` already names cuts that play nothing in the version he disliked: 13.2.3, 13.3.1, 15.2.1, 15.4.1, 26.1.3, 27.1.3, 27.2.1, 27.3.3, 28.2.3; 66 of 960 in the whole map.
 

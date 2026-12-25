@@ -341,3 +341,38 @@ def grid_doubt(sounds: list[dict], g: Grid, span: int = 8) -> str:
         return f"THE BAR GRID DOES NOT FIT from about bar {bad[0]} ({len(bad)} of {len(rows)} stretches): the tempo may change. Fix the grid before mapping"
     three = [r[0] + 1 for r in rows if abs(r[2]) > max(abs(r[1]), abs(r[3])) + .1 and abs(r[2]) > .35]
     return f"triplet feel around bar {', '.join(map(str, three[:6]))}: 16ths will not fit there" if three else ""
+
+
+def moves(stems: dict, sr: int, g: Grid, a: int, b: int) -> list[dict]:
+    """Sounds that MOVE instead of start: a sustained source that ducks and swells back on every beat, or changes colour from
+    beat to beat. They have no attack, so no list of strikes ever shows them. One row per source that does it in bars a..b (0-based)."""
+    n, k = 4096, 8
+    f = np.fft.rfftfreq(n, 1 / sr)
+    band, w = (f > 60) & (f < 6000), np.hanning(n)
+    f = f[band]
+    beats = np.arange(a * g.per, b * g.per)
+    P = {}
+    for name, y in stems.items():
+        rows = []
+        for q in beats:
+            for j in range(k):
+                i = int(float(np.interp(q + j / k, np.arange(len(g.b)), g.b)) * sr) - n // 2
+                x = np.asarray(y[max(i, 0):max(i, 0) + n], np.float64)
+                rows.append(np.abs(np.fft.rfft(np.pad(x, (0, n - len(x))) * w))[band] ** 2)
+        P[name] = np.array(rows).reshape(len(beats), k, -1)
+    top = max(p.sum(2).mean() for p in P.values()) + 1e-12
+    out = []
+    for name, p in P.items():
+        level = 10 * np.log10(p.sum(2) + 1e-12 * top)
+        loud = 10 * np.log10(p.sum(2).mean() / top + 1e-12)
+        if loud < -20 or len(beats) < 4:
+            continue
+        mean = level.mean(0)
+        lo, hi = int(mean[:4].argmin()), int(mean.argmax())
+        depth = float(mean.max() - mean[lo])
+        same = float(np.mean([level[i, lo] < level[i, 3:].max() - .5 * depth for i in range(len(beats))]))
+        if depth < 5 or hi <= lo + 1 or same < .75 or level[:, -1].mean() < mean[lo] + .4 * depth:
+            continue                                     # a struck sound is loudest at once and dies away; this one comes back
+        peak = f[p[:, 3:].sum(1).argmax(1)]              # its strongest pitch once it is back
+        out.append({"src": name, "db": loud, "depth": depth, "back": hi / k, "same": same, "peak": peak})
+    return sorted(out, key=lambda r: -r["db"])

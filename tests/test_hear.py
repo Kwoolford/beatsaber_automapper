@@ -87,3 +87,12 @@ def test_no_instrument_is_named():
     import re
     body = re.sub(r'"""[\s\S]*?"""', "", body)
     assert not [w for w in ("guitar", "drum", "vocal", "piano", "bass", "strings", "synth", "kick", "snare") if w in body]
+
+
+def test_a_sound_that_swells_on_the_beat_is_seen():
+    """A pad that ducks and swells has no attack; a struck note dies away and must not be mistaken for one."""
+    g = V.Grid(np.arange(33) * SPB)
+    t = np.arange(int(17 * SR)) / SR
+    pad = .3 * np.sin(2 * np.pi * 440 * t) * (.1 + .9 * np.minimum((t % SPB) / (.4 * SPB), 1))
+    got = V.moves({"pad": pad, "hit": ping(np.arange(0, 32) * SPB, 660)}, SR, g, 1, 5)
+    assert [r["src"] for r in got] == ["pad"]

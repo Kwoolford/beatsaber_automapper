@@ -166,6 +166,18 @@ def show_section(h: dict, a: int, b: int) -> str:
     return "\n".join(out)
 
 
+def show_moves(song: str, h: dict, a: int, b: int) -> str:
+    """The lines for sounds that swell or bend on the beat; empty if none."""
+    import songscore as SS
+    from stemcache import stems_deformer
+    g, out = h["grid"], []
+    for r in V.moves(stems_deformer(pathlib.Path(SS.resolve_audio(song))), S.SR, g, a, b):
+        out.append(f"MOVES      {r['src']:16s} ducks {r['depth']:.0f} dB on the beat and swells back by {r['back']:.2f} of it, {100 * r['same']:.0f}% of beats; {abs(r['db']):.0f} dB under the loudest source")
+        for i in range(0, len(r["peak"]), g.per):
+            out.append(f"{'':11s}{a + 1 + i // g.per:3d} strongest pitch per beat, Hz: " + " ".join(f"{x:5.0f}" for x in r["peak"][i:i + g.per]))
+    return "\n".join(out + ["MOVES = no attack, so it is in no strike count, but a listener feels it bounce: let the swings' height or direction follow it."]) if out else ""
+
+
 def show_voice(h: dict, v: str, a: int, b: int) -> str:
     g = h["grid"]
     name = next((n for n in h["voices"] if n == v), None) or next((n for n in h["voices"] if v in n), None)
@@ -365,6 +377,8 @@ def main() -> int:
         vs = [n for n in h["voices"] if a.voice and a.voice in n] or sorted(h["voices"], key=lambda v: -sum(x["heard"] for x in h["voices"][v] if x["sure"] >= V.SURE and w[0] <= h["grid"].pos(x["t"]) / h["grid"].per < w[1]))[:5]
         print(picture(h, a.song, *w, vs))
         return 0
+    if not isinstance(w, float) and not a.voice and (m := show_moves(a.song, h, *w)):
+        print(m)
     print(show_instant(h, w) if isinstance(w, float) else show_voice(h, a.voice, *w) if a.voice else show_section(h, *w))
     return 0
 

@@ -486,3 +486,5 @@ Attacks audible in the mix that have a note: 0:46-1:02 from 52 to 74 of 85; 1:02
 **2026-12-24, night: the owner played v3 TEST.** Better, and the intro drop works; 0:24 and 0:45 fail: weak detections were mapped as notes and the guitar's own rhythm was flattened to a grid. Backlog at the top of the handoff; no map changes made.
 
 **2026-12-24, 19:25 EST: new ears.** One unit for every sound (percent of what you hear that changes), a judge trained on made-up songs, voices found by likeness, sections, roles learned from human maps, drill-down, plan sheet, and each cut asked which sound it plays. Numbers in AUDIO_UPGRADE_PLAN.md. Rules M129-M131. Found on the way: brightness must be read from a sound's own colour, not from what is left of it under louder sources, or one voice looks like two.
+
+**2026-12-24: sounds that move.** `voices.moves` / `MOVES` lines in `hear.py SONG a-b`: sources that duck and swell on the beat, with their strongest pitch per beat. Rules M132-M134. Expert+ bars 13-16 and 24-32 retyped by hand to the confirmed readings.
